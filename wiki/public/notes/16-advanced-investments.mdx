@@ -264,7 +264,7 @@ $$
 
 _(When using <a href="https://www.bloomberg.com/professional/" target="_blank">Bloomberg</a> to get data, you can use the `DPDF` function to make the necessary adjustments.)_
 
-_Note also that <a href="https://www.unisg.ch/en/university/library/search-and-use/databases/crsp-center-for-research-in-security-prices-/-wrds/">CRSP</a> also provides returns that are adjusted for splits and dividends._
+_Note also that <a href="https://www.unisg.ch/en/university/library/search-and-use/databases/crsp-center-for-research-in-security-prices-/-wrds/" target="_blank">CRSP</a> provides returns that are adjusted for splits and dividends._
 
 Additional adjustments are required if you are subject to withholding taxes on dividends or interest that are not creditable/refundable.
 
@@ -280,7 +280,7 @@ $$
 
 _Shortcut: to assess the impact of withholding taxes, simply subtract the dividend yield of long positions and withholding tax from your returns._
 
-Furthermore, <b>cross-border investments</b> can create an additional complexity, since part of the foreign withholding tax can be refunded and part can be credited.
+Furthermore, <b>cross-border investments</b> can create additional complexity, since part of the foreign withholding tax can be refunded and part can be credited.
 
 Example: US withholding tax on dividends.
 
@@ -2389,7 +2389,7 @@ $$
 \implies F_{t,k} = S_t\frac{1 + I_{t,k}}{1 + I^*_{t,k}}.
 $$
 
-This result is known as <b>covered interest parity (CIP)</b> and it says that borrowing at home and lending abroad or doing the opposite earns zero return if the FX risk is hedged.
+This result is known as <b>covered interest parity (CIP)</b>, and it says that borrowing at home and lending abroad or doing the opposite earns zero return if the FX risk is hedged.
 
 In log form, with $f_{t,k} = \ln F_{t,k}$, covered interest parity reads as:
 
@@ -2587,7 +2587,7 @@ R_{t,k}^{C} = \operatorname{sign}[I_{t,k}^{*} - I_{t,k}]
 \left(\frac{S_{t+k}}{S_t}(1 + I_{t,k}^{*}) - (1 + I_{t,k})\right).
 $$
 
-_Note that_ an $R_{t,k}^{e} = \frac{S_{t+k}}{S_t}(1 + I_{t,k}^{*}) - (1 + I_{t,k})$.
+_Note that_ $R_{t,k}^{e} = \frac{S_{t+k}}{S_t}(1 + I_{t,k}^{*}) - (1 + I_{t,k})$.
 
 But... what about its profitability? Burnside et al. in 2011 investigate the profitability of the carry trade as well as the momentum for the period 1976-2010 in <a href="https://www.nber.org/papers/w16942" target="_blank">"Carry Trade and Momentum in Currency Markets"</a>.
 
@@ -2755,3 +2755,616 @@ _The idea_ behind it is that its profitability arises from the fact that aggrega
 _However,_ note that if the traditional carry trade has a <b>global risk</b> _(that averages out specific country risk going both long and short on currencies)_, the dollar carry trade also has <b>country-specific risk</b>.
 
 Indeed, regressions show that the average forward discount versus the USD and the change in the <a href="https://fred.stlouisfed.org/series/INDPRO" target="_blank">US industrial production index</a> explain up to 25% of the variation in the average returns by shorting USD and going long in other currencies.
+
+---
+<br/>
+<b>Theory: Pricing Kernel</b>
+
+While carry trades use short-term interest rates to predict excess exchange returns, Ang and Chen, in their <a href="https://doi.org/10.2139/ssrn.1542342" target="_blank">2013 paper</a>, investigate the ability of <b>additional term-structure</b> variables to predict returns.
+
+They show theoretically how other yield-curve variables may affect expected FX returns using a no-arbitrage framework.
+
+Let $M$ denote the <b>pricing kernel</b> in the domestic country, so the price of any asset $P$ satisfies:
+
+$$
+P_t = \mathbb{E}_t[M_{t+1} P_{t+1}]
+$$
+
+For a zero-coupon bond, _in particular,_ we have:
+
+$$
+P_t^{(n)} = \mathbb{E}_t[M_{t+1} P_{t+1}^{(n-1)}]
+$$
+
+They assume that the pricing kernel takes the following form:
+
+$$
+M_{t+1} = \exp\left(-r_t - \frac{1}{2}\lambda_t^2 - \lambda_t\epsilon_{t+1}\right), \tag{25}
+$$
+
+where $r_t$ is the one-period riskless rate and $\lambda_t$ is a time-varying market price of risk that prices shocks to the short rate, $\epsilon_{t+1}$ (assumed to be a scalar and uncorrelated with other shocks).
+
+_Intuition:_ the pricing kernel (<b>stochastic discount factor</b>) is a random factor that converts an asset's future payoff into its price today.
+
+The price of risk $\lambda_t$ can be driven by different factors. Indeed, time-varying prices of risk give rise to time-varying risk premia on long-term bonds.
+
+The pricing kernel in foreign country $i$ is assumed to take a similar form:
+
+$$
+M_{t+1}^i = \exp\left(-r_t^i - \frac{1}{2}(\lambda_t^i)^2 - \lambda_t^i\epsilon_{t+1}^i\right).
+$$
+
+The price of an $n$-period zero-coupon bond denominated in currency $i$ must satisfy:
+
+$$
+P_t^{i,(n)} = \mathbb{E}_t\left[M_{t+1}^i P_{t+1}^{i,(n-1)}\right].
+$$
+
+If we now denote by $R_{t+1}$ the <b>gross return on a domestic asset</b>, we must have:
+
+$$
+\mathbb{E}_t[M_{t+1} R_{t+1}] = 1
+$$
+
+_Also,_ for an investor in country $i$, converting to the domestic currency at rate $S_t^i$, earning return $R_{t+1}$, and converting back to the foreign currency at time $t+1$ at rate $S_{t+1}^i$, we also have:
+
+$$
+\mathbb{E}_t\left[M_{t+1}^i \frac{S_t^i}{S_{t+1}^i} R_{t+1}\right] = 1.
+$$
+
+In a <b>complete market</b>, this implies:
+
+$$
+M_{t+1} = M_{t+1}^i \frac{S_t^i}{S_{t+1}^i}
+$$
+
+and (one plus) the exchange rate change is the ratio of the pricing kernels in the foreign and domestic country:
+
+$$
+\frac{S_{t+1}^i}{S_t^i} = \frac{M_{t+1}^i}{M_{t+1}}
+$$
+
+If we take logs, this becomes:
+
+$$
+\begin{aligned}
+\Delta s_{t+1}^i &= s_{t+1}^i - s_t^i = m_{t+1}^i - m_{t+1} \\
+&= r_t - r_t^i + \frac{1}{2}\left(\lambda_t^2 - (\lambda_t^i)^2\right)
++ \lambda_t\epsilon_{t+1} - \lambda_t^i\epsilon_{t+1}^i.
+\end{aligned}
+$$
+
+_Therefore,_ the foreign exchange risk premium (expected excess return) of the $i$th currency is half the difference in the conditional variances of the domestic and foreign pricing kernels. _Indeed, we have:_
+
+
+$$
+\mathbb{E}_t[rx_{t,1}^i] = \mathbb{E}_t[\Delta s_{t+1}^i + r_t^i - r_t]
+= \frac{1}{2}\left(\lambda_t^2 - (\lambda_t^i)^2\right). \tag{33}
+$$
+
+_Note that_ UIP assumes that the right-hand side of the expression is zero. _However,_ this last equation shows that any <b>factor affecting the domestic</b> or foreign prices of risk can potentially predict currency excess returns.
+
+_In particular,_ expected foreign exchange returns are high when the domestic pricing kernel is more volatile than the foreign one. $\implies$ the carry trade has <b>high expected returns in bad (volatile) times</b>.
+
+---
+<br/>
+<b>Theory: Term Structure Variables</b>
+
+The authors then use term-structure models to show how a number of term-structure variables _(short rates, changes in rates, long-term yields, term spreads, interest-rate volatility, etc.)_ might affect the variance of the pricing kernel. They then construct portfolios by ranking currencies based on these variables.
+
+The empirical analysis is based on 23 countries (the G10 plus 13 others) for the period 1975–2009. _In particular,_ for each term-structure variable, currency portfolios are formed in two ways:
+- <b>equally weighted</b>: going long in currencies in the top tercile and short in those in the bottom tercile
+- <b>signal weighted</b>: setting zero net positions and constant long/short weights and standardizing to have zero mean and absolute deviations of the two sides. This ensures that all positive signal values sum to one and all negative signal values sum to −1.
+Formally, letting $x_n$ denote the raw signal values and $\mu$ their mean, the portfolio weights are computed as:
+
+$$
+w_n = 2 \frac{x_n - \mu}{\sum_{n=1}^{N} |x_n - \mu|}
+$$
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/table-1-var.png)
+</div>
+
+The result is that equally weighted long-short portfolios constructed based on the different variables exhibit <b>high Sharpe ratios.</b> _On the other hand,_ portfolios based on term spreads have a negative Sharpe ratio, so they should be implemented in reverse _(i.e., buy currencies with low or negative term spreads and sell currencies with a steep yield curve)_.
+
+Signal-weighted portfolios also generate <b>higher returns</b> and <b>Sharpe ratios</b>.
+
+_Also note that_ correlations between the returns on equally weighted portfolios are relatively low, so combining them provides <b>diversification benefits.</b>
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/corr-sig.png)
+</div>
+
+_Given this,_ the authors focused on the three portfolios (level, change, and term), whose cumulative returns are shown below:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/portfolio-3.png)
+</div>
+
+_(Note the huge drawdown in 2008 that destroyed five years of gains...)_
+
+From the cumulative return, we can see that level, change, and term carry <b>additional predictive power</b> independent of carry, since they had positive excess returns based on these signals.
+
+Also, the factor exposures of the strategies differ. The excess returns of the Change and Term strategies remain significant after controlling for carry returns. By contrast with carry, the Change portfolio returns are not affected by volatility. Level, Change, and Term portfolio returns are unrelated to consumption growth rates.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/portfolio-4.png)
+</div>
+
+_To sum up..._ this study showed that:
+- Predictability of foreign exchange returns by information in the term structure is consistent with a no-arbitrage framework; $\implies$ any variable that affects the prices of domestic bonds can potentially predict exchange rates.
+- Yield curves contain a lot of information beyond carry _(predictive power)_.
+- Changes in interest-rate levels and term spreads contain additional predictive power independent of carry _(currencies with large changes in interest rates tend to appreciate, while currencies with steep yields tend to do the opposite)_.
+- Portfolios built on changes in interest-rate levels and spreads show large Sharpe ratios.
+- Common risk factors including carry cannot explain the returns of the Change and Term portfolios.
+<br/>
+---
+<b>Momentum Strategies</b>
+
+We've already seen that there's momentum in equity returns. _Well..._ we see the same for currencies: returns over the past 1 to 12 months positively predict returns over the next 1 to 12 months.
+
+The idea is _as always_ that we buy winners and sell losers. This can be done in two ways:
+- <b>time-series</b> method: buying currencies that appreciated during the past $k$ months and selling the opposite _(from <a href="https://doi.org/10.1016/j.jfineco.2011.11.003" target="_blank">Moskowitz et al. in 2012</a>)_
+- <b>cross-section</b> method: sorting currencies into quantiles based on returns, then going long in the upper bucket and selling the others.
+
+_Note that_ currency momentum strategies are usually implemented using <b>long-short</b> portfolios that are dollar-neutral _(one is one dollar long in the past winners and one dollar short in the past losers)_. Within the long and short legs one can use equal weights or weights based on the strength of the signal _(e.g. return size or rank)._
+
+In their <a href="https://doi.org/10.1016/j.jfineco.2012.06.009" target="_blank">2012b paper</a>, Menkhoff et al. investigate currency momentum strategies for up to 48 currencies between 1976 and 2010. These portfolios earn sizable returns, which are largest for a holding period of one month. _Furthermore,_ the profitability of currency momentum is also visible in spot-rate changes themselves, so it is <b>not driven</b> by the interest-rate differential _(in contrast with carry)_.
+
+_However,_ if we take transaction costs into consideration, <b>returns become much lower</b>.
+
+Also, _note that_ cumulative returns peak for a holding period of about 8–12 months and decline afterward _(similar to equities)_:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/momentum-fx.png)
+</div>
+
+_(Note that this pattern is consistent with behavioral explanations such as slow processing of information and under/over reactions to news)_.
+
+_Furthermore,_ long-short momentum portfolio returns have <b>low unconditional correlation</b> with carry trade returns and, _of course,_ <b>no correlation</b> with the state of the business cycle and <b>little return</b> with macroeconomic risk:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/business-cycle.png)
+</div>
+
+_Also,_ even if carry and momentum returns have low unconditional correlation with each other, they are actually closely related.
+
+This happens because <b>carry trade returns show momentum</b>: high-interest-rate currencies tend to keep outperforming low-interest-rate currencies when they have done so in the past.
+
+Following a period when carry has done well, the momentum strategy will tend to buy high-interest-rate currencies and short low-interest-rate currencies. $\implies$ currency momentum takes similar positions to carry when past carry returns are positive and opposite positions when past carry returns are negative.
+
+---
+<br/>
+<b>Momentum and Value for FX</b>
+
+Asness et al., in their <a href="https://doi.org/10.1111/jofi.12021" target="_blank">2013 paper</a>, investigate value strategies for different asset classes, including currencies. However, value is hard to define for currencies, so the authors used the <b>opposite of momentum</b> over a five-year lookback period _(losers of the last five years become the long portfolio and the winners of the last five years the short portfolio)_.
+
+_As we have seen for equities,_ value and momentum are negatively correlated for currencies, so it is advantageous to combine them.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/value-fx.png)
+</div>
+
+---
+<br/>
+
+## <a id="12">Volatility</a>
+
+<b>Volatility and Option Prices</b>
+
+_Recall_ that option prices are an <b>increasing function</b> of the underlying asset's volatility. This holds for both calls and puts and does _NOT_ depend on the pricing model.
+
+_However,_ specific models allow computing the relation between option prices and volatility. _For example,_ in the Black–Scholes model the effect of volatility $\sigma$ on call and put prices is given by:
+
+$$
+\frac{\partial C_t}{\partial \sigma} = \frac{\partial P_t}{\partial \sigma} = S_t e^{-q(T-t)} \sqrt{T-t} n(d_1)
+$$
+
+where $S_t$ is the price of the underlying, $T - t$ time to maturity and $n()$ the standard normal density and $d_1 = \frac{\ln(S_t/K) + (r-q+\sigma^2/2)(T-t)}{\sigma\sqrt{T-t}}$, $d_2 = d_1 - \sigma\sqrt{T-t}$, with $K$ strike price, $r$ riskless rate and $q$ dividend yield.
+
+_Note that_ volatility has historically been traded using portfolios of options; _however,_ nowadays volatility derivatives _(swaps, futures)_ are also very common.
+
+We can distinguish between <b>realized (historical) volatility</b> and <b>implied volatility</b>:
+- <b>historical volatility</b> is estimated from past asset returns. The simple measure is just the standard deviation of asset returns $r_t$ during a certain period, _that is:_
+
+$$
+\sigma_t = \sqrt{\frac{1}{\tau - 1} \sum_{i=1}^{\tau} (r_{t-i} - \bar r)^2}, \quad \bar r = \frac{1}{\tau}\sum_{i=1}^{\tau} r_{t-i}
+$$
+
+- <b>implied volatility</b> is estimated from option prices. _Indeed,_ traditional implied volatility measures are the value of volatility for which the option price from a pricing model equals the option's observed market price. _For example,_ if we denote by $C^*$ the observed call option price, we can obtain the Black–Scholes implied volatility by solving for $\sigma$:
+
+$$
+C^* = S_t e^{-q(T-t)} N(d_1) - K e^{-r(T-t)} N(d_2)
+$$
+
+
+---
+
+<br/>
+<b>ARCH Model (Autoregressive Conditional Heteroskedasticity)</b>
+
+_(If you want a deeper dive into the topic: <a href="/notes/18-times-series-analysis">here you can find my notes on Times Series Analysis</a>, enjoy!)_
+
+ARCH and GARCH models are used to estimate historical volatility and describe its evolution over time. Suppose indeed that the return in period $t$ is given by
+
+$$
+r_t = \mu + \epsilon_t
+$$
+
+where $\epsilon_t = \sqrt{V_t}z_t$ and $z_t$ is standard normal. _Therefore,_ the conditional mean and variance of $\epsilon_t$ are:
+
+$$
+E_{t-1}[\epsilon_t] = 0
+$$
+
+$$
+\operatorname{Var}_{t-1}[\epsilon_t] = V_t
+$$
+
+An <b>ARCH(1)</b> models conditional returns variance $V_t$ as a combination of a constant and the size of the return shock in the previous period, _that is:_
+
+$$
+V_t = \zeta + \alpha_1 \epsilon_{t-1}^2
+$$
+
+_More generally,_ an <b>ARCH(q)</b> models variance as a combination of a constant and the linear combination of the size of the shocks in the previous $q$ periods, _that is:_
+
+$$
+V_t = \zeta + \sum_{i=1}^q \alpha_i \epsilon_{t-i}^2
+$$
+
+with the restriction, _to ensure non-negative variances,_ that $\zeta > 0$ and $\alpha_i \ge 0$ for all $i$.
+
+_Furthermore,_ to ensure <b>stationarity</b>, we can impose the constraint $\sum_{i=1}^q \alpha_i < 1$. If these conditions are satisfied, the unconditional variance of $\epsilon_t$ is given by $\operatorname{Var}[\epsilon_t] = \bar V = \zeta / (1 - \sum_{i=1}^q \alpha_i)$.
+
+---
+<br/>
+<b>GARCH Model (Generalized Autoregressive Conditional Heteroskedasticity)</b>
+
+A GARCH(1,1) models conditional variance $V_t$ as a combination of a constant, the size of the return shock in the previous period and the variance from the previous period, _that is:_
+
+$$
+V_t = \kappa + \alpha_1 \epsilon_{t-1}^2 + \beta_1 V_{t-1}
+$$
+
+A GARCH(p,q) models variance as a linear combination of a constant, the variances from the previous $p$ periods and the size of the return shocks in the previous $q$ periods, _that is:_
+
+$$
+V_t = \kappa + \sum_{i=1}^q \alpha_i \epsilon_{t-i}^2 + \sum_{i=1}^p \beta_i V_{t-i}
+$$
+
+_Again,_ to ensure non-negative variances we impose the constraints $\kappa > 0$, $\alpha_i \ge 0$ for all $i$, and $\beta_i \ge 0$ for all $i$ _(note that the last two conditions are sufficient but not necessary)_. _Furthermore,_ to ensure stationarity, we impose $\sum_{i=1}^q \alpha_i + \sum_{i=1}^p \beta_i < 1$.
+
+When the conditions are met, the unconditional variance of $\epsilon_t$ is given by:
+
+$$
+\operatorname{Var}[\epsilon_t] = \bar V = \frac{\kappa}{1 - \sum_{i=1}^q \alpha_i - \sum_{i=1}^p \beta_i}
+$$
+
+_Note that_ a GARCH(1,1) is equivalent to an ARCH($\infty$) in which the weights of past return shocks <b>decay geometrically</b>, _indeed we have:_
+
+$$
+\begin{aligned}
+V_t &= \kappa + \alpha_1\epsilon_{t-1}^2 + \beta_1 V_{t-1} \\
+&= \kappa + \alpha_1\epsilon_{t-1}^2 + \beta_1(\kappa + \alpha_1\epsilon_{t-2}^2 + \beta_1 V_{t-2}) \\
+&= \kappa(1 + \beta_1) + \alpha_1(\epsilon_{t-1}^2 + \beta_1\epsilon_{t-2}^2) + \beta_1^2 V_{t-2} = \cdots \\
+&= \frac{\kappa}{1 - \beta_1} + \alpha_1\sum_{i=1}^{\infty}\beta_1^{i-1}\epsilon_{t-i}^2.
+\end{aligned}
+$$
+
+_Therefore_ we can use a GARCH(1,1) to approximate higher-order ARCH _(note that GARCH(1,1) is one of the most used volatility models; Hamilton and Susmel's 1994 paper <a href="https://doi.org/10.1016/0304-4076(94)90067-1" target="_blank">"Autoregressive Conditional Heteroskedasticity and Changes in Regime"</a> considers an ARCH model with regime changes)_
+
+<b>Estimation via Maximum Likelihood of GARCH, ARCH</b>
+
+ARCH and GARCH models are estimated by a <b>maximum likelihood</b> function.
+
+_Indeed,_ we start from the joint density of the observations, _i.e._ we write down, considering observations $\epsilon_1,\ldots,\epsilon_T$ and parameters to be estimated $\theta$:
+
+$$
+\mathcal{L} = f(\epsilon_0,\epsilon_1,\ldots,\epsilon_T;\theta)
+$$
+
+we then factor the joint density into the <b>product of conditional densities</b>, _that is:_
+
+$$
+\mathcal{L} = f(\epsilon_0,\epsilon_1,\ldots,\epsilon_T;\theta)
+= f(\epsilon_0;\theta) f(\epsilon_1 \mid I_0;\theta) \cdots f(\epsilon_T \mid I_{T-1};\theta)
+$$
+
+where $I_t$ denotes the information set at time $t$ _(intuition: when we write the joint density $f(\epsilon_t)$ we already know the history)_.
+
+We drop $f(\epsilon_0;\theta)$ to condition on the initial observation rather than model its distribution, _so we have:_
+
+$$
+\prod_{t=1}^{T} f(\epsilon_t \mid I_{t-1};\theta).
+$$
+
+_Then_ if we assume <b>Gaussian conditional densities</b>, we have
+
+$$
+f(\epsilon_t \mid I_{t-1};\theta) = \frac{1}{\sqrt{2\pi V_t}}\exp\left(-\frac{\epsilon_t^2}{2V_t}\right).
+$$
+
+
+where $\epsilon_t$ and $V_t$ can be computed from past returns and the current value of the parameters. _For example,_ for a GARCH(1,1) we have to estimate the parameters $\theta = (\mu, \kappa, \alpha_1, \beta_1)$ and so we have:
+
+$$
+\epsilon_t = r_t - \mu
+$$
+
+$$
+V_t = \kappa + \alpha_1 \epsilon_{t-1}^2 + \beta_1 V_{t-1}
+$$
+
+_Coming to the likelihood, it can be written in the <b>log form</b> as:_
+$$
+\begin{aligned}
+\ln(\mathcal{L})
+&= \ln\left(\prod_{t=1}^{T}
+\frac{1}{\sqrt{2\pi V_t}}
+\exp\left(-\frac{1}{2}\frac{\epsilon_t^2}{V_t}\right)\right) \\
+&= \sum_{t=1}^{T}\ln\left(
+\frac{1}{\sqrt{2\pi V_t}}
+\exp\left(-\frac{1}{2}\frac{\epsilon_t^2}{V_t}\right)\right) \\
+&= -\frac{T}{2}\ln(2\pi)
+-\frac{1}{2}\sum_{t=1}^{T}\ln(V_t)
+-\frac{1}{2}\sum_{t=1}^{T}\frac{\epsilon_t^2}{V_t}.
+\end{aligned}
+$$
+
+_Once we have_ the form of the likelihood function, estimation can be performed following these points:
+- start with a vector of initial parameters $\theta_0$
+- maximize the log-likelihood with respect to $\theta$ subject to the constraint on the parameters by iterating the following:
+    - initialize $V_0$ as the <b>unconditional variance</b> and set $\epsilon_0 = 0$
+    - compute $\epsilon_t$ and $V_t$ for all $t = 1,\ldots,T$ as a function of $\epsilon_{t-1}$, $V_{t-1}$ and the parameters $\theta$
+    - maximize $\log L(\theta)$ over the parameter vector $\theta = (\mu,\kappa,\alpha,\beta)$, subject to the constraints:
+
+$$
+\hat{\theta} = \underset{\theta}{\operatorname{argmax}}\,\log L(\theta).
+$$
+- compute the standard errors for the parameter estimates $\hat\theta$:
+
+$$
+\hat\theta \sim \mathrm{AN}(\theta,R^{-1}), \qquad
+R = -\mathbb{E}\left[\frac{\partial^2 \ln(\mathcal{L}(\theta))}{\partial\theta\,\partial\theta^{\mathsf{T}}}\right]. \tag{23}
+$$
+
+Once the models are estimated, ARCH and GARCH can be used to forecast volatility. _In particular,_ for an ARCH model, the forecast can be obtained by iterating on:
+
+$$
+(E_t[V_{t+j}] - V) = \alpha_1(E_t[V_{t+j-1}] - V) + \alpha_2(E_t[V_{t+j-2}] - V) + \cdots + \alpha_q(E_t[V_{t+j-q}] - V)
+$$
+
+For a GARCH(1, 1) model, the forecast can be obtained by iterating on
+
+$$
+(E_t[V_{t+j}] - V) = (\alpha_1 + \beta_1)(E_t[V_{t+j-1}] - V)
+$$
+
+such that we have:
+
+$$
+E_t[V_{t+j}] = V + (\alpha_1 + \beta_1)^j(V_t - V).
+$$
+
+---
+<br/>
+<b>Model-free Implied Volatility</b>
+
+Model-free implied volatility does not require an option pricing model to be valid.
+
+_For example,_ Britten-Jones and Neuberger in their 2000 paper titled "" show that the <b>risk-neutral</b> expected value of the <v>return quadratic variation </v> of the forward price $F$ between two times $t_1, t_2$ can be computed from the set of forward prices of European call options $C_F$ expiring at $t_1, t_2$:
+
+"Z t2 dF 2# Z ∞ C (t ,K)−C (t ,K) QtF2F1
+Et F=2 K2 dK
+
+_Often_ we use the special case where $t_1 = t$, so that we have $C(t_1, K) = \max(S_t - K, 0)$ and the following:
+
+"Z T dF 2# Z ∞ C (T,K)−max(F −K,0) QuFt
+Et F =2 K2 dK . (28) tu0
+
+If we consider now $B_t(T)$, a coupon bond priced at $t$ and expiring at $T$, we have:
+
+$$
+S_t = F_t B_T
+$$
+
+$$
+C(t,K) = C_F(t,k)B_T(t) \implies
+$$
+
+Hence, (28) can be rewritten as
+"Z T dF 2# Z ∞ C(T,K)−max(S −B (T)K,0)
+Qutt Et F =2 B(T)K2
+dK. (31)
+tu0t
+
+We now use put-call parity $C(T,K) - P(T,K) = S_t - B_t(T)K$ and we only consider $K$ such that $S_t - B_t(T)K > 0.
+
+_Therefore,_ we can write expected unconditional variance as:
+
+$$
+\mathbb{E}_t^{\mathbb{Q}}\left[
+  \int_t^T \left(\frac{dF_u}{F_u}\right)^2
+\right]
+= 2\int_0^{\frac{S_t}{B_t(T)}} \frac{P(T,K)}{B_t(T)K^2}\,dK
++ 2\int_{\frac{S_t}{B_t(T)}}^\infty \frac{C(T,K)}{B_t(T)K^2}\,dK.
+$$
+
+$$
+\mathbb{E}_t^{\mathbb{Q}}\left[
+  \int_t^T \left(\frac{dF_u}{F_u}\right)^2
+\right]
+= 2\int_0^\infty \frac{\Theta_t(T,K)}{B_t(T)K^2}\,dK.
+$$
+
+where $\Theta_t(T,K)$ is the price at time $t$ of an OTM option with strike $K > 0$ and maturity $T \ge t$ (a call option for $K > F_t = S_t/B_t(T)$ and a put option for $K \le F_t$).
+
+_Note that_ the <a href="" target="_blank">VIX index</a>, often used as a measure of <b>volatility </b> _(not variance),_ is computed using a variant of this methodology in order to measure implied volatility for a constant 30-day horizon.
+
+_In particular,_ the VIX (methodology from <a href="" >Cboe</a>) summarizes the volatility implied by S&P 500 index options over the next 30 calendar days, expressed as an annualized percentage.
+
+_Starting from the previous notes_ on the risk-neutral expected quadratic variation of the forward price, Cboe selects eligible S&P 500 options with expiry around the 30-day target: one with near-term expiration and one with next-term expiration.
+
+_For each expiration,_ Cboe finds the strike $K^*$ such that the absolute difference between the call and put midpoint prices is smallest.
+
+_Given then_ the put-call parity, we have the option-implied forward level:
+
+$$
+F = K^* + e^{rT}(C(K^*) - P(K^*)).
+$$
+
+We now denote by $K_0$ the strike equal to $F_t$.
+
+_Then_ for each maturity, Cboe selects all the puts with $K_i < K_0$ and calls with $K_i > K_0$ and for each of the two expirations _(many options from two expiration dates with many option prices at different strikes)_, Cboe calculates the following:
+
+$$
+\sigma^2(T) = \frac{2}{T}\sum_i \frac{\Delta K_i}{K_i^2}e^{RT}Q(K_i) - \frac{1}{T}\left(\frac{F}{K_0} - 1\right)^2
+$$
+
+The two calculations give annualized variances $\sigma_1^2$ and $\sigma_2^2$. Cboe first converts them into total variances as $v_1 = T_1 \sigma_1^2$, $v_2 = T_2 \sigma_2^2$, _then_ interpolates to $T_{30} = 30 / 365$ so we have:
+
+$$
+v_{30} = \frac{T_2 - T_{30}}{T_2 - T_1}v_1 + \frac{T_{30} - T_1}{T_2 - T_1}v_2
+$$
+
+that can be then interpolated to the total variance:
+
+$$
+\sigma_{30}^2 = \frac{v_{30}}{T_{30}}
+$$
+and finally take the square root:
+
+$$
+\mathrm{VIX} = 100\sqrt{\sigma_{30}^2}
+$$
+
+_Empirically,_ Jiang and Tian in their 2005 paper titled "" find that implied volatility is a better predictor of future realized volatility than past historical volatility. _Furthermore,_ model-free implied volatility includes the information in Black-Scholes implied volatility.
+
+---
+<br/>
+<b>Empirical facts on volatility</b>
+
+<b>Volatility is stochastic</b>
+
+_Note that_ this is true for both implied and realized volatility
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-1.png)
+</div>
+
+<b>Volatility co-moves</b>
+
+There is comovement both across assets in the same class _(e.g. S&P 500 and Eurostoxx)_ and across asset classes _(e.g. equities, bonds, currencies)_.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-2.png)
+</div>
+
+<b>Volatility is countercyclical</b>
+
+The correlation between daily equity returns and relative implied volatility changes for 2006-2026 is −74% for the S&P 500 and −75% for the EuroStoxx 50. It is only −18% for EURUSD and −7% for Treasuries.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-3.png)
+</div>
+
+<b>Volatility clusters</b>
+
+Large returns tend to be followed by large ones and small returns by small ones:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-4.png)
+</div>
+
+<b>Volatility is mean reverting</b>
+
+Ait-Sahalia, Li, and Li in their 2021 paper "" fit a CIR process for variance Vt:
+dVt = κ(α − Vt)dt + ξpVtdBt
+
+to S&P 500 index option data for the period 2007-2017 and obtain the following parameter values (ρ is the estimated correlation between volatility changes and index returns):
+
+
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-5.png)
+</div>
+
+<b>Implied Volatility Exceeds Realized Volatility</b>
+
+For the S&P 500, average realized volatility for 2006-2026 is 16.1%, while average implied volatility is 19.4%. _However,_ no difference is observed for individual stocks.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-6.png)
+</div>
+
+<b>Implied volatility smile</b>
+
+For equity index options, implied volatility is usually lowest for options that are close to ATM and highest for options with a low strike price.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-7.png)
+</div>
+
+---
+<br/>
+<b>The Volatility Risk Premium</b>
+
+The volatility risk premium arises from the fact that on average,<b> implied volatility (variance) exceeds realized volatility (variance)</b>.
+
+The premium is <b>negatice<7b>, _therefore_ to benef capture it one should <b>short option portfolios </b> or <b>volatility/variance swaps</b> in order to earn positive retrusn hen realized volatility during the contract is below implied volatility _(and earn negative returns in the oppisite case)_.
+
+<b>Option returns</b> 
+
+Coval and SHumway in their 2001 paper "" investigate the return on S&è500 options during 1990-5 and those on s&p100 during 1986-85.
+
+Thei <b>theoretical prediction</b> says that if the <b>stochastic discount factor</b is <b>negatiely</b> correlated with the price of a given security, _then_:
+- any <b> call option</b> on that security will a posivie exepcted return that is <b>increasing the strike price</b> and that exceeds the return on the underlying _(a call option is alevered position on the underlying and higher the strike price, higher the levrage)_ 
+- any <b>put option</b> on that security will havn expected retrun bwoe the risk-ree rate that ia <b>increasing inthe strike price</b> _(intuition: the leverage is lower for higher strike price)_
+
+_NOte that_ these results do _NOT_ require Black-scholes to hold. _However,_ in the Black-Schole scase, leverage and expected returns can be computed in closde form.
+
+_Indeed,_ start by the market beta of a call option, give by:
+
+\beta_C_C = \frac{S_n N(d_1)}{C_t}\beta_S 
+
+where \beta_S is the beta of the underlying and N() denotes the standard normal cuuiltive distribution function.
+
+_SImilarly,_ the market beta of a put option is given by: 
+
+Beta_P = - \frac{S_t N(-d_1)}{P_t} \beta_S
+
+_Therefore,_ based on the underlying’s risk premium, one can compute expected option returns as a function of the options’ strike price or moneyness.
+
+The chart below reports expected gross returns for put and call options as a function of their risk-neutral probability of exercise (N(d2) for calls and N(−d2) for puts) for different values of the risk premium on the underlying.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/vol-options.png)
+</div>
+
+_Furthermore,_ we have that for call:
+- call options earn positive average returns in excess on theunderlying but returns are not statsitically sigifcant 
+- _(consistent with theory)_ these acerage returns increase in the strike price 
+- call returns have <b>positive skweness</b> increasing in the strike rice 
+
+_On the other hand_, for put: 
+- put optios retrusn are economically and statistically negative 
+- (consistent with theory) average retrurn increase monotonically in the trike price 
+- put returns have positive skeqness decreasing in the strike.
+
+<br/>
+<v>Straddle Strategy</b>+
+
+Call and pyt optios earn returs from a delta, _i.e._ the stock exposure to movements in the price of the underlying. _An aslterntive,_ is to consider returns on <b>zero-beta stradddles</b> rhat, _under the Black-Scholes,_ should have average return equal to the risk free rate.
+
+The idea behind the straddle strategy is going long with a call and a put on the same asset, _typically_ with the same strike and expiratiob.
+
+Denot with w the fraction of wealth invested in call options, _them_ the straddel's return is given by: 
+
+R_v 0 wR_c + (1 - w)rp_
+
+where R_c and R_p denote the call and put retruns. Also, we can firstly calcula the beta of the strategy and put it to zero, _such that:_ 
+
+\beta_v = w \beta-c + (1 - w)beta_p = 0 \implies \\
+
+e = \frac{-\beta_p}{\beta_c - \beta_p}
