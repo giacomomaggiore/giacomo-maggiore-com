@@ -3151,33 +3151,38 @@ $$
 <br/>
 <b>Model-free Implied Volatility</b>
 
-Model-free implied volatility does not require an option pricing model to be valid.
+Model-free implied volatility does not require a specific option pricing model. The formulas below assume continuous forward-price paths and deterministic discounting.
 
-_For example,_ Britten-Jones and Neuberger in their 2000 paper titled "" show that the <b>risk-neutral</b> expected value of the <v>return quadratic variation </v> of the forward price $F$ between two times $t_1, t_2$ can be computed from the set of forward prices of European call options $C_F$ expiring at $t_1, t_2$:
-
-"Z t2 dF 2# Z ∞ C (t ,K)−C (t ,K) QtF2F1
-Et F=2 K2 dK
-
-_Often_ we use the special case where $t_1 = t$, so that we have $C(t_1, K) = \max(S_t - K, 0)$ and the following:
-
-"Z T dF 2# Z ∞ C (T,K)−max(F −K,0) QuFt
-Et F =2 K2 dK . (28) tu0
-
-If we consider now $B_t(T)$, a coupon bond priced at $t$ and expiring at $T$, we have:
+_For example,_ Britten-Jones and Neuberger in their 2000 paper <a href="https://doi.org/10.1111/0022-1082.00228" target="_blank">"Option Prices, Implied Price Processes, and Stochastic Volatility"</a> show that the <b>risk-neutral</b> expected value of the <b>return quadratic variation </b> of the forward price $F$ between two times $t_1, t_2$ can be computed from the set of forward prices of European call options $C_F$ expiring at $t_1, t_2$:
 
 $$
-S_t = F_t B_T
+\mathbb{E}_t^{\mathbb{Q}}\left[\int_{t_1}^{t_2}\left(\frac{dF_u}{F_u}\right)^2\right]
+= 2\int_0^\infty \frac{C_F(t_2,K)-C_F(t_1,K)}{K^2}\,dK.
+$$
+
+_Often_ we use the special case where $t_1 = t$, so that we have $C_F(t_1, K) = \max(F_t - K, 0)$ and the following:
+
+$$
+\mathbb{E}_t^{\mathbb{Q}}\left[\int_t^T\left(\frac{dF_u}{F_u}\right)^2\right]
+= 2\int_0^\infty \frac{C_F(T,K)-\max(F_t-K,0)}{K^2}\,dK. \tag{28}
+$$
+
+If we consider now $B_t(T)$, a zero-coupon bond priced at $t$ and maturing at $T$, and an underlying with no dividends, we have:
+
+$$
+S_t = F_t B_t(T)
 $$
 
 $$
-C(t,K) = C_F(t,k)B_T(t) \implies
+C(T,K) = C_F(T,K)B_t(T)
 $$
 
 Hence, (28) can be rewritten as
-"Z T dF 2# Z ∞ C(T,K)−max(S −B (T)K,0)
-Qutt Et F =2 B(T)K2
-dK. (31)
-tu0t
+
+$$
+\mathbb{E}_t^{\mathbb{Q}}\left[\int_t^T\left(\frac{dF_u}{F_u}\right)^2\right]
+= 2\int_0^\infty \frac{C(T,K)-\max(S_t-B_t(T)K,0)}{B_t(T)K^2}\,dK. \tag{31}
+$$
 
 We now use put-call parity $C(T,K) - P(T,K) = S_t - B_t(T)K$ and we only consider $K$ such that $S_t - B_t(T)K > 0.
 
@@ -3200,9 +3205,9 @@ $$
 
 where $\Theta_t(T,K)$ is the price at time $t$ of an OTM option with strike $K > 0$ and maturity $T \ge t$ (a call option for $K > F_t = S_t/B_t(T)$ and a put option for $K \le F_t$).
 
-_Note that_ the <a href="" target="_blank">VIX index</a>, often used as a measure of <b>volatility </b> _(not variance),_ is computed using a variant of this methodology in order to measure implied volatility for a constant 30-day horizon.
+_Note that_ the <a href="https://www.cboe.com/tradable-products/vix/" target="_blank">VIX index</a>, often used as a measure of <b>volatility </b> _(not variance),_ is computed using a variant of this methodology in order to measure implied volatility for a constant 30-day horizon.
 
-_In particular,_ the VIX (methodology from <a href="" >Cboe</a>) summarizes the volatility implied by S&P 500 index options over the next 30 calendar days, expressed as an annualized percentage.
+_In particular,_ the VIX (methodology from <a href="https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf" target="_blank">Cboe</a>) summarizes the volatility implied by S&P 500 index options over the next 30 calendar days, expressed as an annualized percentage.
 
 _Starting from the previous notes_ on the risk-neutral expected quadratic variation of the forward price, Cboe selects eligible S&P 500 options with expiry around the 30-day target: one with near-term expiration and one with next-term expiration.
 
@@ -3214,9 +3219,9 @@ $$
 F = K^* + e^{rT}(C(K^*) - P(K^*)).
 $$
 
-We now denote by $K_0$ the strike equal to $F_t$.
+We now denote by $K_0$ the first available strike at or below $F$.
 
-_Then_ for each maturity, Cboe selects all the puts with $K_i < K_0$ and calls with $K_i > K_0$ and for each of the two expirations _(many options from two expiration dates with many option prices at different strikes)_, Cboe calculates the following:
+_Then_ for each maturity, Cboe selects puts with $K_i < K_0$ and calls with $K_i > K_0$, using the average of the call and put midpoint prices at $K_0$, and for each of the two expirations _(many options from two expiration dates with many option prices at different strikes)_, Cboe calculates the following:
 
 $$
 \sigma^2(T) = \frac{2}{T}\sum_i \frac{\Delta K_i}{K_i^2}e^{RT}Q(K_i) - \frac{1}{T}\left(\frac{F}{K_0} - 1\right)^2
@@ -3239,7 +3244,7 @@ $$
 \mathrm{VIX} = 100\sqrt{\sigma_{30}^2}
 $$
 
-_Empirically,_ Jiang and Tian in their 2005 paper titled "" find that implied volatility is a better predictor of future realized volatility than past historical volatility. _Furthermore,_ model-free implied volatility includes the information in Black-Scholes implied volatility.
+_Empirically,_ Jiang and Tian in their 2005 paper <a href="https://doi.org/10.1093/rfs/hhi027" target="_blank">"The Model-Free Implied Volatility and Its Information Content"</a> find that implied volatility is a better predictor of future realized volatility than past historical volatility. _Furthermore,_ model-free implied volatility includes the information in Black-Scholes implied volatility.
 
 ---
 <br/>
@@ -3279,10 +3284,13 @@ Large returns tend to be followed by large ones and small returns by small ones:
 
 <b>Volatility is mean reverting</b>
 
-Ait-Sahalia, Li, and Li in their 2021 paper "" fit a CIR process for variance Vt:
-dVt = κ(α − Vt)dt + ξpVtdBt
+Ait-Sahalia, Li, and Li in their 2021 papers <a href="https://doi.org/10.1093/rfs/hhaa041" target="_blank">"Implied Stochastic Volatility Models"</a> and <a href="https://doi.org/10.1016/j.jeconom.2020.07.006" target="_blank">"Closed-form Implied Volatility Surfaces for Stochastic Volatility Models with Jumps"</a> consider stochastic volatility. They fit a CIR process for variance $V_t$:
 
-to S&P 500 index option data for the period 2007-2017 and obtain the following parameter values (ρ is the estimated correlation between volatility changes and index returns):
+$$
+dV_t = \kappa(\alpha - V_t)\,dt + \xi\sqrt{V_t}\,dB_t
+$$
+
+to S&P 500 index option data for the period 2007-2017 and obtain the following parameter values ($\rho$ is the estimated correlation between volatility changes and index returns):
 
 
 
@@ -3312,59 +3320,141 @@ For equity index options, implied volatility is usually lowest for options that 
 
 The volatility risk premium arises from the fact that on average,<b> implied volatility (variance) exceeds realized volatility (variance)</b>.
 
-The premium is <b>negatice<7b>, _therefore_ to benef capture it one should <b>short option portfolios </b> or <b>volatility/variance swaps</b> in order to earn positive retrusn hen realized volatility during the contract is below implied volatility _(and earn negative returns in the oppisite case)_.
+The premium is <b>negative</b>, _therefore_ to capture it one should <b>short option portfolios </b> or <b>volatility/variance swaps</b> in order to earn positive returns when realized volatility during the contract is below implied volatility _(and earn negative returns in the opposite case)_.
 
 <b>Option returns</b> 
 
-Coval and SHumway in their 2001 paper "" investigate the return on S&è500 options during 1990-5 and those on s&p100 during 1986-85.
+Coval and Shumway in their 2001 paper <a href="https://doi.org/10.1111/0022-1082.00352" target="_blank">"Expected Option Returns"</a> investigate the return on S&P 500 options during 1990-5 and those on S&P 100 during 1986-85.
 
-Thei <b>theoretical prediction</b> says that if the <b>stochastic discount factor</b is <b>negatiely</b> correlated with the price of a given security, _then_:
-- any <b> call option</b> on that security will a posivie exepcted return that is <b>increasing the strike price</b> and that exceeds the return on the underlying _(a call option is alevered position on the underlying and higher the strike price, higher the levrage)_ 
-- any <b>put option</b> on that security will havn expected retrun bwoe the risk-ree rate that ia <b>increasing inthe strike price</b> _(intuition: the leverage is lower for higher strike price)_
+Their <b>theoretical prediction</b> says that if the <b>stochastic discount factor</b> is <b>negatively</b> correlated with the price of a given security, _then_:
+- any <b> call option</b> on that security will have a positive expected return that is <b>increasing in the strike price</b> and that exceeds the return on the underlying _(a call option is a levered position on the underlying and the higher the strike price, the higher the leverage)_
+- any <b>put option</b> on that security will have an expected return below the risk-free rate that is <b>increasing in the strike price</b> _(intuition: the leverage is lower for a higher strike price)_
 
-_NOte that_ these results do _NOT_ require Black-scholes to hold. _However,_ in the Black-Schole scase, leverage and expected returns can be computed in closde form.
+_Note that_ these results do _NOT_ require Black–Scholes to hold. _However,_ in the Black–Scholes case, leverage and expected returns can be computed in closed form.
 
-_Indeed,_ start by the market beta of a call option, give by:
+_Indeed,_ start with the market beta of a call option, given by:
 
-\beta_C_C = \frac{S_n N(d_1)}{C_t}\beta_S 
+$$
+\beta_C = \frac{S_t e^{-q(T-t)} N(d_1)}{C_t}\beta_S
+$$
 
-where \beta_S is the beta of the underlying and N() denotes the standard normal cuuiltive distribution function.
+where $\beta_S$ is the beta of the underlying and $N()$ denotes the standard normal cumulative distribution function.
 
-_SImilarly,_ the market beta of a put option is given by: 
+_Similarly,_ the market beta of a put option is given by:
 
-Beta_P = - \frac{S_t N(-d_1)}{P_t} \beta_S
+$$
+\beta_P = - \frac{S_t e^{-q(T-t)} N(-d_1)}{P_t} \beta_S
+$$
 
 _Therefore,_ based on the underlying’s risk premium, one can compute expected option returns as a function of the options’ strike price or moneyness.
 
-The chart below reports expected gross returns for put and call options as a function of their risk-neutral probability of exercise (N(d2) for calls and N(−d2) for puts) for different values of the risk premium on the underlying.
+The chart below reports expected gross returns for put and call options as a function of their risk-neutral probability of exercise ($N(d_2)$ for calls and $N(-d_2)$ for puts) for different values of the risk premium on the underlying.
 
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/third-semester/vol-options.png)
 </div>
 
-_Furthermore,_ we have that for call:
-- call options earn positive average returns in excess on theunderlying but returns are not statsitically sigifcant 
-- _(consistent with theory)_ these acerage returns increase in the strike price 
-- call returns have <b>positive skweness</b> increasing in the strike rice 
+_Furthermore,_ we have that for calls:
+- call options earn positive average returns in excess of the underlying but returns are not statistically significant
+- _(consistent with theory)_ these average returns increase in the strike price
+- call returns have <b>positive skewness</b> increasing in the strike price
 
-_On the other hand_, for put: 
-- put optios retrusn are economically and statistically negative 
-- (consistent with theory) average retrurn increase monotonically in the trike price 
-- put returns have positive skeqness decreasing in the strike.
+_On the other hand_, for puts:
+- put option returns are economically and statistically negative
+- (consistent with theory) average returns increase monotonically in the strike price
+- put returns have positive skewness decreasing in the strike.
 
 <br/>
-<v>Straddle Strategy</b>+
+<b>Straddle Strategy</b>
 
-Call and pyt optios earn returs from a delta, _i.e._ the stock exposure to movements in the price of the underlying. _An aslterntive,_ is to consider returns on <b>zero-beta stradddles</b> rhat, _under the Black-Scholes,_ should have average return equal to the risk free rate.
+Call and put options earn returns from a delta, _i.e._ the stock exposure to movements in the price of the underlying. _An alternative,_ is to consider returns on <b>zero-beta straddles</b> that, _under Black–Scholes,_ should have an average return equal to the risk-free rate.
 
-The idea behind the straddle strategy is going long with a call and a put on the same asset, _typically_ with the same strike and expiratiob.
+The idea behind the straddle strategy is going long with a call and a put on the same asset, _typically_ with the same strike and expiration.
 
-Denot with w the fraction of wealth invested in call options, _them_ the straddel's return is given by: 
+Denote with $w$ the fraction of wealth invested in call options, _then_ the straddle's return is given by:
 
-R_v 0 wR_c + (1 - w)rp_
+$$
+R_v = wR_c + (1 - w)R_p
+$$
 
-where R_c and R_p denote the call and put retruns. Also, we can firstly calcula the beta of the strategy and put it to zero, _such that:_ 
+where $R_c$ and $R_p$ denote the call and put returns. Also, we can firstly calculate the beta of the strategy and set it to zero, _such that:_
 
-\beta_v = w \beta-c + (1 - w)beta_p = 0 \implies \\
+$$
+\beta_v = w\beta_c + (1 - w)\beta_p = 0
+\implies w = \frac{-\beta_p}{\beta_c - \beta_p}.
+$$
 
-e = \frac{-\beta_p}{\beta_c - \beta_p}
+<b>Option Returns and Moneyness</b>
+
+Ziegler and Ziemba in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider option returns over the whole range of available strike prices using S&P 500 futures options for 1985-2010, grouping them according to their risk-neutral probability of finishing in the money. It also compares.
+
+For each option, they calculate:
+- <b>unhedged return</b>, by buying and holding the option
+- <b>statically delta-hedged return</b>, by buying the option and taking an offsetting futures position without adjusting it.
+
+The main finding is that, _in the historical sample,_ many options _(especially OTM options)_ paid back much less than their price on average.
+
+Consider now the call and put prices in <b>forward-value terms</b>, _i.e._
+
+$$
+C_F = F_t N(d_1) - K N(d_2)
+$$
+
+$$
+P_F = K N(-d_2) - F_t N(-d_1)
+$$
+
+where $F_t$ is the futures price when the option is purchased, $\tau = T - t$ the time to maturity, $\sigma$ the annualized volatility, $r$ the risk-free rate and $N(x)$ the cumulative standard normal distribution and $d_1, d_2$ are, _consistent with Black–Scholes:_
+
+$$
+d_1 = \frac{\ln(F_t/K) + \frac{1}{2}\sigma^2\tau}{\sigma\sqrt{\tau}},
+\qquad d_2 = d_1 - \sigma\sqrt{\tau}.
+$$
+
+_Note that_ forward value means the future value of the premium, not the price paid today. If $C_t$ is the call premium paid today, then, under the stated constant-rate convention we have $C_F = e^{r\tau} C_t$.
+
+For each observed option price, the researchers find the volatility $\sigma$ that makes the Black–Scholes formula reproduce the price _(i.e. the implied volatility)_ and they put it into $d_2$ in order to define the <b>implied odds</b> _($N(d_2)$ for calls, $N(-d_2)$ for puts)_ that describe how likely the option is to finish in the money under this model and the risk-neutral measure.
+
+_Intuition:_ the implied odds combine the current futures price relative to the strike, time to maturity and the implied volatility, making options from different dates and strikes more comparable.
+
+_Then,_ at expiration, payoffs are calculated as:
+
+$$
+C_T = \max(F_T - K, 0)
+$$
+
+$$
+P_T = \max(K - F_T, 0)
+$$
+
+and the corresponding returns as:
+
+$$
+R_{\mathrm{unhedged}} = \frac{C_T}{C_t} - e^{r\tau}
+$$
+
+_Then_, considering the delta _(how much an option's value changes for a small change in the underlying)_ the researchers build the hedging positions and calculate the hedge payoff as:
+
+$$
+\text{Hedge payoff} = -\Delta_t(F_T - F_t)
+$$
+
+and the excess return from the hedged positions as _(the delta of the present-value premium includes a discount factor, so the precise hedge ratio depends on the pricing and financing convention)_:
+
+$$
+R_{\mathrm{hedged}} = \frac{\text{Option payoff} - \Delta_t(F_T - F_t)}{\text{Option premium}} - e^{r\tau}.
+$$
+
+_Note that_ in this case delta hedges are static, so only the initial value was used and they do not incorporate all the market risk.
+
+The researchers then group options into buckets of width 0.05 and construct a portfolio whose average implied odds equal the center of each bucket and they found that:
+
+- For 1998–2010, unhedged calls paid about 88 cents per dollar invested, on average.
+- Hedged calls paid about 82 cents per dollar invested, on average.
+- Calls with low implied odds had especially low average gross payoffs.
+- Deep out-of-the-money puts had average gross payoffs of about 3 cents per dollar unhedged and 8 cents hedged.
+- Deep in-the-money puts had average payoffs closer to one dollar per dollar invested.
+
+The idea is that <b>OTM options act as insurance</b>, since they pay when the market declines, so investors value them because they provide insurance when markets go badly _(they can therefore be willing to pay more for it than its average physical payoff alone would justify)_
+
+_However,_ note that these are not mispriced contracts: An option can have a negative expected excess return without offering an arbitrage opportunity _(similarly, an insurance contract can have negative average money return while still providing protection)_. Also, consider that risk-neutral odds are not real-world odds _(no-arbitrage pricing does not generally say that every option must have a positive or zero expected excess return under the real-world probability distribution)_
