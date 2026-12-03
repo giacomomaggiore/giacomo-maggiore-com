@@ -98,10 +98,13 @@ function Composer({ pageKey, parentId, label, name, onNameChange, disabled, onPo
 
 function CommentView({ comment, onReply }: { comment: Comment; onReply?: () => void }) {
   return <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
-    <div className="min-w-0 grow basis-32 [overflow-wrap:anywhere]">
+    <div className="min-w-0 grow basis-32 text-sm [overflow-wrap:anywhere]">
       {comment.deletedAt
         ? <span className="text-neutral-500">Deleted comment</span>
-        : <><strong className="font-bold">{comment.displayName}:</strong>{' '}<span className="whitespace-pre-wrap italic">{comment.body}</span></>}
+        : <><strong className="font-bold">{comment.displayName}{comment.isVerified && <svg role="img" aria-label="Verified comment" viewBox="0 0 16 16" className="ml-1 inline h-3 w-3 align-[-0.125em]">
+          <circle cx="8" cy="8" r="8" fill="currentColor" />
+          <path d="m4 8 2.5 2.5L12 5" fill="none" stroke="white" strokeWidth="1.5" className="dark:stroke-black" />
+        </svg>}:</strong>{' '}<span className="whitespace-pre-wrap">{comment.body}</span></>}
     </div>
     <div className="ml-auto flex flex-wrap items-baseline justify-end gap-x-1">
       <span aria-hidden="true" className="text-xl font-bold leading-none text-neutral-500">•</span>

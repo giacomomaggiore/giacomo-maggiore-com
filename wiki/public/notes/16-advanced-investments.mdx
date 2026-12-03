@@ -3184,7 +3184,7 @@ $$
 = 2\int_0^\infty \frac{C(T,K)-\max(S_t-B_t(T)K,0)}{B_t(T)K^2}\,dK. \tag{31}
 $$
 
-We now use put-call parity $C(T,K) - P(T,K) = S_t - B_t(T)K$ and we only consider $K$ such that $S_t - B_t(T)K > 0.
+We now use put-call parity $C(T,K) - P(T,K) = S_t - B_t(T)K$ and we only consider $K$ such that $S_t - B_t(T)K > 0$.
 
 _Therefore,_ we can write expected unconditional variance as:
 
@@ -3324,7 +3324,7 @@ The premium is <b>negative</b>, _therefore_ to capture it one should <b>short op
 
 <b>Option returns</b> 
 
-Coval and Shumway in their 2001 paper <a href="https://doi.org/10.1111/0022-1082.00352" target="_blank">"Expected Option Returns"</a> investigate the return on S&P 500 options during 1990-5 and those on S&P 100 during 1986-85.
+Coval and Shumway in their 2001 paper <a href="https://doi.org/10.1111/0022-1082.00352" target="_blank">"Expected Option Returns"</a> investigate the return on S&P 500 options during 1990–1995 and those on S&P 100 during 1986–1995.
 
 Their <b>theoretical prediction</b> says that if the <b>stochastic discount factor</b> is <b>negatively</b> correlated with the price of a given security, _then_:
 - any <b> call option</b> on that security will have a positive expected return that is <b>increasing in the strike price</b> and that exceeds the return on the underlying _(a call option is a levered position on the underlying and the higher the strike price, the higher the leverage)_
@@ -3386,7 +3386,7 @@ $$
 
 <b>Option Returns and Moneyness</b>
 
-Ziegler and Ziemba in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider option returns over the whole range of available strike prices using S&P 500 futures options for 1985-2010, grouping them according to their risk-neutral probability of finishing in the money. It also compares.
+Ziegler and Ziemba in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider option returns over the whole range of available strike prices using S&P 500 futures options for 1985-2010, grouping them according to their risk-neutral probability of finishing in the money. They also compare unhedged and statically delta-hedged returns.
 
 For each option, they calculate:
 - <b>unhedged return</b>, by buying and holding the option
@@ -3458,3 +3458,82 @@ The researchers then group options into buckets of width 0.05 and construct a po
 The idea is that <b>OTM options act as insurance</b>, since they pay when the market declines, so investors value them because they provide insurance when markets go badly _(they can therefore be willing to pay more for it than its average physical payoff alone would justify)_
 
 _However,_ note that these are not mispriced contracts: An option can have a negative expected excess return without offering an arbitrage opportunity _(similarly, an insurance contract can have negative average money return while still providing protection)_. Also, consider that risk-neutral odds are not real-world odds _(no-arbitrage pricing does not generally say that every option must have a positive or zero expected excess return under the real-world probability distribution)_
+
+---
+<br/>
+<b>CBOE Put Index</b>
+
+Since index put options are richly priced, a common strategy is to short them. The CBOE Put Index shows the performance of a hypothetical portfolio that sells S&P 500 put options against collateralized cash reserves in a money market account.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/cboe-index.png)
+</div>
+
+The idea is that this portfolio has a lower average return than the S&P 500, but a much lower standard deviation and its returns are more <b>negatively skewed</b> and have a <b>higher kurtosis</b>. Indeed we have:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/cboe-index-2.png)
+</div>
+
+---
+<b>Variance Swaps</b>
+
+A variance swap is an OTC contract that at maturity pays the difference between an estimate of <b>realized variance</b> and the <b>fixed variance swap rate</b> agreed at the start. If we denote by $L$ the notional value, $RV_{t,T}$ the realized variance in $[t,T]$, $SW_{t,T}$ the fixed variance, the payoff of the long side at $T$ is:
+
+$$
+\Pi_T = L(RV_{t,T} - SW_{t,T}),
+$$
+
+
+_As is the case for most other swaps,_ the contract parameters are set such that the variance swap costs zero to enter. Thus, the variance swap rate represents the risk-neutral expected value of the realized variance:
+
+$$
+SW_{t,T} = \mathbb{E}_t^{\mathbb{Q}}[RV_{t,T}]
+$$
+
+Since variance swaps are OTC, it's difficult to obtain data. _However,_ they can be synthesized using a static portfolio of OTC call and put options and dynamic trading in the underlying.
+
+_In particular,_ denote $S_t$ the spot price of the asset and $F_t$ its forward price for maturity $T$. Carr and Wu in their 2009 paper <a href="https://doi.org/10.1093/rfs/hhn038" target="_blank">"Variance Risk Premiums"</a> show that the variance swap rate is given by:
+
+$$
+\mathbb{E}_t^{\mathbb{Q}}[RV_{t,T}]
+= \frac{2}{T-t}\int_0^\infty
+\frac{\Theta_t(T,K)}{B_t(T)K^2}\,dK + \varepsilon
+$$
+
+where $B_t(T)$ is the price of a zero-coupon bond with expiry $T$, $\Theta_t(T,K)$ the price of an OTM option with strike and maturity $K$, $T$ and $\varepsilon$ is an approximation error.
+
+
+The payoff at maturity of the individual options included in the replication portfolio and of the overall option portfolio are shown below.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/variance-swaps.png)
+</div>
+
+_Also,_ note that a realized estimate of the <b>variance risk premium</b> of the swap can be calculated as:
+
+$$
+VRP_{t,T} = RV_{t,T} - SW_{t,T}
+$$
+
+and the excess return in continuously compounded form, called <b>log variance risk premium</b>:
+
+$$
+LRP_{t,T} = \ln\left(\frac{RV_{t,T}}{SW_{t,T}}\right)
+$$
+
+Carr and Wu report that momentum, term and default spreads cannot explain the variance risk premium, so they conclude that:
+- either there's a large inefficiency in the market
+- the majority of risk variance is generated by an independent risk factor
+
+_Furthermore,_ the fact that the variance risk premium is negative indicates that investors view increases in market volatility as unfavorable shocks and are willing to pay a large premium to hedge against them.
+
+_In a similar way,_ Bollerslev et al. in their 2009 paper <a href="https://doi.org/10.1093/rfs/hhp008" target="_blank">"Expected Stock Returns and Variance Risk Premia"</a> show that the variance risk premium positively predicts stock-market returns. They define the premium as implied variance minus realized variance, the opposite sign to the convention above.
+
+---
+<br/>
+<b>Timing Option and Volatility Exposure</b>
+
+We now understand if it is possible to improve returns by timing option and volatility exposure, given the following questions:
+- Given the mean-reverting nature of volatility, is buying options/volatility when volatility is low and selling them when volatility is high a good idea?
+- Do option returns depend on options’ time to expiration?

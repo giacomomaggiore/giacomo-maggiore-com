@@ -5,6 +5,7 @@ export type Comment = {
   pageKey: string
   parentId: string | null
   displayName: string | null
+  isVerified: boolean
   body: string | null
   createdAt: string
   deletedAt: string | null
@@ -14,7 +15,7 @@ export type CommentPage = { comments: Comment[]; nextCursor: string | null }
 export type ThreadPage = CommentPage & { replies: Record<string, CommentPage> }
 type CommentRow = {
   id: string; page_key: string; parent_id: string | null; display_name: string | null
-  body: string | null; created_at: string; deleted_at: Date | string | null
+  body: string | null; is_verified: boolean; created_at: string; deleted_at: Date | string | null
 }
 const PAGE_SIZE = 10
 export class InvalidParentError extends Error {}
@@ -25,19 +26,20 @@ function database() {
 }
 
 function commentRow(row: Record<string, unknown>): CommentRow {
-  const { id, page_key, parent_id, display_name, body, created_at, deleted_at } = row
+  const { id, page_key, parent_id, display_name, body, is_verified, created_at, deleted_at } = row
   if (typeof id !== 'string' || typeof page_key !== 'string' || (parent_id !== null && typeof parent_id !== 'string') ||
       (display_name !== null && typeof display_name !== 'string') || (body !== null && typeof body !== 'string') ||
-      typeof created_at !== 'string' || (deleted_at !== null && !(deleted_at instanceof Date) && typeof deleted_at !== 'string')) {
+      typeof is_verified !== 'boolean' || typeof created_at !== 'string' || (deleted_at !== null && !(deleted_at instanceof Date) && typeof deleted_at !== 'string')) {
     throw new Error('Invalid comment record')
   }
-  return { id, page_key, parent_id, display_name, body, created_at, deleted_at }
+  return { id, page_key, parent_id, display_name, body, is_verified, created_at, deleted_at }
 }
 
 function publicComment(row: CommentRow): Comment {
   return {
     id: row.id, pageKey: row.page_key, parentId: row.parent_id,
     displayName: row.deleted_at ? null : row.display_name,
+    isVerified: !row.deleted_at && row.is_verified,
     body: row.deleted_at ? null : row.body,
     createdAt: row.created_at, deletedAt: row.deleted_at instanceof Date ? row.deleted_at.toISOString() : row.deleted_at,
   }

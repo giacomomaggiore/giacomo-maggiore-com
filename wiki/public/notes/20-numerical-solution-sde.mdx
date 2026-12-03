@@ -794,12 +794,12 @@ print("variance ≈", z.var())
 
 #mean ≈ -0.0024074937397393107
 # variance ≈ 1.0033222307341456
+```
 
-_Note that in this specific function, we are sampling $m$ points in $\mathbb{R}^2$ and then "unrolling" their coordinates to get back with $n$ individual numbers in $\mathbb{R}^1$.
+_Note that_ in this specific function, we are sampling $m$ points in $\mathbb{R}^2$ and then "unrolling" their coordinates to get back with $n$ individual numbers in $\mathbb{R}^1$.
 
 _Indeed,_ instead of returning a 2D array of shape $(m, 2)$ (which would represent $m$ points in $\mathbb{R}^2$), the function allocates a 1D array z of length $2 * m$.
 
-```
 <br/>
 ---
 <br/>
@@ -4639,3 +4639,884 @@ $$
 \sup_t\|X_t-\bar Y_t\|_{L^p}
 \le\left\|\sup_t\|X_t-\bar Y_t\|\right\|_{L^p}.
 $$
+
+---
+
+## <b>Euler-Maruyama beyond the globally Lipschitz case</b>
+
+In this section, we explore Gronwall's lemmas, almost sure convergence, divergence and implicit and tamed remedies. _The main conceptual point_ of this section is that <b>pathwise convergence and moment convergence are different questions</b>.
+
+<b>Lemma | Continuous Gronwall</b>
+
+Let $T, \beta \ge 0$, $\alpha \in \mathbb{R}$, $f \in L^1([0,T])$. Also assume
+
+$$
+f(t) \le \alpha + \beta \int_0^t f(s)\,ds
+$$
+
+so we have
+
+$$
+f(t) \le \alpha e^{\beta t}
+$$
+
+<b>Lemma | Discrete Gronwall</b>
+
+Let $N \in \mathbb{N}$, $\beta \ge 0$, $\alpha \in \mathbb{R}$ and suppose:
+
+$$
+f_n \le \alpha + \beta \sum_{k=0}^{n-1} f_k.
+$$
+
+that, _in the discrete case,_ rewrites as
+
+$$
+f_n \le \alpha(1 + \beta)^n \le |\alpha|e^{\beta n}.
+$$
+
+---
+
+
+We now recall that, _if we consider the following SDE:_
+
+$$
+dX_t = \mu(X_t)\,dt + \sigma(X_t)\,dW_t, \quad X_0 = \xi
+$$
+
+with globally Lipschitz coefficients, on the grid $t_n = nh$, $h = T/N$, the Euler-Maruyama approximation is:
+
+$$
+Y_{n+1} = Y_n + \mu(Y_n)h + \sigma(Y_n)\Delta W_n.
+$$
+
+Consider now $\bar Y$ the <b>linearly interpolated </b> grid process.
+
+<b>Theorem | Strong Convergence</b>
+
+For $p \ge 2$, we have:
+
+$$
+\sup_{t \in [0,T]} \|X_t - \bar Y_t\|_{L^p} \le CN^{-1/2}
+$$
+
+if we set $A = L_\mu \sqrt{T} + L_\sigma \sqrt{\frac{p(p-1)}{2}}$
+
+we have the explicit estimate:
+
+$$
+\sup_{t\in[0,T]} \|X_t - \bar Y_t\|_{L^p}
+\le \exp\!\left(\sqrt{T}+(T+T^2)A^2\right)
+\|X\|_{C^{1/2}([0,T];L^p)}N^{-1/2}.
+$$
+
+<b>Lemma: from $L^p$ rates to almost sure rates</b>
+
+Let $Y_N : \Omega \to \mathbb{R}$. If $p > 0$, $\alpha > 1/p$, $0 < \beta < \alpha - 1/p$, then we have that
+
+$$
+\left\|\sup_{N\ge 1} N^\beta |Y_N|\right\|_{L^p}
+\le \left(\sum_{N=1}^\infty N^{(\beta-\alpha)p}\right)^{1/p}
+\sup_{N\ge 1} N^\alpha\|Y_N\|_{L^p}.
+$$
+
+so, if $\sup_{N\ge 1} N^\alpha\|Y_N\|_{L^p} < \infty$, then also for every $\beta < \alpha - 1/p$
+
+$$
+\sup_{N\ge 1} N^\beta |Y_N| < \infty \quad \text{a.s.}
+$$
+
+---
+
+<b>Corollary | Almost sure convergence of Euler Maruyama</b>
+
+From the previous theorem, we have the uniform strong estimate:
+
+$$
+\left\|\sup_{t\in[0,T]} \|X_t - \bar Y_t^N\|\right\|_{L^p} \le C_p \sqrt{\frac{1 + \log N}{N}}
+$$
+
+and note that for every $\alpha < 1/2$, $N^\alpha \sqrt{\frac{1 + \log N}{N}}$ is <b>bounded</b>. So, _from the lemma,_ if the estimate holds for arbitrarily large $p$, then for every $\epsilon \in (0, 1/2)$ there is a finite random variable $C(\omega)$ such that
+
+$$
+\sup_{t \in [0,T]} \|X_t - \bar Y_t^N\| \le C(\omega) N^{-1/2+\epsilon}
+$$
+
+---
+<br/>
+<b>Theorem | Almost sure convergence under local assumptions</b>
+
+The notes next return to the general Section 4.1 setting:
+
+- $O \subseteq \mathbb{R}^d$ open;
+- $\mu, \sigma$ only locally Lipschitz on $O$;
+- $X$ is a solution staying in $O$;
+- $\bar{\mu}, \bar{\sigma}$ are Borel extensions to $\mathbb{R}^d$.
+
+Theorem 4.5.1 states that the same pathwise rate survives: for every
+
+$$
+\varepsilon \in (0, 1/2)
+$$
+
+there is a finite $C(\omega)$ such that
+
+$$
+\sup_{t \in [0,T]} \|X_t - \bar{Y}_t^N\|
+\leq C(\omega)N^{-1/2+\varepsilon}
+$$
+
+for every $N$, almost surely.
+
+_Note that_ this is a much more local statement than the global $L^p$-theory.
+
+---
+<br/>
+<b>Theorem | Divergence of explicit Euler moments</b>
+
+Consider the scalar SDE: $dX_t = \mu(X_t)\,dt + \sigma(X_t)\,dW_t$ with $X_0 = \xi$
+
+Assume also:
+
+- $\mathbb{P}(\sigma(\xi) \neq 0) > 0$
+- $\mathbb{E}|X_T|^p < \infty$ for some $p > 0$
+- for some $\varepsilon > 0$:
+
+  $$
+  |\mu(x)| + |\sigma(x)| \geq \varepsilon |x|^{1+\varepsilon}
+  $$
+
+  whenever $|x| \geq 1/\varepsilon$.
+
+Then for all $q \in (0, p]$ we have
+
+$$
+\mathbb{E}|X_T - \bar Y_T^N|^q \to \infty
+$$
+
+$$
+\mathbb{E}|\bar Y_T^N|^q \to \infty.
+$$
+
+So we have that explicit Euler can converge almost surely while its moments diverge. This happens because rare Euler trajectories may become astronomically large, destroying uniform integrability and hence the moments.
+
+---
+<br/>
+<b>Stochastic Ginzburg-Landau example</b>
+
+Consider now the following SDE:
+
+$$
+dX_t = (\alpha X_t - \delta X_t^3)\,dt + (\beta X_t + \bar\beta)\,dW_t.
+$$
+
+in the special case:
+
+$$
+dX_t = -X_t^3\,dt + X_t\,dW_t
+$$
+
+so we have that $\mu(x) = -x^3$, $\sigma(x) = x$.
+
+
+_Note that in this case,_ rare Euler trajectories may become astronomically large, destroying uniform integrability and hence the moments.
+
+_Indeed,_ if we see:
+
+$$
+Y_{n+1} = Y_n - hY_n^3 + Y_n\Delta W_n.
+$$
+
+In this case, if $|Y_n|$ becomes too large, the cubic can overshoot to the other side with a much larger magnitude, implying <b>Euler instability</b>.
+
+---
+<br/>
+<b>Drift-implicit Euler Maruyama</b>
+
+The drift-implicit scheme is:
+
+$$
+Y_{n+1} = Y_n + h\mu(Y_{n+1}) + \sigma(Y_n)\Delta W_n
+$$
+
+This is also called <b>backward</b> or <b>semi-implicit Euler Maruyama</b>.
+
+_Consider now the following example._ Unlike explicit Euler, the drift uses the new, unknown value $Y_{n+1}$. Each step therefore requires solving an equation; the diffusion term remains explicit.
+
+For the preceding example $\mu(x)=-x^3$ and $\sigma(x)=x$:
+
+Explicit Euler gives $Y_{n+1}=Y_n-hY_n^3+Y_n\Delta W_n$. For large $|Y_n|$, the cubic term can overshoot and produce an even larger value.
+
+Drift-implicit Euler instead solves
+
+$$
+Y_{n+1}+hY_{n+1}^3=Y_n+Y_n\Delta W_n.
+$$
+The left side is strictly increasing, so this equation has a unique solution. The cubic drift now acts to pull the new value toward zero rather than overshooting explicitly.
+
+### Proposition 4.5.5 — Unique solvability of the implicit step
+
+Assume $\mu:\mathbb{R}^d \to \mathbb{R}^d$ is locally Lipschitz and satisfies the one-sided Lipschitz condition. If $Lh < 1$, then $F_h(x)=x-h\mu(x)$ is <b>bijective</b>. Therefore $x=y+h\mu(x)$ has exactly one solution for every right-hand side $y$.
+
+For $\mu(x)=-x^3$, we have
+
+$$
+\mu'(x)=-3x^2 \leq 0,
+$$
+
+so the one-sided Lipschitz constant can be taken as $L=0$. The implicit step is therefore uniquely solvable for every $h>0$.
+
+For the cubic example we have:
+
+$$
+Y_{n+1}=Y_n-hY_{n+1}^3+Y_n\Delta W_n,
+$$
+
+
+The left-hand side is strictly increasing, making the scalar nonlinear solve especially simple.
+
+<br/>
+<b>Definition | Increment-tamed Euler-Maruyama</b>
+
+We define the ordinary Euler increment as:
+
+$$
+\Delta_n = h\mu(Y_n) + \sigma(Y_n)\Delta W_n.
+$$
+
+_Instead,_ we define the increment-tamed scheme as:
+
+
+$$
+Y_{n+1} = Y_n + \frac{\Delta_n}{\max\{1,h\|\Delta_n\|\}}.
+$$
+
+_Note that_ for small increments both agree. _However, for large increments,_ the denominator reduces the magnitude _(also note that the increment-tamed method is still implicit)_.
+
+```python
+
+def implicit_cubic_step(y_old, dW, h, n_newton=25):
+    # Solve z + h z^3 = y_old(1+dW).
+    target = y_old*(1.0 + dW)
+    z = target
+    for _ in range(n_newton):
+        z -= (z + h*z**3 - target)/(1.0 + 3.0*h*z**2)
+    return z
+
+Y_impl = np.empty(N+1)
+Y_tamed = np.empty(N+1)
+Y_impl[0] = 1.0
+Y_tamed[0] = 1.0
+
+for n, dW in enumerate(dW_star):
+    Y_impl[n+1] = implicit_cubic_step(Y_impl[n], dW, h)
+
+    raw = -h*Y_tamed[n]**3 + Y_tamed[n]*dW
+    Y_tamed[n+1] = Y_tamed[n] + raw/max(1.0, h*abs(raw))
+```
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/numerical-sol-sde/increments-tamed.png)
+</div>
+
+_So... to sum up_, the logical picture is:
+
+
+$$
+\text{local error} + \text{ Burkholder–Davis–Gundy inequalities} + \text{discrete Gronwall}
+\Longrightarrow L^p\text{-strong convergence}
+$$
+
+under global Lipschitz assumptions.
+
+Then
+
+$$
+L^p\text{-rates for sufficiently large } p
+\Longrightarrow \text{almost sure rates}
+$$
+
+But under merely local Lipschitz assumptions:
+
+$$
+\text{a.s. convergence} \not\Rightarrow L^p\text{ convergence}.
+$$
+
+Superlinear coefficients can create rare explosive Euler trajectories.
+
+---
+
+## Stratonovich Integration and Stochastic Taylor Expansions
+
+In this section, we spend some time building better numerical approximations of stochastic differential equations, starting from the central idea _(familiar from Taylor expansions)_ that we can approximate a "complicated" change by adding terms of increasing importance.
+
+_However,_ the main difference is that in an SDE we have a random path, so the terms must describe both the equations and the path driving it.
+
+_In this section,_ we use <b>Stratonovich integration</b> of the form:
+
+$$
+dX_t = V_0(X_t)\,dt + V_1(X_t)\circ dW_t.
+$$
+
+Where $X_t$ is the quantity being modeled, $V_0$ the systematic motion, and $W_t$ a Brownian motion. $V_1$ represents how strongly the random path affects $X$ and the circle represents the Stratonovich integration.
+
+_Recall that_ the Stratonovich integration uses the midpoint value of $H$ in the approximation of the sums, _not_ the left endpoints used by Itô.
+
+For Stratonovich integration, we have the chain rule equality as follows, which looks like ordinary calculus:
+
+$$
+df(X_t) = f'(X_t)\circ dX_t.
+$$
+
+_Note that_ Stratonovich and Itô are different conventions. Therefore, if we change it, we also need to adjust the drift to describe the same process. _Indeed,_ the following Stratonovich form:
+
+$$
+dX_t = aX_t\,dt + bX_t\circ dW_t
+$$
+
+is equal to the Itô equation:
+
+$$
+dX_t = \left(a+\frac12b^2\right)X_t\,dt+bX_t\,dW_t
+$$
+
+where the extra term accounts for the accumulated effect of Brownian motion.
+
+_In general,_ the precise relation with the Itô integral is:
+
+$$
+\int_0^t H_s\circ dW_s = \int_0^t H_s\,dW_s + \frac{1}{2}[H,W]_t.
+$$
+
+Thus the difference between Itô and Stratonovich integration is exactly a quadratic-covariation correction.
+
+---
+<br/>
+<b>Vector fields</b>
+
+Consider the vector field $V: \mathbb{R}^d \to \mathbb{R}^d$. It can also act on smooth scalar-valued functions as the first-order <b>differential operator</b>:
+
+$$
+(Vf)(x)=Df(x)V(x).
+$$
+
+_Intuition:_ $Vf$ calculates, if the system moves in the direction prescribed by $V$, how quickly does $f$ change?
+
+Applying two operators, $V_iV_jf$, asks about a more refined interaction between two movements. Their order matters in general: moving in one direction and then another can produce a different result from reversing the order.
+
+_Indeed,_ the commutator is the Lie bracket:
+
+$$
+[V_i, V_j] = V_i V_j - V_j V_i
+$$
+
+_This noncommutativity is one reason why words, where order matters, rather than only powers, are the natural indexing objects._
+
+---
+<br/>
+<b>Stratonovich Chain Rule</b>
+
+For the Stratonovich SDE, we have:
+
+$$
+df(X_t)=(V_0f)(X_t)\,dt+\sum_{i=1}^m(V_if)(X_t)\circ dW_t^i.
+$$
+
+We introduce now the augmented driver $Z_t = (Z_t^0, Z_t^1,\ldots,Z_t^m) = (t, W_t^1,\ldots,W_t^m)$, so the chain rule becomes:
+
+$$
+df(X_t)=\sum_{i=0}^m(V_if)(X_t)\circ dZ_t^i.
+$$
+
+_Intuition:_ time and Brownian motion are now treated as different components of the same input.
+
+The corresponding Itô formula (<b>Itô's generator</b>), with $L_0 = V_0 + \frac{1}{2}\sum_{i=1}^m V_i^2$, is:
+
+$$
+df(X_t)=(L_0f)(X_t)\,dt+\sum_{i=1}^m(V_if)(X_t)\,dW_t^i.
+$$
+
+where all the $V_i$ are the first-order directional derivatives in the Stratonovich notation, while in Itô notation the effects of Brownian quadratic variation appear as an additional second-order term in the drift operator.
+
+---
+<br/>
+<b>Words and Brownian Signatures</b>
+
+A word is a sequence of indices, for example $w = 101$, where each index identifies an integration against time or a Brownian motion component. We define the word's length as $|w| = k$.<br/>
+_Furthermore,_ we introduce the <b>stochastic weight</b> as:
+
+$$
+\|w\|=2(\text{number of zeros})+(\text{number of nonzero letters}).
+$$
+
+_This is needed because_ over a small interval of length $h$, time changes by $h$, but a Brownian increment typically has size $\sqrt{h}$, so one time letter has the same scaling as two Brownian letters.
+
+Now, for a word $w = i_1\cdots i_k$, define the <b>iterated Stratonovich integral</b> as:
+
+$$
+S_{s,t}^w = \int_{s<u_1<\cdots<u_k<t}\circ dZ_{u_1}^{i_1}\cdots\circ dZ_{u_k}^{i_k}.
+$$
+
+_If we consider the first few examples, we have_ (note that letters are in chronological order: the leftmost letter is integrated earliest):
+
+$$
+S_{s,t}^0=t-s,\qquad S_{s,t}^1=W_t-W_s,\qquad S_{s,t}^{11}=\frac12(W_t-W_s)^2.
+$$
+
+_The intuition_ is that a signature coordinate records an ordered interaction of the driving signals. The increment tells us where a path ends; iterated integrals can also record information about how its components moved relative to one another.
+
+_Note that_ the Stratonovich signature satisfies the <b>recursion</b>:
+
+$$
+S_{s,t}^{wi} = \int_s^t S_{s,u}^w\circ dZ_u^i.
+$$
+
+_Also,_ there's a nice equivalence between the order of the signatures and the differential operators:
+
+For $w = i_1\cdots i_k$, define $V_w = V_{i_1}\cdots V_{i_k}$.
+
+For example, word $21$ pairs the integral $S^{21}$ with the coefficient $V_2V_1f$.
+
+Intuition: Each word has two sides:
+
+$S^w$ describes an ordered pattern in the driving path.
+$V_wf$ describes how the system responds to that pattern.
+
+----
+<br/>
+<b>First few terms of the Stochastic Taylor Expansion</b>
+
+If we repeatedly apply the Stratonovich chain rule we have:
+
+
+$$
+f(X_t)=f(X_s)+\sum_i(V_if)(X_s)S_{s,t}^i+\sum_{i,j}(V_iV_jf)(X_s)S_{s,t}^{ij}+\cdots.
+$$
+
+_Note the difference between ordinary and stochastic Taylor series:_
+- Ordinary Taylor series: derivatives multiplied by powers of the increment.
+- Stochastic Taylor series: iterated vector-field operators multiplied by iterated driver integrals.
+<br/>
+---
+<b>Stochastic Taylor theorem in word notation</b>
+
+Fix now an integer $r \ge 0$ and define the truncation set as:
+
+$$
+\mathcal W_r=\{w:\|w\|\le r\}.
+$$
+
+_Then:_ the approximation is given by:
+
+$$
+T_r(s,t)=\sum_{w\in\mathcal W_r}(V_wf)(X_s)S_{s,t}^w.
+$$
+
+_For example,_ for one Brownian motion and $r = 2$, we have $\mathcal W_2 = \{\emptyset, 1, 0, 11\}$, so the boundary is:
+
+$$
+\partial\mathcal W_2=\{01,10,111,00\}.
+$$
+
+---
+
+<br/>
+<b>Theorem: Stratonovich Stochastic Taylor Expansion</b>
+
+Assume that $V_0,\ldots,V_m$ and $f$ are sufficiently smooth, then we have:
+
+$$
+f(X_t) = \sum_{w \in \mathcal{W}_r} (V_w f)(X_s) S_{s,t}^w + R_r(s,t),
+$$
+
+$$
+R_r(s,t) =
+\sum_{w=i_1\cdots i_k \in \partial\mathcal{W}_r}
+\int_{s<u_1<\cdots<u_k<t}
+(V_w f)(X_{u_1}) \circ dZ_{u_1}^{i_1} \cdots \circ dZ_{u_k}^{i_k}.
+$$
+
+The coefficient in the remainder is evaluated at the earliest integration time.
+
+---
+<br/>
+<b>$L^2$-estimate: first pass to Itô normal form</b>
+
+The Stratonovich expansion is conceptually ideal because it is indexed directly by signature words.
+
+For the $L^2$-estimate, Itô integrals are more convenient because of the Itô isometry. Start with $L_i = V_i$ and $i = 1,\ldots,m$, so we have:
+
+$$
+L_0 = V_0 + \frac{1}{2}\sum_{i=1}^m V_i^2.
+$$
+
+Then, we have that:
+
+$$
+df(X_t)
+= (L_0f)(X_t)\,dt
++ \sum_{i=1}^m (L_if)(X_t)\,dW_t^i.
+$$
+
+_Again,_ the correction $\frac12\sum_i V_i^2$ accounts for Brownian quadratic variation. The Itô form is useful for estimating mean-square errors via the Itô isometry.
+
+Iterating this identity gives the Itô stochastic Taylor expansion. The
+Stratonovich and Itô Taylor polynomials of a fixed stochastic weight agree
+after the usual Itô–Stratonovich contractions are performed.
+
+---
+<br/>
+<b>Mixed Itô iterated integrals</b>
+
+For a word $w = i_1\cdots i_k$, we define:
+
+$$
+I_{s,t}^w[G]
+=
+\int_{s<u_1<\cdots<u_k<t}
+G_{u_1}\,dZ_{u_1}^{i_1}\cdots dZ_{u_k}^{i_k},
+$$
+where
+$$
+dZ^0=du,
+\qquad
+dZ^i=dW^i,\quad i\geq 1.
+$$
+
+and all the Brownian integrals are now Itô integrals. _Also,_ assume that:
+
+$$
+M = \sup_{u \in [s,t]} \|G_u\|_{L^2} < \infty.
+$$
+
+so we have the following estimate:
+
+$$
+\|I_{s,t}^w[G]\|_{L^2}
+\leq M(t-s)^{\|w\|/2}.
+$$
+
+_Intuition:_ Each time integral contributes a factor of $t-s$; each Brownian integral contributes $(t-s)^{1/2}$ by Itô isometry. Thus $\|w\|$ counts each time index twice and each Brownian index once.
+
+---
+<br/>
+<b>Full $L^2$-remainder estimate for the stochastic Taylor expansion</b>
+
+Consider now $T_r(s,t)$ as the Stratonovich Taylor polynomial of weight $r$:
+
+$$
+T_r(s,t)=\sum_{w\in\mathcal{W}_r}(V_wf)(X_s)S_{s,t}^w
+$$
+
+
+Assume that all Itô differential coefficients appearing in the corresponding
+boundary expansion satisfy
+$$
+M_w:=\sup_{u\in[s,t]}\|(L_wf)(X_u)\|_{L^2}<\infty.
+$$
+
+_So we have:_
+
+Then
+$$
+\|f(X_t)-T_r(s,t)\|_{L^2}
+\leq C_r(t-s)^{(r+1)/2}.
+$$
+
+_Intuition:_ The remainder starts at weight $r+1$. The iterated-integral estimate gives a factor $(t-s)^{1/2}$ per unit of weight.
+
+_Furthermore,_ if all words of stochastic weight at most $r$ are retained, the one-step
+$L^2$ error is
+$$
+O\!\left(h^{(r+1)/2}\right).
+$$
+
+Under suitable stability and local bias estimates, the global strong order
+is $r/2$.
+
+---
+<br/>
+<b>Example: Scalar Geometric Brownian Motion in Stratonovich Form</b>
+
+We now show how stochastic differential equations, their signature expansion and numerical methods come together. We start from the following equation:
+
+$$
+dX_t = aX_t\,dt + bX_t\circ dW_t.
+$$
+
+And we identify the vector fields, _i.e._ the coefficient of $dt$ is $V_0(x) = ax$ and the coefficient of $\circ dW_t$ is $V_1(x) = bx$.
+
+When applied to a differentiable function $f$, they act as operators:
+
+$$
+V_0f(x)=axf'(x),\qquad V_1f(x)=bxf'(x).
+$$
+
+For example, for $f(x)=x$:
+
+$$
+V_0f(x)=ax,\qquad V_1f(x)=bx.
+$$
+
+Applying them again gives:
+
+$$
+V_0V_1f(x)=abx,\qquad V_1V_0f(x)=abx.
+$$
+
+_Note that_ the order does not matter: the operators <b>commute</b>.
+
+We now find the exact solution. Starting from $X_t = X_0 e^{at+bW_t}$, if we differentiate we have:
+
+$$
+dX_t = X_t(a\,dt+b\circ dW_t).
+$$
+
+For a single interval $[t,t+h]$ we define $\Delta W = W_{t+h} - W_t$, so the exact one-time-step update that we will approximate with the Taylor approximation is:
+
+$$
+X_{t+h} = X_t e^{ah+b\Delta W}.
+$$
+
+_Now,_ we connect it to the signature by defining letter $0$ for time and letter $1$ for Brownian motion, so the first signature terms are:
+
+$$
+S^0=h, \qquad S^1 = \Delta W.
+$$
+
+At the following level, they are:
+
+$$
+S^{00} = \frac{h^2}{2}, \qquad S^{11} = \frac{(\Delta W)^2}{2}.
+$$
+
+There are also two mixed terms, $S^{01}$ and $S^{10}$. Individually they depend on the path inside the interval, but the shuffle identity gives:
+
+$$
+S^{01}+S^{10}=h\Delta W.
+$$
+
+_Note that,_ since $V_0$ and $V_1$ commute, the coefficients of these mixed terms agree. Therefore, the two terms can be combined. This is why, for this particular example, the full answer can be written using just $h$ and $\Delta W$.
+
+_Recall_ that the <b>shuffle identity</b> says that the product of two signature coordinates equals the sum of the coordinates formed by interleaving their words, while preserving the order within each word:
+
+$$
+S^u_{s,t}S^v_{s,t} = \sum_{w\in u\mathbin{\operatorname{shuffle}}v}S^w_{s,t}.
+$$
+
+For example, shuffling $0$ and $1$ gives $01$ and $10$. Hence:
+
+$$
+S^0S^1=S^{01}+S^{10}.
+$$
+
+We now consider $X_{t+h} = X_t e^{ah+b\Delta W} = X_t e^{ah}e^{b\Delta W}$. We now expand $e^z = 1 + z + \frac{z^2}{2!} + \cdots$ that, _applied to each factor,_ gives:
+
+$$
+e^{ah}=1+ah+\frac{a^2h^2}{2!}+\cdots,
+\qquad
+e^{b\Delta W}=1+b\Delta W+\frac{b^2(\Delta W)^2}{2!}+\cdots.
+$$
+
+So we can multiply each term in the first bracket by each term in the second:
+
+$$
+X_{t+h}=X_t\left[1+ah+b\Delta W+\frac{a^2h^2}{2}+abh\Delta W+\frac{b^2(\Delta W)^2}{2}+\cdots\right].
+$$
+
+_Intuition:_ in the signature notation, 0 means integrate with respect to time, and 1 means integrate with respect to Brownian motion, so we have:
+
+| Term | Word(s) | Signature contribution |
+| --- | --- | --- |
+| $ah$ | $0$ | $aS^0=ah$ |
+| $b\Delta W$ | $1$ | $bS^1=b\Delta W$ |
+| $\frac12a^2h^2$ | $00$ | $a^2S^{00}=\frac12a^2h^2$ |
+| $\frac12b^2(\Delta W)^2$ | $11$ | $b^2S^{11}=\frac12b^2(\Delta W)^2$ |
+| $abh\Delta W$ | $01$ and $10$ | $ab(S^{01}+S^{10})=abh\Delta W$ |
+<br/>
+---
+
+## <b>Weak Approximation through semigroups and Kusuoka-type operators</b>
+
+_In the following chapter,_ we try to answer the following question: how can we approximate an expectation involving the solution of an SDE without accurately producing every path?
+
+We will indeed construct an approximation that is accurate over one short time step, then we will understand with the <b>operator algebra</b> how those one-step errors accumulate.
+
+_Consider now_ the following SDE:
+
+$$
+dX_t = \mu(X_t)\,dt + \sigma(X_t)\,dW_t, \quad X_0 = x
+$$
+
+Over a short interval $h$, we have:
+
+$$
+X_{t+h} - X_t \approx \mu(X_t)h + \sigma(X_t)(W_{t+h} - W_t)
+$$
+
+and recall that a Brownian motion has distribution $W_{t+h} - W_t \sim N(0,h)$, therefore its typical size is $\sqrt{h}$ while the drift contribution has step $h$.
+
+_Suppose also_ that at a final time $T$, we consider a function $f$ of the state, therefore what we are interested in estimating is $E[f(X_T)]$.
+
+_However,_ even if the SDE is easy to write down, its solution's distribution may be difficult to calculate, therefore we look for a computable approximation.
+
+<b>The generator operator</b>
+
+The generator $L$ is an operator that describes the instantaneous effect of the SDE on a smooth function $f$. _In one dimension,_ we have:
+
+$$
+Lf(x) = \mu(x)f'(x) + \frac{1}{2}\sigma(x)^2 f''(x)
+$$
+
+where the first right-hand side item is the first-order effect of the drift and $\frac{1}{2}\sigma(x)^2 f''(x)$ is the average effect of random fluctuations.
+
+For a short SDE step we have:
+
+$$
+\Delta X \approx \mu(x)h+\sigma(x)\Delta W
+$$
+
+if we take expectations and we write $E[\Delta W] = 0$, $E[(\Delta W)^2] = h$ we have
+
+$$
+E[\Delta X] \approx \mu(x) h \quad E[(\Delta X)^2] \approx \sigma(x)^2 h
+$$
+
+therefore we have:
+
+$$
+E[f(X_h^x)] \approx f(x)+h\left(\mu(x)f'(x)+\frac{1}{2}\sigma(x)^2 f''(x)\right)
+$$
+
+and we can show, _when the limit exists,_ that:
+
+$$
+Lf(x)=\lim_{h\downarrow 0}\frac{E[f(X_h^x)]-f(x)}{h}
+$$
+
+_We can indeed_ think of $Lf(x)$ as the initial rate at which the expected value of $f$ changes when the process starts at $x$.
+
+_In multiple dimensions_, if we consider $X_t \in \mathbb{R}^d$, we have the similar form:
+
+$$
+Lf(x)=\mu(x)\cdot\nabla f(x)+\frac{1}{2}\operatorname{Tr}(\sigma(x)\sigma(x)^\top D^2 f(x))
+$$
+
+where $\nabla f$ is the vector of first derivatives, $D^2 f$ is the Hessian _(matrix of second derivatives)_ and $\sigma \sigma^T$ is the covariance of the random fluctuations.
+
+<b>Backward Kolmogorov equation</b>
+
+Consider now a final time $T$ and define:
+
+$$
+u(t,x) = E[f(X_T^{t,x})]
+$$
+
+that represents the expected value, now at time $t$, of $f$ at the final time $T$. _Note also_ that at the final time there's no time left for the process to move, so we have $u(T, x) = f(x)$.
+
+_Under regularity assumptions,_ $u$ satisfies the <b>backward Kolmogorov equation</b>, _i.e._ it holds:
+
+$$
+\partial_t u(t,x)+Lu(t,\cdot)(x)=0.
+$$
+
+<b>The Markov Semigroup $P_t$</b>
+
+We define the following operator that takes a function $f$ and returns another function $P_t f$ that, for each starting point $x$, gives the expected value of $f$:
+
+$$
+f \mapsto (P_t f)(x) = E[f(X_t^x)]
+$$
+
+The key identity, called the <b>semigroup property</b>, is that
+
+$$
+P_{s+t} = P_s P_t, \quad P_0 = I
+$$
+
+_Indeed,_ remember that operators act from right to left:
+
+$$
+(P_sP_t f)(x)=E[(P_t f)(X_s^x)].
+$$
+$$
+(P_sP_t f)(x)=E[(P_t f)(X_s^x)].
+$$
+Now $(P_t f)(y)$ $(P_t f)(y)$ is the expected value of $f$ after running the process for another $t$ units from $y$. Therefore,
+
+$$
+(P_sP_t f)(x)=E[f(X_{s+t}^x)].
+$$
+$$
+(P_sP_t f)(x)=E[f(X_{s+t}^x)].
+$$
+This is precisely $(P_{s+t}f)(x)$ $(P_{s+t}f)(x)$.
+
+_Intuition:_ doing the same process for $s$ and then for $t$ has the same effect as running it for $s + t$.
+
+_Now,_ we connect it to the generator, for sufficiently regular functions indeed we have:
+
+$$
+\frac{d}{dt}P_t f = LP_t f = P_t L f
+$$
+
+_Formally,_ this resembles the ODE $y'(t) = Ly(t)$ with solution of the form $P_t = e^{tL}$.
+
+_Finally,_ we have:
+
+$$
+u(t,x) = (P_{T-t} f)(x)
+$$
+
+so since there are $T - t$ units of time remaining, this is the expected final value.
+
+---
+
+ <b>Strong approximation vs Weak Approximation</b>
+
+ Suppose $Y_T$ approximates $X_T$.
+
+ <b>Strong approximation</b> means that strong error measures the distance between the actual random outcomes, _i.e._ $E[|Y_T - X_T|^2]$.
+
+ <b>Weak approximation</b> on the other hand compares expectations, _i.e._ measures
+
+ $$
+ E[f(X_T)]-\widetilde E[f(Y_T)].
+ $$
+
+ where the tilde emphasizes that $Y_T$ can be defined on a different probability space, so there's no need to subtract individual outcomes of $X_T$ and $Y_T$.
+
+ <b>The approximate one-step operator $Q_h$</b>
+
+ _Suppose now_ that, for a starting state $x$, we can compute an approximate state $Y_h^x$ over an interval $h$, so we define:
+
+ $$
+ (Q_h f)(x) = \widetilde E[f(Y_h^x)]
+ $$
+
+ and we define the <b>one-step weak error</b> as:
+
+ $$
+((P_h - Q_h)f)(x)
+ $$
+
+ _Note that_ this notation hides the details of how the approximation is constructed.
+
+ _For example,_ for pure Brownian motion $dX_t = dW_t$ we have
+
+ $$
+ X_h = z + \sqrt{h}Z, \qquad Z \sim N(0,1)
+ $$
+
+ We take now a random variable $\xi \in \{+1,-1\}$ with probability $1/2$ and we set:
+
+ $$
+ Y_h = x + \sqrt{h}\xi
+ $$
+
+then we have that:
+
+$$
+(Q_h f)(x) = \frac{1}{2}f(x + \sqrt{h}) + \frac{1}{2}f(x - \sqrt{h})
+$$
+
+The exact step has a continuous Gaussian distribution; the approximate step has only two possible values. Nevertheless, as we will see, certain moments agree, so smooth expectations can be close.

@@ -97,7 +97,8 @@ export default function PrivacyPolicyPage() {
       <h2 className="semi-title">6. Public Comments</h2>
       <p className="mb-4">
         Comments and display names are published immediately and can be read, copied or indexed by others. Do not include
-        information you do not want to make public. Names are not verified. You can request removal using the contact
+        information you do not want to make public. Display names are not authenticated; badges are assigned manually to
+        individual comments. You can request removal using the contact
         address above. Moderation removes the name and message from the live site, but leaves a placeholder so replies
         remain understandable. Copies made by others and older backups may still contain removed content.
       </p>

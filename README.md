@@ -141,15 +141,30 @@ The index includes public notes, published English blog posts, and eligible priv
 
 ## Public comments
 
-Each published blog post has a single public thread; translations share it. Note pages do not show comments; existing note threads remain in the database and the API still accepts note keys. Comments display with right-aligned dates and reply controls. The composer has name and auto-growing message fields; Post submits directly. Comments are plain text, published immediately, and not indexed by `/ask`. The browser remembers only the last successfully posted display name. See [External providers](#external-providers) for the PostHog controls. The best-effort limit is 10 submissions per IP per 10 minutes per serverless instance; it is not a global spam guarantee. Names are NFKC-normalized, trimmed and lowercased; comparison also removes spaces, dots, underscores, hyphens and common zero-width characters. Names containing `giacomo` or `maggiore`, plus `jackmaggiore` and `gmag`, are reserved. This may reject unrelated names containing those sequences and does not catch every impersonation.
+Each published blog post has a single public thread; translations share it. Note pages do not show comments; existing note threads remain in the database and the API still accepts note keys. Comments display with right-aligned dates and reply controls. The composer has name and auto-growing message fields; Post submits directly. Comments are plain text, published immediately, and not indexed by `/ask`. The browser remembers only the last successfully posted display name. See [External providers](#external-providers) for the PostHog controls. The best-effort limit is 10 submissions per IP per 10 minutes per serverless instance; it is not a global spam guarantee. Names are NFKC-normalized, trimmed and lowercased, but are not reserved or authenticated. A badge can be assigned manually to an individual comment; it does not verify other comments with the same name.
 
 Before launch, review the privacy page with the owner for public submissions, local name storage, Neon, transient abuse controls, moderation and backups. Verify current Neon Free quotas, restore limits, region and residency. Use separate empty databases or branches for production and non-production; never copy production comments into previews. Provisioning and production migration require separate approval.
 
 `neon.ts` contains the Neon CLI policy; `.neon` is an ignored local project link. The current Neon CLI requires Node 20.19 or newer. Check `neon config plan` before `neon deploy`: deployment can modify the linked branch and, by default, replace local Neon variables. Use `--no-env-pull` when local credentials must stay unchanged. Neon CLI setup does not configure Vercel environment variables. Never use a privileged migration connection as the application runtime role.
 
-The production `comments_runtime` role has `SELECT` and `INSERT` on `public.comments`, but no update, delete, schema-creation or Neon administrator privileges. Set that sensitive `DATABASE_URL` only in Vercel Production; a new deployment is needed to pick up changes. If Neon CLI initialization left production connection variables in `.env.local`, remove them before using the app locally. Leave the connection unset or use a separate empty development database.
+The production `comments_runtime` role needs `SELECT` and column-limited `INSERT` on `public.comments`, but no update, delete, schema-creation or Neon administrator privileges. Set that sensitive `DATABASE_URL` only in Vercel Production; a new deployment is needed to pick up changes. If Neon CLI initialization left production connection variables in `.env.local`, remove them before using the app locally. Leave the connection unset or use a separate empty development database.
 
-Apply `migrations/001_comments.sql` once through a privileged connection, first in a disposable test database. Give the application's `DATABASE_URL` a separate role with only schema usage and `SELECT` and `INSERT` on `comments`; revoke any broader inherited or public privileges. Verify it cannot update, delete, or alter the table. Never apply migrations from a build or request. To roll back the feature, remove `DATABASE_URL` or revert the application code while keeping the table and data; comments will be unavailable, not deleted.
+Apply `migrations/001_comments.sql` and then `migrations/002_comments_is_verified.sql` once through a privileged connection, first in a disposable test database. For an existing database, apply only the second migration before deploying code that reads the new column. Give the application's `DATABASE_URL` a separate role with only schema usage, `SELECT` and column-limited `INSERT` on `comments`; revoke any broader inherited or public privileges. For the existing `comments_runtime` role, replace table-wide insert access with:
+
+```sql
+REVOKE INSERT ON public.comments FROM comments_runtime;
+GRANT INSERT (page_key, parent_id, display_name, body) ON public.comments TO comments_runtime;
+```
+
+Verify the role cannot insert `is_verified`, update, delete, or alter the table. Never apply migrations from a build or request. To roll back the feature, remove `DATABASE_URL` or revert the application code while keeping the table and data; comments will be unavailable, not deleted.
+
+Set or remove a badge for one comment in the Neon SQL Editor using a privileged connection and the actual comment ID:
+
+```sql
+UPDATE comments SET is_verified = true WHERE id = '00000000-0000-0000-0000-000000000000';
+```
+
+Use `false` to remove it. New comments default to `false`; setting a badge does not affect other comments by the same display name.
 
 Moderate in the Neon SQL Editor with one atomic update, using the actual comment ID:
 

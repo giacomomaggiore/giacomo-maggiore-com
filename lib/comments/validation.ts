@@ -12,10 +12,6 @@ export function normalizeName(value: string) {
 export function nameError(value: string): string | null {
   const name = normalizeName(value)
   if (!name || characterCount(name) > NAME_LIMIT || name.includes('\0')) return 'Display name must be 1–20 characters.'
-  const comparable = name.replace(/[\s._\-\u200b-\u200d\ufeff]+/gu, '')
-  if (comparable.includes('giacomo') || comparable.includes('maggiore') || ['jackmaggiore', 'gmag'].includes(comparable)) {
-    return 'Please choose another display name.'
-  }
   return null
 }
 
