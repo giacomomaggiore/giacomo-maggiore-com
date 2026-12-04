@@ -3282,6 +3282,7 @@ Large returns tend to be followed by large ones and small returns by small ones:
 ![Bias variance tradeoff](/images/notes/third-semester/vol-4.png)
 </div>
 
+
 <a id="volatility-mean-reversion"><b>Volatility is mean reverting</b></a>
 
 Ait-Sahalia, Li, and Li in their 2021 papers <a href="https://doi.org/10.1093/rfs/hhaa041" target="_blank">"Implied Stochastic Volatility Models"</a> and <a href="https://doi.org/10.1016/j.jeconom.2020.07.006" target="_blank">"Closed-form Implied Volatility Surfaces for Stochastic Volatility Models with Jumps"</a> consider stochastic volatility. They fit a CIR process for variance $V_t$:
@@ -3322,6 +3323,8 @@ The volatility risk premium arises from the fact that on average,<b> implied vol
 
 The premium is <b>negative</b>, _therefore_ to capture it one should <b>short option portfolios </b> or <b>volatility/variance swaps</b> in order to earn positive returns when realized volatility during the contract is below implied volatility _(and earn negative returns in the opposite case)_.
 
+---
+<br/>
 <b>Option returns</b> 
 
 Coval and Shumway in their 2001 paper <a href="https://doi.org/10.1111/0022-1082.00352" target="_blank">"Expected Option Returns"</a> investigate the return on S&P 500 options during 1990–1995 and those on S&P 100 during 1986–1995.
@@ -3363,7 +3366,9 @@ _On the other hand_, for puts:
 - put option returns are economically and statistically negative
 - (consistent with theory) average returns increase monotonically in the strike price
 - put returns have positive skewness decreasing in the strike.
-
+<br/>
+<br/>
+---
 <br/>
 <a id="straddle-strategy"><b>Straddle Strategy</b></a>
 
@@ -3384,6 +3389,8 @@ $$
 \implies w = \frac{-\beta_p}{\beta_c - \beta_p}.
 $$
 
+---
+<br/>
 <a id="option-returns-and-moneyness"><b>Option Returns and Moneyness</b></a>
 
 Ziegler and Ziemba in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider option returns over the whole range of available strike prices using S&P 500 futures options for 1985-2010, grouping them according to their risk-neutral probability of finishing in the money. They also compare unhedged and statically delta-hedged returns.
@@ -3455,6 +3462,7 @@ The researchers then group options into buckets of width 0.05 and construct a po
 - Deep out-of-the-money puts had average gross payoffs of about 3 cents per dollar unhedged and 8 cents hedged.
 - Deep in-the-money puts had average payoffs closer to one dollar per dollar invested.
 
+
 The idea is that <b>OTM options act as insurance</b>, since they pay when the market declines, so investors value them because they provide insurance when markets go badly _(they can therefore be willing to pay more for it than its average physical payoff alone would justify)_
 
 _However,_ note that these are not mispriced contracts: An option can have a negative expected excess return without offering an arbitrage opportunity _(similarly, an insurance contract can have negative average money return while still providing protection)_. Also, consider that risk-neutral odds are not real-world odds _(no-arbitrage pricing does not generally say that every option must have a positive or zero expected excess return under the real-world probability distribution)_
@@ -3474,8 +3482,10 @@ The idea is that this portfolio has a lower average return than the S&P 500, but
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/third-semester/cboe-index-2.png)
 </div>
+<br/>
 
 ---
+<br/>
 <a id="variance-swaps"><b>Variance Swaps</b></a>
 
 A variance swap is an OTC contract that at maturity pays the difference between an estimate of <b>realized variance</b> and the <b>fixed variance swap rate</b> agreed at the start. If we denote by $L$ the notional value, $RV_{t,T}$ the realized variance in $[t,T]$, $SW_{t,T}$ the fixed variance, the payoff of the long side at $T$ is:
@@ -3554,6 +3564,7 @@ _Indeed,_ one can earn higher returns by selling options shortly before expirati
 _Intuition:_ a seller receives a premium for providing downside insurance. Near expiration, a put close to its strike can become much more sensitive to a sudden market fall. The paper associates the higher average return near expiration with this increased convexity and jump risk and not really profit from time decay.
 
 ---
+
 <br/>
 <b>The Cross-Section of Expected Return</b>
 
@@ -3564,7 +3575,10 @@ _Finally,_ we spend some time investigating expected returns in the [cross-secti
 - [model-free implied variance](#model-free-implied-volatility)
 - index betas
 - exposure to shocks or idiosyncratic volatility
+<br/>
 
+---
+<br/>
 <b>Cross-sectional return: Historical vs Implied Volatility</b>
 
 Goyal and Saretto in their 2009 paper <a href="https://doi.org/10.1016/j.jfineco.2009.01.001" target="_blank">"Cross-section of Option Returns and Volatility"</a> sort stocks based on the difference between historical volatility _(standard deviation of daily realized stock returns during 12 months)_ and implied volatility _(average of the implied volatilities of calls and puts closest to ATM and one month to maturity)_.
@@ -3585,7 +3599,9 @@ _However,_ changes in IV are accompanied by large stock returns (negative for de
 _Note that_ the same idea can be used internationally using country index and ETF options. _Indeed,_ Tosi in his 2018 paper <a href="https://doi.org/10.2139/ssrn.3203445" target="_blank">"International Volatility Arbitrage"</a> finds that using portfolios of international equity index or ETF options based on the historical/implied ratio generates large returns, but with <b>positive</b> and <b>skewed</b> returns. _Also,_ this holds when constructing the portfolios in different ways:
 - across countries (long and short on countries based on the historical/implied ratio of the country)
 - within countries _(long and short on different ETF/ETP options in countries based on the historical/implied ratio of the specific products)_
+
 <br/>
+
 ---
 <br/>
 <b>Idiosyncratic Variance Risk</b>

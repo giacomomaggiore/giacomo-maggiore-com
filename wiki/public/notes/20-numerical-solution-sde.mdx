@@ -5731,3 +5731,566 @@ $$
 $$
 
 _So_ each interval can have a different approximation operator $Q_{h_i}$.
+
+---
+<br/>
+<b>Example: the Ornstein-Uhlenbeck model</b>
+
+We now consider the following SDE with $\kappa>0$:
+
+$$
+dX_t=-\kappa X_t\,dt+\sigma\,dW_t,\qquad X_0=x.
+$$
+
+We can derive the exact one-step distribution as follows. Start from the SDE and multiply it by the integrating factor $A_t=e^{\kappa t}$, for which $dA_t=\kappa e^{\kappa t}dt$. Itô's product rule gives
+
+$$
+d(A_tX_t)=A_t\,dX_t+X_t\,dA_t+d[A,X]_t.
+$$
+
+Since $A_t$ is a smooth, deterministic function, $d[A,X]_t=0$. Therefore,
+
+$$
+d(e^{\kappa t}X_t)
+=e^{\kappa t}(-\kappa X_t\,dt+\sigma\,dW_t)
++X_t\kappa e^{\kappa t}dt
+=\sigma e^{\kappa t}\,dW_t.
+$$
+
+Integrating from $0$ to $h$, we get
+
+$$
+e^{\kappa h}X_h
+=x+\sigma\int_0^h e^{\kappa s}\,dW_s,
+$$
+
+and hence
+
+$$
+X_h
+=e^{-\kappa h}x+\sigma\int_0^h e^{-\kappa(h-s)}\,dW_s.
+$$
+
+_Note that_ the stochastic integral is Gaussian, with zero mean and variance
+
+$$
+\sigma^2\int_0^h e^{-2\kappa(h-s)}\,ds
+=\frac{\sigma^2}{2\kappa}(1-e^{-2\kappa h}).
+$$
+
+If we now define $a_h=e^{-\kappa h}$ and $s_h^2=\frac{\sigma^2}{2\kappa}(1-e^{-2\kappa h})$, then the one-step distribution can be written as:
+
+X_h = a_h x + s_h Z
+
+So we have that:
+
+(P_h f)(x) = E[f(a_h x + s_h Z)]
+
+_Important remark:_ for an Itô integral with respect to Brownian motion, provided that the deterministic integrand $g$ is square-integrable, we have
+
+$$
+I=\int_0^T g(s)\,dW_s
+\sim N\left(0,\int_0^T g(s)^2\,ds\right).
+$$
+
+_i.e._ the stochastic integral is Gaussian with zero mean and variance given by the integral of the deterministic function.
+
+
+---
+<br/>
+<b>Two $Q_h$'s on different probability spaces</b>
+
+We now introduce the <b>Rademacher rule</b>. We replace $Z$ by a random variable $\xi_1=\pm1$, with probability $1/2$ each, so the approximate step is $Y_h=a_hx+s_h\xi_1$. Its operator is
+
+$$
+Q_h^{[1]}f(x)
+=\frac12f(a_hx+s_h)
++\frac12f(a_hx-s_h),
+$$
+
+which matches Gaussian moments through degree $3$ (their first difference is at degree $4$). Thus, for a smooth $f$, we have
+
+$$
+P_h-Q_h^{[1]}=\mathcal O(h^2).
+$$
+
+We now consider a similar approximation by constructing a <b>three-point Gaussian rule</b>. Define $\xi_2$ by
+
+$$
+\xi_2=
+\begin{cases}
+-\sqrt3,&\text{with probability }1/6,\\
+0,&\text{with probability }2/3,\\
+\sqrt3,&\text{with probability }1/6.
+\end{cases}
+$$
+
+The corresponding operator is
+
+$$
+Q_h^{[2]}f(x)
+=\frac16f(a_hx-\sqrt3\,s_h)
++\frac23f(a_hx)
++\frac16f(a_hx+\sqrt3\,s_h).
+$$
+
+_In this case,_ under sufficient smoothness, the local weak error is $\mathcal O(h^3)$. Indeed,
+
+$$
+P_h-Q_h^{[2]}=\mathcal O(h^3).
+$$
+
+Again, recall that $P_h$ is the exact step, $(P_hf)(x)=E[f(X_h^x)]$, and $Q_h$ is the approximate step, $(Q_hf)(x)=\widetilde E[f(Y_h^x)]$.
+
+We can show this in Python with the following code:
+
+```python
+kappa = 1.2
+sigma = 0.8
+x0 = 0.7
+T = 1.0
+N_vis = 5
+h = T/N_vis
+
+# one step coefficients
+a = np.exp(-kappa*h)
+s = sigma*np.sqrt((1-np.exp(-2*kappa*h))/(2*kappa))
+
+# exact mean and variance from the closed formula
+mean_T = np.exp(-kappa*T)*x0
+var_T = sigma**2*(1-np.exp(-2*kappa*T))/(2*kappa)
+
+# values and probs to define csi in the note, N number observations
+def enumerate_terminal(values, probs, N):
+    atoms = {}
+
+    # we iterate all the possible sequences of values.
+    # if values contains 3 items and N = 5, we have 3^5 sequences of choice indices
+    for inds in itertools.product(range(len(values)), repeat=N):
+        x = x0
+        p = 1.0
+        for j in inds:
+
+            # at every stem we update state and we multiply corresponding prob
+            x = a*x + s*values[j]
+            p *= probs[j]
+
+        # at the end of the internal loop we have one terminal state with its prob
+        key = round(float(x), 12)
+
+        #f several sequences produce the same rounded endpoint, their probabilities are combined.
+        atoms[key] = atoms.get(key, 0.0) + p
+    xs = np.array(sorted(atoms.keys()))
+    ps = np.array([atoms[z] for z in xs])
+    return xs, ps
+
+x1, p1 = enumerate_terminal(
+    np.array([-1.0, 1.0]),
+    np.array([0.5, 0.5]),
+    N_vis
+)
+
+x2, p2 = enumerate_terminal(
+    np.array([-np.sqrt(3), 0.0, np.sqrt(3)]),
+    np.array([1/6, 2/3, 1/6]),
+    N_vis
+)
+
+xx = np.linspace(mean_T-4*np.sqrt(var_T),
+                 mean_T+4*np.sqrt(var_T), 500)
+density = np.exp(-(xx-mean_T)**2/(2*var_T))/np.sqrt(2*np.pi*var_T)
+
+```
+
+_So we have_ that x1, p1 and x2, p2 describe discrete approximate terminal laws, while xx, density describe the exact continuous Gaussian law.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/numerical-sol-sde/ph-qh.png)
+</div>
+
+---
+
+_To sum_ up, the main idea of this chapter is to build $Q_h$ such that $P_h-Q_h$ is high order, so the one-step error shrinks quickly as the step size $h$ becomes small. We can then use the following to perform a global analysis of convergence:
+
+$$
+P_h^n-Q_h^n
+=\sum_{i=1}^n P_h^{n-i}(P_h-Q_h)Q_h^{i-1}.
+$$
+
+_Also,_ recall that under stability assumptions:
+- local errors O(h^2) gives global error of O(h)
+
+So the aim is to make $Q_h$ match $P_h$ accurately enough per step that the accumulated error remains small over the whole interval.
+
+<b>Intuition summary</b>
+
+We can then summaerize the whole framweork to:
+
+P_t f(x) = E[f(X_t^x)]
+
+Q_h f(x) = \widetilde E[f(Y_h^x)]
+
+So we have
+
+P_h-Q_h=\mathcal O(h^{r+1})
+
+and
+
+P_h^n-Q_h^n
+=\sum_{i=1}^n P_h^{n-i}(P_h-Q_h)Q_h^{i-1}
+=\mathcal O(h^2)
+
+---
+<br/>
+## Four numerical schemes from the stochastic Taylor expansion</b>
+
+The central idea of this chapter is that we start from a <b>stochastic Taylor expansion</b> and then keep different terms depending on what we want to approximate.
+
+_Again,_ we recall the difference in approximation:
+- <b>strong approximation</b>: we want to reproduce the trajectory using the same Brownian path as the exact solution
+- <b>weak approximation</b>: we want to reproduce expectations of the terminal value.
+
+In this chapter, we consider four different schemes, summarized as follows:
+
+| Scheme | Intuition | Global error |
+| --- | --- | --- |
+| Strong Euler | Keep drift and volatility constant over each step | $O(h^{1/2})$ |
+| Strong Milstein | Add a correction for changing volatility | $O(h)$ |
+| Weak Euler | Use Euler steps, but care only about expectations | $O(h)$ |
+| Weak order two | Match more terms that affect expectations | $O(h^2)$ |
+
+_Note that_ throughout this chapter we use the following notation. We consider an Itô SDE
+
+$$
+dX_t=\mu(X_t)\,dt+\sum_{i=1}^m\sigma_i(X_t)\,dW_t^i,
+\qquad X_0=x\in\mathbb R^d.
+$$
+
+We introduce $W_t^0=t$ as the time augmentation. We then define the <b>differential operators</b> by
+
+$$
+L^0f=\mu\cdot\nabla f+\frac12\sum_{i=1}^m D^2f[\sigma_i,\sigma_i],
+$$
+
+$$
+L^if=\sigma_i\cdot\nabla f.
+$$
+
+_Furthermore,_ for a word $\alpha=(\alpha_1,\ldots,\alpha_k)\in\{0,1,\ldots,m\}^k$, we write
+
+$$
+L^\alpha f=L^{\alpha_k}\cdots L^{\alpha_1}f.
+$$
+
+The corresponding iterated Itô integral is
+
+$$
+I_\alpha[t,t+h]
+=\int_t^{t+h}\int_t^{s_1}\cdots
+\int_t^{s_{k-1}}dW_{s_k}^{\alpha_k}\cdots dW_{s_1}^{\alpha_1}.
+$$
+
+Therefore, the stochastic Taylor expansion of $f(X_{t+h})$ is
+
+$$
+f(X_{t+h})
+=\sum_{\alpha\in A}(L^\alpha f)(X_t)I_\alpha[t,t+h]+R_A.
+$$
+
+_Recall also_ that a time letter $0$ has size $\sqrt h^2=h$, while a Brownian letter has size $\sqrt h$, so we define the <b>stochastic weight</b> as
+
+$$
+\rho(\alpha)=|\alpha|+\#\{j:\alpha_j=0\}.
+$$
+
+We then have
+
+$$
+\|I_\alpha[t,t+h]\|_2=\mathcal O(h^{\rho(\alpha)/2}).
+$$
+
+_Given this,_ we can better define the four truncation schemes:
+
+| Scheme | Retained words | Local error | Global rate |
+| --- | --- | --- | --- |
+| Strong Euler | $\emptyset,0,1,\ldots,m$ | $L^2: O(h)$ | $O(h^{1/2})$ |
+| Strong Milstein | Euler words and all $(i,j)$ with $i,j\geq 1$ | $L^2: O(h^{3/2})$ | $O(h)$ |
+| Weak Euler | Euler truncation, comparing expectations | Weak: $O(h^2)$ | $O(h)$ |
+| Weak order two | All words of length at most two | Weak: $O(h^3)$ | $O(h^2)$ |
+<br/>
+---
+<br/>
+<b>Strong Euler-Maruyama</b>
+
+Euler keeps only the current state, the time increment, and the Brownian increments:
+
+$$
+Y_{n+1}
+=
+Y_n+\mu(Y_n)h
++\sum_{i=1}^m\sigma_i(Y_n)\Delta W_n^i.
+$$
+
+_Formally,_ we also have:
+
+$$
+L^0\operatorname{id}(x)
+=\mu(x)\operatorname{id}'(x)
++\frac12\sum_i\sigma_i(x)^2\operatorname{id}''(x)
+=\mu(x),
+$$
+
+and
+
+$$
+L^i\operatorname{id}(x)
+=\sigma_i(x)\operatorname{id}'(x)
+=\sigma_i(x),
+$$
+
+where $\operatorname{id}(x)=x$ is the identity function.
+
+_Intuition_ freeze the drift and diffusion coefficients at the beginning of each step. The first omitted Brownian double-integral terms have $L^2$ size $O(h)$. Under the usual assumptions, the resulting global strong error is $O(h^{1/2})$.
+
+
+<b>Example: two correlated assets</b>
+
+Consider the two-dimensional model
+
+$$
+\frac{dS_t^i}{S_t^i}
+=\mu_i\,dt+\sum_{j=1}^2B_{ij}\,dW_t^j.
+$$
+
+The exact solution is
+
+$$
+S_t^i
+=S_0^i\exp\left[
+\left(\mu_i-\frac12\|B_i\|^2\right)t+B_iW_t
+\right].
+$$
+
+_Note that_ because both assets use the same two Brownian drivers, the components are correlated.
+
+```python
+# Parameters for the 2D model
+T = 1.0
+S0 = np.array([100.0, 80.0])
+mu = np.array([0.08, 0.05])
+
+# exposure of each asset to each BM
+B = np.array([
+    [0.25, 0.10],
+    [0.05, 0.30]
+])
+
+# different numbers of time steps
+Ns = np.array([8, 16, 32, 64, 128, 256])
+
+# simulated paths
+M = 30_000
+
+strong_euler_errors = []
+
+for N in Ns:
+    h = T/N
+
+    # brownian increments
+    dW = np.sqrt(h)*rng.standard_normal((M, N, 2))
+
+    Y = np.tile(S0, (M, 1))
+
+    # euler maruyama
+    for n in range(N):
+        diffusion = dW[:, n, :] @ B.T
+        Y = Y * (1.0 + mu*h + diffusion)
+
+    # terminal Brownian values
+    WT = np.sum(dW, axis=1)
+
+    # ito's correction
+    drift_corr = mu - 0.5*np.sum(B**2, axis=1)
+
+    # exact solution
+    X_exact = S0 * np.exp(
+        drift_corr*T + WT @ B.T)
+
+    err = np.linalg.norm(Y-X_exact, axis=1)
+    strong_euler_errors.append(np.sqrt(np.mean(err**2)))
+
+
+It is also interesting to look at the trajectory line in the (S^1, S^2) plane _(note that euler path and exact path are driven by ame Browninan increments)_.
+
+```python
+N_path = 32
+h = T/N_path
+dW = np.sqrt(h)*rng.standard_normal((N_path, 2))
+W = np.vstack([np.zeros(2), np.cumsum(dW, axis=0)])
+t = np.linspace(0.0, T, N_path+1)
+
+# exact
+drift_corr = mu - 0.5*np.sum(B**2, axis=1)
+X_path = S0 * np.exp(
+    t[:, None]*drift_corr[None, :]
+    + W @ B.T
+)
+
+# Euler
+Y_path = np.empty((N_path+1, 2))
+Y_path[0] = S0
+for n in range(N_path):
+    diffusion = B @ dW[n]
+    Y_path[n+1] = Y_path[n]*(1.0 + mu*h + diffusion)
+
+plt.figure(figsize=(6, 5))
+plt.plot(X_path[:, 0], X_path[:, 1], "-", label="exact")
+plt.plot(Y_path[:, 0], Y_path[:, 1], "o--", ms=3, label="Euler")
+```
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/numerical-sol-sde/2d-euler.png)
+</div>
+
+---
+<br/>
+<b>Strong Milstein</b>
+
+The Euler–Maruyama method keeps the first-order terms in the SDE expansion, but omits iterated stochastic integrals:
+
+$$
+I_{ij}^{(n)}
+=
+\int_{t_n}^{t_{n+1}}
+\int_{t_n}^{t}
+dW_s^j\,dW_t^i.
+$$
+
+_In contrast,_ if we keep the iterated integrals, _i.e._ we keep the indices $(i,j)$ with $i,j\geq1$, we have the Milstein scheme:
+
+$$
+Y_{n+1}
+=Y_n+\mu(Y_n)h
++\sum_i\sigma_i(Y_n)\Delta W_n^i
++\sum_{i,j}(L^j\sigma_i)(Y_n)I_{ij}^{(n)}.
+$$
+
+The first omitted terms now have $L^2$ size $O(h^{3/2})$, yielding a global strong error of order $1$.
+
+_Therefore,_ for
+
+$$
+dX_t=a(X_t)\,dt+b(X_t)\,dW_t,
+$$
+
+$$
+I_{1,1}
+=
+\frac{1}{2}\left((\Delta W)^2-h\right).
+$$
+
+we have:
+
+$$
+Y_{n+1}
+=
+Y_n+a(Y_n)h+b(Y_n)\Delta W_n
++\frac{1}{2}b(Y_n)b'(Y_n)
+\left((\Delta W_n)^2-h\right).
+$$
+
+<b>Example: Milstein versus Euler for geometric Brownian motion</b>
+
+Consider now the usual SDE
+
+$$
+dX_t=\alpha X_t\,dt+\beta X_t\,dW_t.
+$$
+
+The exact solution is
+
+$$
+X_T
+=X_0\exp\left[
+\left(\alpha-\frac12\beta^2\right)T+\beta W_T
+\right].
+$$
+
+The <b>Euler approximation</b> is
+
+$$
+Y_{n+1}^{E}
+=Y_n^E(1+\alpha h+\beta\Delta W_n),
+$$
+
+and the <b>Milstein approximation</b> is
+
+$$
+Y_{n+1}^{M}
+=Y_n^M
+\left[
+1+\alpha h+\beta\Delta W_n
++\frac12\beta^2((\Delta W_n)^2-h)
+\right].
+$$
+
+
+We can nicely see the difference in Python:
+
+```python
+
+T = 1.0
+x0 = 1.0
+alpha = 0.12
+beta = 0.45
+
+Ns_mil = np.array([8, 16, 32, 64, 128, 256, 512])
+M = 40_000
+
+err_euler = []
+err_milstein = []
+
+for N in Ns_mil:
+    h = T/N
+    dW = np.sqrt(h)*rng.standard_normal((M, N))
+
+    YE = np.full(M, x0)
+    YM = np.full(M, x0)
+
+    for n in range(N):
+        dw = dW[:, n]
+
+        YE *= 1.0 + alpha*h + beta*dw
+
+        YM *= (
+            1.0
+            + alpha*h
+            + beta*dw
+            + 0.5*beta**2*(dw**2-h)
+        )
+
+    WT = np.sum(dW, axis=1)
+    exact = x0*np.exp(
+        (alpha-0.5*beta**2)*T + beta*WT
+    )
+
+    err_euler.append(np.sqrt(np.mean((YE-exact)**2)))
+    err_milstein.append(np.sqrt(np.mean((YM-exact)**2)))
+
+err_euler = np.array(err_euler)
+err_milstein = np.array(err_milstein)
+
+ref_e = err_euler[0]*(Ns_mil[0]/Ns_mil)**0.5
+ref_m = err_milstein[0]*(Ns_mil[0]/Ns_mil)
+
+plt.loglog(Ns_mil, err_euler, "o-", label="Euler")
+plt.loglog(Ns_mil, ref_e, "--", label=r"reference $N^{-1/2}$")
+plt.loglog(Ns_mil, err_milstein, "s-", label="Milstein")
+plt.loglog(Ns_mil, ref_m, "--", label=r"reference $N^{-1}$")
+```
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/numerical-sol-sde/2d-euler.png)
+</div>
+
+Note that the difference is structural because Euler knows only $\Delta W_n$, while Milstein also uses the level-two information $\frac12((\Delta W_n)^2-h)$.
