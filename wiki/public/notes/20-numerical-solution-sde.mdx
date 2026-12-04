@@ -44,6 +44,21 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
 - [8. Strong approximation of Stochastic Differential Equations](#8)
     - [8.1. Coefficient regularity and convergence](#8.1)
     - [8.2. Euler–Maruyama approximation](#8.2)
+- [9. Euler-Maruyama beyond the globally Lipschitz case](#9)
+    - [9.1. Continuous and discrete Gronwall lemmas](#9.1)
+    - [9.2. Divergence of explicit Euler moments](#9.2)
+    - [9.3. Drift-implicit Euler Maruyama](#9.3)
+    - [9.4. Increment-tamed Euler-Maruyama](#9.4)
+- [10. Stratonovich Integration and Stochastic Taylor Expansions](#10)
+    - [10.1. Vector fields](#10.1)
+    - [10.2. Words and Brownian signatures](#10.2)
+    - [10.3. Stratonovich stochastic Taylor expansion](#10.3)
+    - [10.4. Remainder estimate](#10.4)
+- [11. Weak Approximation through semigroups and Kusuoka-type operators](#11)
+    - [11.1. The generator operator](#11.1)
+    - [11.2. The Markov semigroup](#11.2)
+    - [11.3. Constructing accurate one-step operators](#11.3)
+    - [11.4. Cubature on Wiener space](#11.4)
 <br/>
 ---
 
@@ -211,6 +226,8 @@ In this case, the CLT states that the error scales as $1/\sqrt{N}$.
 ---
 <br/>
 
+### <a id="1.2"><b>1.2. Sampling and random numbers</b></a>
+
 <b>Pseudo-Random Number Generators (PRNGs) vs True Random Number Generators (TRNGs)</b>
 
 Whenever we use Monte Carlo integration, we need a sequence of samples of random variables. To generate them, we can consider:
@@ -234,8 +251,6 @@ Even if this is a very generic definition, the importance and advantage of $\mat
 
 
 ---
-
-### <a id="1.2"><b>1.2. Sampling and random numbers</b></a>
 
 ## <a id="2"><b>2. Introduction to Stochastic Differential Equations</b></a>
 
@@ -4458,7 +4473,7 @@ $$
 <b>Polynomially growing derivatives</b>
 
 A function $f : \mathbb{R}^k \to \mathbb{R}^l$ is $v$ times continuously differentiable with at most polynomially growing derivatives when $f \in C^v$ and its $v$-th derivative satisfies the polynomial growth condition _(note that in this case the lower derivatives also have polynomial growth)_
-​
+
 <b>Infinitely differentiable with polynomially growing derivatives</b>
 
 $f$ is infinitely differentiable with at most polynomially growing derivatives if $f \in C^\infty$ and every derivative has at most polynomial growth _(note however that the bound can be different for each derivative)_.
@@ -4642,11 +4657,11 @@ $$
 
 ---
 
-## <b>Euler-Maruyama beyond the globally Lipschitz case</b>
+## <a id="9"><b>Euler-Maruyama beyond the globally Lipschitz case</b></a>
 
 In this section, we explore Gronwall's lemmas, almost sure convergence, divergence and implicit and tamed remedies. _The main conceptual point_ of this section is that <b>pathwise convergence and moment convergence are different questions</b>.
 
-<b>Lemma | Continuous Gronwall</b>
+<a id="9.1"><b>Lemma | Continuous Gronwall</b></a>
 
 Let $T, \beta \ge 0$, $\alpha \in \mathbb{R}$, $f \in L^1([0,T])$. Also assume
 
@@ -4771,7 +4786,7 @@ _Note that_ this is a much more local statement than the global $L^p$-theory.
 
 ---
 <br/>
-<b>Theorem | Divergence of explicit Euler moments</b>
+<a id="9.2"><b>Theorem | Divergence of explicit Euler moments</b></a>
 
 Consider the scalar SDE: $dX_t = \mu(X_t)\,dt + \sigma(X_t)\,dW_t$ with $X_0 = \xi$
 
@@ -4830,7 +4845,7 @@ In this case, if $|Y_n|$ becomes too large, the cubic can overshoot to the other
 
 ---
 <br/>
-<b>Drift-implicit Euler Maruyama</b>
+<a id="9.3"><b>Drift-implicit Euler Maruyama</b></a>
 
 The drift-implicit scheme is:
 
@@ -4875,7 +4890,7 @@ $$
 The left-hand side is strictly increasing, making the scalar nonlinear solve especially simple.
 
 <br/>
-<b>Definition | Increment-tamed Euler-Maruyama</b>
+<a id="9.4"><b>Definition | Increment-tamed Euler-Maruyama</b></a>
 
 We define the ordinary Euler increment as:
 
@@ -4945,7 +4960,7 @@ Superlinear coefficients can create rare explosive Euler trajectories.
 
 ---
 
-## Stratonovich Integration and Stochastic Taylor Expansions
+## <a id="10">Stratonovich Integration and Stochastic Taylor Expansions</a>
 
 In this section, we spend some time building better numerical approximations of stochastic differential equations, starting from the central idea _(familiar from Taylor expansions)_ that we can approximate a "complicated" change by adding terms of increasing importance.
 
@@ -4991,7 +5006,7 @@ Thus the difference between Itô and Stratonovich integration is exactly a quadr
 
 ---
 <br/>
-<b>Vector fields</b>
+<a id="10.1"><b>Vector fields</b></a>
 
 Consider the vector field $V: \mathbb{R}^d \to \mathbb{R}^d$. It can also act on smooth scalar-valued functions as the first-order <b>differential operator</b>:
 
@@ -5039,7 +5054,7 @@ where all the $V_i$ are the first-order directional derivatives in the Stratonov
 
 ---
 <br/>
-<b>Words and Brownian Signatures</b>
+<a id="10.2"><b>Words and Brownian Signatures</b></a>
 
 A word is a sequence of indices, for example $w = 101$, where each index identifies an integration against time or a Brownian motion component. We define the word's length as $|w| = k$.<br/>
 _Furthermore,_ we introduce the <b>stochastic weight</b> as:
@@ -5120,7 +5135,7 @@ $$
 ---
 
 <br/>
-<b>Theorem: Stratonovich Stochastic Taylor Expansion</b>
+<a id="10.3"><b>Theorem: Stratonovich Stochastic Taylor Expansion</b></a>
 
 Assume that $V_0,\ldots,V_m$ and $f$ are sufficiently smooth, then we have:
 
@@ -5199,7 +5214,7 @@ _Intuition:_ Each time integral contributes a factor of $t-s$; each Brownian int
 
 ---
 <br/>
-<b>Full $L^2$-remainder estimate for the stochastic Taylor expansion</b>
+<a id="10.4"><b>Full $L^2$-remainder estimate for the stochastic Taylor expansion</b></a>
 
 Consider now $T_r(s,t)$ as the Stratonovich Taylor polynomial of weight $r$:
 
@@ -5335,7 +5350,7 @@ _Intuition:_ in the signature notation, 0 means integrate with respect to time, 
 <br/>
 ---
 
-## <b>Weak Approximation through semigroups and Kusuoka-type operators</b>
+## <a id="11"><b>Weak Approximation through semigroups and Kusuoka-type operators</b></a>
 
 _In the following chapter,_ we try to answer the following question: how can we approximate an expectation involving the solution of an SDE without accurately producing every path?
 
@@ -5359,7 +5374,7 @@ _Suppose also_ that at a final time $T$, we consider a function $f$ of the state
 
 _However,_ even if the SDE is easy to write down, its solution's distribution may be difficult to calculate, therefore we look for a computable approximation.
 
-<b>The generator operator</b>
+<a id="11.1"><b>The generator operator</b></a>
 
 The generator $L$ is an operator that describes the instantaneous effect of the SDE on a smooth function $f$. _In one dimension,_ we have:
 
@@ -5419,7 +5434,7 @@ $$
 \partial_t u(t,x)+Lu(t,\cdot)(x)=0.
 $$
 
-<b>The Markov Semigroup $P_t$</b>
+<a id="11.2"><b>The Markov Semigroup $P_t$</b></a>
 
 We define the following operator that takes a function $f$ and returns another function $P_t f$ that, for each starting point $x$, gives the expected value of $f$:
 
@@ -5441,7 +5456,7 @@ $$
 $$
 (P_sP_t f)(x)=E[(P_t f)(X_s^x)].
 $$
-Now $(P_t f)(y)$ $(P_t f)(y)$ is the expected value of $f$ after running the process for another $t$ units from $y$. Therefore,
+Now $(P_t f)(y)$ is the expected value of $f$ after running the process for another $t$ units from $y$. Therefore,
 
 $$
 (P_sP_t f)(x)=E[f(X_{s+t}^x)].
@@ -5449,7 +5464,7 @@ $$
 $$
 (P_sP_t f)(x)=E[f(X_{s+t}^x)].
 $$
-This is precisely $(P_{s+t}f)(x)$ $(P_{s+t}f)(x)$.
+This is precisely $(P_{s+t}f)(x)$.
 
 _Intuition:_ doing the same process for $s$ and then for $t$ has the same effect as running it for $s + t$.
 
@@ -5504,7 +5519,7 @@ so since there are $T - t$ units of time remaining, this is the expected final v
  _For example,_ for pure Brownian motion $dX_t = dW_t$ we have
 
  $$
- X_h = z + \sqrt{h}Z, \qquad Z \sim N(0,1)
+ X_h = x + \sqrt{h}Z, \qquad Z \sim N(0,1)
  $$
 
  We take now a random variable $\xi \in \{+1,-1\}$ with probability $1/2$ and we set:
@@ -5520,3 +5535,199 @@ $$
 $$
 
 The exact step has a continuous Gaussian distribution; the approximate step has only two possible values. Nevertheless, as we will see, certain moments agree, so smooth expectations can be close.
+
+<a id="11.3"><b>Constructing accurate one-step operators</b></a>
+
+We now rewrite the SDE in the Stratonovich form:
+
+$$
+dX_t=V_0(X_t)\,dt+\sum_{i=1}^m V_i(X_t)\circ dW_t^i.
+$$
+
+We prefer the Stratonovich integral because its chain rule resembles the ordinary chain rule; indeed, we have:
+
+$$
+df(X_t)=V_0f(X_t)\,dt+\sum_{i=1}^m V_if(X_t)\circ dW_t^i.
+$$
+
+We recall that the vector field $V_i$ can also act on a function; indeed, in coordinates we have: $V_i f(x) = V_i(x)\cdot\nabla f(x)$ _(therefore $V_i f$ measures the rate of change of $f$ in the direction $V_i$)_.
+
+Note that the Stratonovich drift is generally not the same as the original Itô drift; _for sufficiently smooth vector fields,_ we indeed have:
+
+$$
+\mu=V_0+\frac12\sum_{i=1}^m (DV_i)V_i.
+$$
+
+_Now,_ to describe higher-order effects, we introduce as before the <b>combined driver</b>, such that we have $Z_t^0 = t$, $Z_t^i = W_t^i$ and a <b>word</b>, as a finite sequence of indices, where the indices tell us which components of the driver are involved and in which order. <br/>
+_Indeed,_ for $w = i_1\cdots i_k$, we have
+
+$$
+S_{0,h}^w = \int_{0<t_1<\cdots<t_k<h}\circ dZ_{t_1}^{i_1}\cdots\circ dZ_{t_k}^{i_k}.
+$$
+
+We call this an <b>iterated integral</b>. It keeps track not only of the increments, but also of the ordered interactions between increments. _For example, we have_:
+
+$$
+S_{0,h}^0=h, \quad S_{0,h}^i=W_h^i-W_0^i, \quad S_{0,h}^{ii}=\frac{1}{2}(W_h^i-W_0^i)^2.
+$$
+
+and therefore we can write $E[S_{0,h}^{ii}] = h/2$.
+
+<b>Stochastic Degree</b>
+
+_As mentioned before,_ Brownian increments have size $\sqrt h$, while time increments have size $h$. _Therefore,_ the standard stochastic grading assigns:
+- degree 1 to each Brownian index $i \ge 1$
+- degree 2 to each time index 0
+
+so for a word, its degree is $\|w\| = \text{number of Brownian indices} + 2\times\text{number of zero indices}$.
+
+| Word | Degree | Typical scale |
+| --- | --- | --- |
+| $1$ | $1$ | $h^{1/2}$ |
+| $11$ | $2$ | $h$ |
+| $0$ | $2$ | $h$ |
+| $01$ | $3$ | $h^{3/2}$ |
+| $00$ | $4$ | $h^2$ |
+
+<b>Stochastic Taylor Expansion</b>
+
+A stochastic Taylor expansion plays the same role for an SDE; indeed, we have:
+
+$$
+f(X_h^x)=\sum_{\|w\|\le q}(V_wf)(x)S_{0,h}^w+R.
+$$
+
+where $R$ is the remainder containing omitted higher-order effects.
+
+For the chronological convention above, a word $w=i_1\cdots i_k$ corresponds to
+
+$$
+V_wf=V_{i_1}V_{i_2}\cdots V_{i_k}f.
+$$
+
+_If we then take expectations,_ we have:
+
+$$
+P_hf(x)=\sum_{\|w\|\le q}(V_wf)(x)E[S_{0,h}^w]+E[R].
+$$
+
+and we can split it into:
+- the terms $V_wf$ that depend on the SDE and the test function
+- $E[S^w]$ is the driving noise
+
+So if we construct another random object with iterated integrals $\bar S^w$ such that:
+
+$$
+\widetilde E[\bar S^w]=E[S^w] \quad\text{for all } \|w\|\le q.
+$$
+
+Then the two expected Taylor expansions agree through degree $q$.
+
+
+_However, note that_  matching coefficients alone does not prove a convergence rate. We also need bounds on the remainders and appropriate regularity of the coefficients and test function.
+
+<a id="11.4"><b>Cubature on Wiener Space</b></a>
+
+Ordinary numerical quadrature replaces an integral by a weighted sum:
+
+$$
+\int g(z)\,d\mu(z)\approx\sum_{j=1}^M\lambda_j g(z_j).
+$$
+
+Cubature on Wiener space extends this idea from points $z_j$ to entire paths.
+
+Indeed we choose <b>deterministic bounded-variation paths</b> $\omega_1,\ldots,\omega_M$, weights $\lambda_j$ such that $\sum_j\lambda_j = 1$ and for each path we solve the deterministic controlled equation:
+
+$$
+dX_t=V_0(X_t)\,dt+\sum_{i=1}^m V_i(X_t)\,d\omega_j^i(t).
+$$
+
+we then denote the resulting endpoint by $X_h^{x,\omega_j}$ and we define:
+
+$$
+Q_hf(x)=\sum_{j=1}^M\lambda_j f(X_h^{x,\omega_j}).
+$$
+
+Once the paths and weights are chosen, this is a finite weighted sum. It can also be interpreted probabilistically: choose path $j$ with probability $\lambda_j$.
+
+Then the <b>cubature condition</b> says that:
+
+$$
+\sum_{j=1}^M\lambda_j S^w(\omega_j)=E[S^w(W)]
+$$
+
+for all words up to the chosen degree, including time as an augmented coordinate.
+
+_Here the idea_ is that we replace a complicated expected value over Brownian paths by a weighted collection of simple paths that have relevant low-order signatures.
+
+<b>From one-step accuracy to final-time accuracy</b>
+
+Let $\mathcal B$ be a space of sufficiently smooth test functions with norm $\|\cdot\|_{\mathcal B}$. We now have three schematic assumptions:
+
+- <b>Q1: stability of the approximate operator</b> _(i.e. applying it to the function does not make the norm explode too rapidly)_
+
+$$
+\|Q_hf\|_{\mathcal B}\le e^{Ch}\|f\|_{\mathcal B}.
+$$
+
+- <b>Q2: local weak consistency</b> _(i.e. one-step error is at most proportional to $h^{r+1}$)_
+
+$$
+\|(P_h-Q_h)f\|_\infty\le Ch^{r+1}\|f\|_{\mathcal B}.
+$$
+
+where $\|\cdot\|_\infty$ is the <b>sup norm</b> defined as $\|g\|_\infty = \sup_x |g(x)|$.
+
+- <b>Q3: regularity of the exact semigroup</b>
+
+$$
+\|P_hf\|_{\mathcal B}\le e^{Ch}\|f\|_{\mathcal B}.
+$$
+
+<b>The telescoping identity</b>
+
+If we let $T = nh$, by the <b>semigroup property</b> we have $P_T = P_h^n$ and the algebraic identity:
+
+$$
+P^n-Q^n=\sum_{i=1}^n P^{n-i}(P-Q)Q^{i-1}.
+$$
+
+_Intuition:_ we replace exact steps by approximating steps one at a time, so each term measures the effect of one replacement.
+
+If we now apply the identity with $P = P_h$ and $Q = Q_h$ we get to:
+
+$$
+P_T-Q_h^n=\sum_{i=1}^n P_h^{n-i}(P_h-Q_h)Q_h^{i-1}.
+$$
+
+we apply both sides to $f$ and we take the sup norm, then we use the triangle inequality and a bunch of the properties/assumptions defined above so we can obtain:
+
+$$
+\|(P_T-Q_h^n)f\|_\infty\le CTe^{CT}h^r\|f\|_{\mathcal B}.
+$$
+
+_Intuition:_ there are $T/h$ steps and each short step brings an error of order $h^{r+1}$.
+
+The <b>schematic local estimate</b> is then:
+
+$$
+P_h-Q_h=O(h^{(q+1)/2}),
+$$
+
+where $q$ is the matched stochastic degree.
+
+If the required stability and regularity estimates hold, $n=T/h$ steps then give globally:
+
+$$
+O(h^{(q-1)/2}).
+$$
+
+<b>Nonuniform time steps</b>
+
+Instead of equal steps, we could choose:
+
+$$
+0=t_0<t_1<\cdots<t_n=T,\qquad h_i=t_i-t_{i-1}.
+$$
+
+_So_ each interval can have a different approximation operator $Q_{h_i}$.

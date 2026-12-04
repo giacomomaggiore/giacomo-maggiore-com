@@ -638,7 +638,7 @@ _Deep dive:_ if you want to know more about risk premia, well, it is better to s
 
 However, notice that average return estimates are _noisy_, so we must rely on <b>long sample periods</b>. Furthermore, _note that_ <b>risk premia are not constant over time</b> and therefore estimating <b>conditional risk premia</b> is much harder than obtaining unconditional estimates. (Recall that the unconditional risk premium is the long-run average return without conditioning on/knowing the current market information, while the conditional risk premium is the expected excess return given the information available today, such as valuation, interest rates, volatility, and market conditions.)
 
-In this context, the <b><a href="https://doi.org/10.1086/260061" target="_blank">Fama–MacBeth method</a></b> is a common approach to estimate risk premia. Suppose we have $N$ assets with excess return on asset $n$ given by:
+In this context, the <b id="fama-macbeth"><a href="https://doi.org/10.1086/260061" target="_blank">Fama–MacBeth method</a></b> is a common approach to estimate risk premia. Suppose we have $N$ assets with excess return on asset $n$ given by:
 
 $$
 R_{n,t} - R_{f,t} = a_n + \beta_n^{\mathsf{T}} f_t + \epsilon_{n,t}
@@ -744,7 +744,7 @@ Furthermore, we can use the <b>scoring method</b> by attributing scores to each 
 - compute an overall score by summing, averaging, or weighting _(be aware of overfitting!)_
 
 The last approach involves <b>regression</b> to estimate the expected returns.
-- we use the <b>Fama–MacBeth method</b> or <b>cross-sectional regression</b> to estimate the exposure of the assets to the factors and their risk premia to estimate $\hat{\gamma}$ and $\hat{\lambda}$, as done before
+- we use the <b>[Fama–MacBeth method](#fama-macbeth)</b> or <b>cross-sectional regression</b> to estimate the exposure of the assets to the factors and their risk premia to estimate $\hat{\gamma}$ and $\hat{\lambda}$, as done before
 - we compute the expected excess return on each asset based on the factor exposure
 
 $$
@@ -1520,7 +1520,7 @@ _However,_ note that the profitability and investment factors may overlap with t
 ---
 
 <br/>
-<b>Momentum</b>
+<a id="equity-momentum"><b>Momentum</b></a>
 
 Jegadeesh and Titman in 1993 and 2001, in their papers <a href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x" target="_blank">"Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency"</a> _(Journal of Finance, 1993)_ and <a href="https://doi.org/10.1111/0022-1082.00342" target="_blank">"Profitability of Momentum Strategies: An Evaluation of Alternative Explanations"</a> _(Journal of Finance, 2001)_, studied a strategy whose fundamental idea was going long on stocks that performed well in the previous 3–12 months and shorting the others in the same period, with the intuition that firms with previous high returns keep performing well and the same applies to the ones with lower returns, with a reversal after about 12 months.
 
@@ -2402,7 +2402,7 @@ where the second form is called in terms of <b>forward premium/discount</b>. _No
 
 ---
 <br/>
-<b>Uncovered Interest Rate Parity</b>
+<a id="uncovered-interest-rate-parity"><b>Uncovered Interest Rate Parity</b></a>
 
 Consider now the return from an <b>unhedged</b> investment in foreign currency. This can be implemented in two ways:
 - borrow one unit of the domestic currency, change it into the foreign currency, invest abroad for $k$ periods and change the proceeds back to the domestic currency at time $t + k$, so the excess return is:
@@ -2489,7 +2489,7 @@ _So we can say_ that investing in the currencies based on their relative yields 
 <br/>
 <b>Predictability</b>
 
-One way to test the <b>uncovered interest rate parity</b> introduced above is to understand whether the <b>initial interest rate differential</b> is offset by an equal change in the exchange rates, _i.e._ by estimating the following regression:
+One way to test the <b>[uncovered interest rate parity](#uncovered-interest-rate-parity)</b> introduced above is to understand whether the <b>initial interest rate differential</b> is offset by an equal change in the exchange rates, _i.e._ by estimating the following regression:
 
 $$
 s_{t+k} - s_t = \alpha + \beta (i_{t,k} - i^*_{t,k}) + \epsilon_{t+k}
@@ -2644,7 +2644,7 @@ _Based on this,_ the authors construct <b>two candidate currency risk factors</b
 
 _Thus,_ the correlation of the first principal component with RX is 0.99 and the one of the second with $HML_{FX}$ is 0.94.
 
-The risk prices of the two factors can be estimated using a cross-sectional regression of average returns on the factor exposures or the Fama-MacBeth approach. (The constant is assumed to be zero.)
+The risk prices of the two factors can be estimated using a cross-sectional regression of average returns on the factor exposures or the [Fama-MacBeth approach](#fama-macbeth). (The constant is assumed to be zero.)
 
 _In particular,_ price estimates are 1.34% per year for the dollar factor and 5.50% a year for the carry factor.
 
@@ -2901,7 +2901,7 @@ _To sum up..._ this study showed that:
 ---
 <b>Momentum Strategies</b>
 
-We've already seen that there's momentum in equity returns. _Well..._ we see the same for currencies: returns over the past 1 to 12 months positively predict returns over the next 1 to 12 months.
+We've already seen that there's [momentum in equity returns](#equity-momentum). _Well..._ we see the same for currencies: returns over the past 1 to 12 months positively predict returns over the next 1 to 12 months.
 
 The idea is _as always_ that we buy winners and sell losers. This can be done in two ways:
 - <b>time-series</b> method: buying currencies that appreciated during the past $k$ months and selling the opposite _(from <a href="https://doi.org/10.1016/j.jfineco.2011.11.003" target="_blank">Moskowitz et al. in 2012</a>)_
@@ -2939,7 +2939,7 @@ Following a period when carry has done well, the momentum strategy will tend to 
 
 Asness et al., in their <a href="https://doi.org/10.1111/jofi.12021" target="_blank">2013 paper</a>, investigate value strategies for different asset classes, including currencies. However, value is hard to define for currencies, so the authors used the <b>opposite of momentum</b> over a five-year lookback period _(losers of the last five years become the long portfolio and the winners of the last five years the short portfolio)_.
 
-_As we have seen for equities,_ value and momentum are negatively correlated for currencies, so it is advantageous to combine them.
+_As we have seen for [equities](#equity-momentum),_ value and momentum are negatively correlated for currencies, so it is advantageous to combine them.
 
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/third-semester/value-fx.png)
@@ -2950,7 +2950,7 @@ _As we have seen for equities,_ value and momentum are negatively correlated for
 
 ## <a id="12">Volatility</a>
 
-<b>Volatility and Option Prices</b>
+<a id="volatility-and-option-prices"><b>Volatility and Option Prices</b></a>
 
 _Recall_ that option prices are an <b>increasing function</b> of the underlying asset's volatility. This holds for both calls and puts and does _NOT_ depend on the pricing model.
 
@@ -3149,7 +3149,7 @@ $$
 
 ---
 <br/>
-<b>Model-free Implied Volatility</b>
+<a id="model-free-implied-volatility"><b>Model-free Implied Volatility</b></a>
 
 Model-free implied volatility does not require a specific option pricing model. The formulas below assume continuous forward-price paths and deterministic discounting.
 
@@ -3282,7 +3282,7 @@ Large returns tend to be followed by large ones and small returns by small ones:
 ![Bias variance tradeoff](/images/notes/third-semester/vol-4.png)
 </div>
 
-<b>Volatility is mean reverting</b>
+<a id="volatility-mean-reversion"><b>Volatility is mean reverting</b></a>
 
 Ait-Sahalia, Li, and Li in their 2021 papers <a href="https://doi.org/10.1093/rfs/hhaa041" target="_blank">"Implied Stochastic Volatility Models"</a> and <a href="https://doi.org/10.1016/j.jeconom.2020.07.006" target="_blank">"Closed-form Implied Volatility Surfaces for Stochastic Volatility Models with Jumps"</a> consider stochastic volatility. They fit a CIR process for variance $V_t$:
 
@@ -3365,7 +3365,7 @@ _On the other hand_, for puts:
 - put returns have positive skewness decreasing in the strike.
 
 <br/>
-<b>Straddle Strategy</b>
+<a id="straddle-strategy"><b>Straddle Strategy</b></a>
 
 Call and put options earn returns from a delta, _i.e._ the stock exposure to movements in the price of the underlying. _An alternative,_ is to consider returns on <b>zero-beta straddles</b> that, _under Black–Scholes,_ should have an average return equal to the risk-free rate.
 
@@ -3384,7 +3384,7 @@ $$
 \implies w = \frac{-\beta_p}{\beta_c - \beta_p}.
 $$
 
-<b>Option Returns and Moneyness</b>
+<a id="option-returns-and-moneyness"><b>Option Returns and Moneyness</b></a>
 
 Ziegler and Ziemba in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider option returns over the whole range of available strike prices using S&P 500 futures options for 1985-2010, grouping them according to their risk-neutral probability of finishing in the money. They also compare unhedged and statically delta-hedged returns.
 
@@ -3476,7 +3476,7 @@ The idea is that this portfolio has a lower average return than the S&P 500, but
 </div>
 
 ---
-<b>Variance Swaps</b>
+<a id="variance-swaps"><b>Variance Swaps</b></a>
 
 A variance swap is an OTC contract that at maturity pays the difference between an estimate of <b>realized variance</b> and the <b>fixed variance swap rate</b> agreed at the start. If we denote by $L$ the notional value, $RV_{t,T}$ the realized variance in $[t,T]$, $SW_{t,T}$ the fixed variance, the payoff of the long side at $T$ is:
 
@@ -3535,5 +3535,57 @@ _In a similar way,_ Bollerslev et al. in their 2009 paper <a href="https://doi.o
 <b>Timing Option and Volatility Exposure</b>
 
 We now understand if it is possible to improve returns by timing option and volatility exposure, given the following questions:
-- Given the mean-reverting nature of volatility, is buying options/volatility when volatility is low and selling them when volatility is high a good idea?
+- Given the [mean-reverting nature of volatility](#volatility-mean-reversion), is buying options/volatility when volatility is low and selling them when volatility is high a good idea?
 - Do option returns depend on options’ time to expiration?
+
+[Ziegler and Ziemba](#option-returns-and-moneyness) in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider the profitability of option selling for different initial levels of volatility, proxied by the VIX index. They show that, for calls, option selling is more profitable at low volatility than at high volatility. _On the other hand,_ selling puts at high volatility levels is profitable but risky. _Also,_ at high volatility levels, option selling is quite attractive.
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/option-timing-vol.png)
+</div>
+
+---
+<br/>
+<b>Time to expiration and Option returns</b>
+
+Tosi and Ziegler in their 2017 paper <a href="https://doi.org/10.2139/ssrn.2909163" target="_blank">"The Timing of Option Returns"</a> also consider the profitability of selling options depending on their time to expiration, finding that selling back-month _(with expiration in the following month)_ options generates almost zero return. _Indeed,_ the returns from selling front-month _(with expiration in the nearest month)_ options are concentrated in the few days preceding expiration.
+
+_Indeed,_ one can earn higher returns by selling options shortly before expiration rather than shorting for the entire month.
+
+_Intuition:_ a seller receives a premium for providing downside insurance. Near expiration, a put close to its strike can become much more sensitive to a sudden market fall. The paper associates the higher average return near expiration with this increased convexity and jump risk and not really profit from time decay.
+
+---
+<br/>
+<b>The Cross-Section of Expected Return</b>
+
+_Finally,_ we spend some time investigating expected returns in the [cross-section](#8) for equity options as we've done before, _i.e._ by finding patterns and sorting groups of stocks based on some variables, for example:
+- difference between [implied and historical volatility](#volatility-and-option-prices)
+- prior [variance swap](#variance-swaps) returns
+- realized variance
+- [model-free implied variance](#model-free-implied-volatility)
+- index betas
+- exposure to shocks or idiosyncratic volatility
+
+<b>Cross-sectional return: Historical vs Implied Volatility</b>
+
+Goyal and Saretto in their 2009 paper <a href="https://doi.org/10.1016/j.jfineco.2009.01.001" target="_blank">"Cross-section of Option Returns and Volatility"</a> sort stocks based on the difference between historical volatility _(standard deviation of daily realized stock returns during 12 months)_ and implied volatility _(average of the implied volatilities of calls and puts closest to ATM and one month to maturity)_.
+
+They then construct a portfolio that goes long straddles on stocks with historical volatility > implied volatility and short straddles on the opposite.
+
+_The idea_ is that since a [straddle](#straddle-strategy) combines a call and a put, a long straddle benefits from a large move in either direction, while a short straddle benefits from very small movements.
+
+A long-short decile portfolio of straddles yields a monthly average return of 22.7% and a Sharpe ratio of 0.90.
+A portfolio that goes long options on stocks where HV > IV and short options on stocks where HV < IV yields a Sharpe ratio of 0.73. _However,_ accounting for bid-ask spreads on options significantly reduces returns. _Indeed,_ if the effective spread (ESPR) is 100% of the quoted spread (QSPR), the returns can disappear.
+
+_Also,_ we see that IV in decile 1 (10) rises (falls) sharply in the months prior to portfolio formation and reverses thereafter.
+
+But this is not accompanied by a similar pattern of changes in HV. Thus, the deviations between IV and HV are temporary.
+
+_However,_ changes in IV are accompanied by large stock returns (negative for decile 1 and positive for decile 10). The authors conclude that investors overreact to large stock returns, leading them to form an estimate of future volatility (IV) that is not justified by subsequent events.
+
+_Note that_ the same idea can be used internationally using country index and ETF options. _Indeed,_ Tosi in his 2018 paper <a href="https://doi.org/10.2139/ssrn.3203445" target="_blank">"International Volatility Arbitrage"</a> finds that using portfolios of international equity index or ETF options based on the historical/implied ratio generates large returns, but with <b>positive</b> and <b>skewed</b> returns. _Also,_ this holds when constructing the portfolios in different ways:
+- across countries (long and short on countries based on the historical/implied ratio of the country)
+- within countries _(long and short on different ETF/ETP options in countries based on the historical/implied ratio of the specific products)_
+<br/>
+---
+<br/>
+<b>Idiosyncratic Variance Risk</b>
