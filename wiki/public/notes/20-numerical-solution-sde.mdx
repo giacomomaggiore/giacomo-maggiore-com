@@ -18,52 +18,57 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
 
 ---
 
-## <b>Index</b>
+## Index
 
-- [<b>1. Basics of probability theory</b>](#1)
+- [1. Basics of probability theory](#1)
     - [1.1. Probability foundations](#1.1)
     - [1.2. Sampling and random numbers](#1.2)
-- [<b>2. Introduction to Stochastic Differential Equations</b>](#2)
+- [2. Introduction to Stochastic Differential Equations](#2)
     - [2.1. Financial and physical stochastic models](#2.1)
     - [2.2. Filtering and noisy observations](#2.2)
-- [<b>3. The Inversion Method</b>](#3)
+- [3. The Inversion Method](#3)
     - [3.1. Generalized inverse distribution functions](#3.1)
     - [3.2. Gaussian and multidimensional sampling](#3.2)
-- [<b>4. Monte Carlo Integration</b>](#4)
+- [4. Monte Carlo Integration](#4)
     - [4.1. Monte Carlo estimators](#4.1)
     - [4.2. Error analysis and practical integration](#4.2)
-- [<b>5. Stochastic Integration and Itô Calculus</b>](#5)
+- [5. Stochastic Integration and Itô Calculus](#5)
     - [5.1. Stochastic processes and Brownian motion](#5.1)
     - [5.2. Itô integration and calculus](#5.2)
-- [<b>6. Stochastic Ordinary Differential Equations</b>](#6)
+- [6. Stochastic Ordinary Differential Equations](#6)
     - [6.1. SDE formulation and well-posedness](#6.1)
     - [6.2. Examples and numerical illustrations](#6.2)
-- [<b>7. Tractability</b>](#7)
+- [7. Tractability](#7)
     - [7.1. Explicit solutions and generators](#7.1)
     - [7.2. Transform methods and option pricing](#7.2)
-- [<b>8. Strong approximation of Stochastic Differential Equations</b>](#8)
+- [8. Strong approximation of Stochastic Differential Equations](#8)
     - [8.1. Coefficient regularity and convergence](#8.1)
     - [8.2. Euler–Maruyama approximation](#8.2)
-- [<b>9. Euler-Maruyama beyond the globally Lipschitz case</b>](#9)
+- [9. Euler-Maruyama beyond the globally Lipschitz case](#9)
     - [9.1. Continuous and discrete Gronwall lemmas](#9.1)
     - [9.2. Divergence of explicit Euler moments](#9.2)
     - [9.3. Drift-implicit Euler Maruyama](#9.3)
     - [9.4. Increment-tamed Euler-Maruyama](#9.4)
-- [<b>10. Stratonovich Integration and Stochastic Taylor Expansions</b>](#10)
+- [10. Stratonovich Integration and Stochastic Taylor Expansions](#10)
     - [10.1. Vector fields](#10.1)
     - [10.2. Words and Brownian signatures](#10.2)
     - [10.3. Stratonovich stochastic Taylor expansion](#10.3)
     - [10.4. Remainder estimate](#10.4)
-- [<b>11. Weak Approximation through semigroups and Kusuoka-type operators</b>](#11)
+- [11. Weak Approximation through semigroups and Kusuoka-type operators](#11)
     - [11.1. The generator operator](#11.1)
     - [11.2. The Markov semigroup](#11.2)
     - [11.3. Constructing accurate one-step operators](#11.3)
     - [11.4. Cubature on Wiener space](#11.4)
-- [<b>12. Four numerical schemes from the stochastic Taylor expansion</b>](#12)
+- [12. Four numerical schemes from the stochastic Taylor expansion](#12)
     - [12.1. Strong Euler-Maruyama](#12.1)
     - [12.2. Strong Milstein](#12.2)
     - [12.3. Weak Euler](#12.3)
     - [12.4. General weak order-two Stochastic Taylor Scheme](#12.4)
+- [13. One-level Monte Carlo methods for SDEs](#13)
+    - [13.1. The weak approximation problem](#13.1)
+    - [13.2. From Itô to weak operators](#13.2)
+    - [13.3. One-level Monte Carlo](#13.3)
+    - [13.4. Complexity: balancing discretization and integration](#13.4)
 <br/>
 ---
 
@@ -6509,7 +6514,7 @@ $$
 \end{cases}
 $$
 
-_Notice that_ this discrete variable matches standard Gaussian moments up to degree 5, _i.e._ we have $E[\xi^k] = E[Z^k] for $k = 0,\ldots,5$.
+_Notice that_ this discrete variable matches standard Gaussian moments up to degree 5, _i.e._ we have $E[\xi^k] = E[Z^k]$ for $k = 0,\ldots,5$.
 
 <b>Example: weak order-two pricing of a cubic power option</b>
 
@@ -6584,3 +6589,265 @@ weak2_errors = np.array(weak2_errors)
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/numerical-sol-sde/cubic-option.png)
 </div>
+
+---
+<br/>
+
+## <a id="13"><b>One-level Monte Carlo methods for SDEs</b></a>
+
+In this chapter, we provide a summary on stochastic Taylor, weak approximation and computational complexity, with the goal of computing a deterministic quantity $I = E[f(X_T)]$ by simulating a numerical law. This, _as shown during the previous chapters,_ needs three things:
+- a stochastic Taylor construction
+- a weak error estimate
+- a Monte Carlo integration
+
+_In this context,_ the central formula for the error is, with $K$ the number of samples:
+
+$$
+\mathrm{RMSE}^2 = \mathrm{bias}^2 + \frac{\text{variance of one sample}}{K}
+$$
+
+<a id="13.1"><b>the weak approximation problem</b></a>
+
+Let $T > 0$ and consider the autonomous Itô SDE in $\mathbb{R}^d$:
+
+$$
+dX_t = \mu(X_t)\,dt + \sum_{i=1}^m \sigma_i(X_t)\,dW_t^i, \quad X_0 = \xi
+$$
+
+With Borel test function $f$ and \vega law of $\xi$, we want to approximate
+
+I = E_P [f(X_T)] = \int_R^d P_T d(x)vega(sx)
+
+where $P_t f(x) = E[f(X_t^x)]$ is the Markov semigroup _(recall: $P_t$ takes a function $f$ and returns its expected value after the process evolves for time $t$)_ and we can interpret $f$ as the payoff _(generally $f$ can be nonlinear)_.
+
+_To do that,_ on another space we construct a numerical approximation with transition operator $W_h$ and initial law \vega; for $h = T/N$ let $Y_N$ be the terminal value, so we have:
+
+I_N = \tilde E[f(Y_N)] = \int Q_h ^N f(x)\vega (dx)
+
+We denote this by <b>numerical law</b>. Note that this can be decoupled with respect to the exact law, _i.e._ they can live on different probability spaces. _Therefore,_ if we choose an appropriate $Q_h$
+
+<a id="13.2"><b>From Ito to Weak operators</b></a>
+
+_As described in detail_ in the previous chapters, for a smooth $g$ we can define:
+
+$$
+L^0g = Dg\,\mu + \frac12 \sum_{i=1}^m D^2g[\sigma_i,\sigma_i],
+\qquad
+L^i g = Dg\,\sigma_i.
+$$
+
+we then write $W_t^0 = t$ and we use chronological words $w = i_1\cdots i_k$ with:
+
+$$
+L_w=L^{i_1}\cdots L^{i_k},
+\qquad
+I_{s,t}^w=\int_{s<u_1<\cdots<u_k<t} dW_{u_1}^{i_1}\cdots dW_{u_k}^{i_k}.
+$$
+
+_Recall that_ Itô's formula gives:
+
+$$
+dg(X_t) = (L^0g)(X_t)\,dt + (L^1g)(X_t)\,dW_t
+$$
+
+so if we repeat Itô's formula for a closed set $A$ of words, containing the empty word:
+
+$$
+g(X_{s+h})=\sum_{w\in A}(L_wg)(X_s)I_{s,s+h}^w+R_A.
+$$
+
+If we consider then the stochastic weight $\|w\|=|w|+\#\{j:i_j=0\}$, we have that:
+
+$$
+\|I^w[G]\|_{L^2}
+\le h^{\|w\|/2}
+\sup_{u\in[s,s+h]}\|G_u\|_{L^2}.
+$$
+
+_Similarly,_ in <b>Stratonovich </b>notation $V_i=\sigma_i\cdot\nabla$ and $V_0=(\mu-\frac12\sum_i D\sigma_i\,\sigma_i)\cdot\nabla$, so $L^0=V_0+\frac12\sum_i V_i^2$. The analogous Taylor expansion uses $V_w$ and signature coordinates of $(t,W_t)$ instead of $L_w$ and Itô integrals. Matching expected signatures is another construction of weak operators.
+
+---
+<br/>
+<b>Strong and Weak Taylor Truncations</b>
+
+Consider now $g = \operatorname{id}$, _i.e._ $g(x) = x$.
+
+| Scheme | Itô words retained | Typical global order |
+|---|---|---|
+| Euler–Maruyama | $\emptyset, 0, 1, \ldots, m$ | strong $1/2$, weak $1$ |
+| Milstein | ... plus $ij$ with $i,j \ge 1$ | strong $1$ |
+| Milstein–Talay | all words of length at most two | weak $2$ |
+
+The first omitted strong terms have local $L^2$ sizes $h$ for Euler and $h^{3/2}$ for Milstein.
+
+For weak schemes, Dynkin's formula iterated gives:
+
+$$
+P_h g = g + h L^0 g + \frac{h^2}{2}(L^0)^2 g + \mathcal O(h^3)
+$$
+
+In the case of weak Euler, we only have the first two terms, while a weak-order-two operator also considers the additional $\frac{h^2}{2}(L^0)^2 g$ term.
+
+---
+<br/>
+<b>Backward Kolmogorov and the local-to-global argument</b>
+
+<a href=""  target="_balnk">As mentioned before here</a>, we define $u(t, x) = P_{T-t} f(x)$ as the solution of:
+
+$$
+\partial_t u + L^0u = 0,
+\qquad
+u(T,x)=f(x)
+$$
+
+_Also,_ the Markov property yields $P_{s+t} = P_s P_t$ and Dynkin's formula $\partial_t P_t f = L^0 P_t f$.
+
+With the correct asymmetric operator assumptions:
+- $P_h$ contracts the sup norm;
+- $\|(P_h-Q_h)g\|_\infty \le C_b h^{r+1}\|g\|_{\mathcal B}$;
+- $\|Q_hg\|_{\mathcal B}\le e^{C_sh}\|g\|_{\mathcal B}$.
+
+we have the <b>noncommutative telescoping identity</b> and its global bound:
+
+$$
+P_T-Q_h^N
+=\sum_{i=1}^N P_h^{N-i}(P_h-Q_h)Q_h^{i-1}.
+$$
+
+$$
+\|(P_T-Q_h^N)f\|_\infty
+\le C_bh^{r+1}\sum_{i=1}^N e^{C_s(i-1)h}\|f\|_{\mathcal B}
+\le C_bTe^{C_sT}h^r\|f\|_{\mathcal B}.
+$$
+
+where each step contributes an error of order $h^{r+1}$. Over $N=T/h$ steps, stability controls how those errors grow, giving a global error of order $h^r$.
+
+---
+<br/>
+<a id="13.3"><b>One-Level Monte Carlo</b></a>
+
+For a fixed $N$ we simulate $K$ independent copies of $Y_N^{[1]}\ldots Y_N^{[k]}$ with the same law and set:
+
+$$
+\hat I_{N;K} = \frac{1}{K} \sum_{k=1}^K f(Y_N^{[k]})
+$$
+
+<b>The Fundamental Bias-Variance Identity</b>
+
+Suppose $I\in\mathbb R$ and $Z_N = f(Y_N)\in L^p$, then for i.i.d. copies of $Z_N$ we have the Monte Carlo error defined as:
+
+$$
+\tilde E[|I - \hat I_{N,K}|^2] = |I - I_{N,K}|^2 + \frac{\operatorname{Var}(Z_N)}{K}
+$$
+
+---
+<br/>
+<b>General one-level theorem for weak order r</b>
+
+Assume that $f(X_T)\in L^2(\mathbb P)$ and there exist constants independent of $N$ such that
+
+$$
+\left|\mathbb E[f(X_T)]-\widetilde{\mathbb E}[f(Y_N)]\right|
+\le C_1N^{-r},
+\qquad
+\sup_N \widetilde{\mathbb E}[f(Y_N)^2]\le C_2.
+$$
+
+Then
+
+$$
+\|I-\widehat I_{N,K}\|_{L^2(\widetilde{\mathbb P})}
+\le \left(C_1^2N^{-2r}+\frac{C_2}{K}\right)^{1/2}
+\le C_1N^{-r}+\sqrt{C_2}K^{-1/2}.
+$$
+
+---
+<br/>
+<b>Theorem: Monte Carlo Euler</b>
+
+Assume now globally Lipschitz $\mu, \sigma$ and $\mu, \sigma, f$ four times continuously differentiable with at most polynomially growing derivatives. Consider also that each Gaussian Euler run starts from an independent copy of $\xi$ and uses independent Brownian increments, so we have:
+
+$$
+Y_{n+1}^{N,k}
+=Y_n^{N,k}+\mu(Y_n^{N,k})h
++\sum_i \sigma_i(Y_n^{N,k})\Delta W_n^{i,[k]},
+\qquad h=T/N.
+$$
+
+and we can conclude that there's $C$ independent of $N, K$ such that:
+
+$$
+\left\|
+\mathbb E f(X_T)-\frac1K\sum_{k=1}^K f(Y_N^{N,k})
+\right\|_{L^2}
+\le C(N^{-1}+K^{-1/2}).
+$$
+
+---
+<br/>
+<b>Theorem: Monte Carlo with Milstein-Talay</b>
+
+_Similarly,_ if we use the Taylor scheme with all words of length at most two, we have the increments:
+
+$$
+Y_{n+1}
+=Y_n+\sum_{i=0}^m(L^i\operatorname{id})(Y_n)I^i
++\sum_{i,j=0}^m(L^iL^j\operatorname{id})(Y_n)I^{ij}.
+$$
+
+where words are chronological and integrals are taken on the current step, with $I^0 = h$, $I^{00} = h^2 / 2$. _As before,_ we can conclude:
+
+
+$$
+\left\|
+\mathbb E f(X_T)-\frac1K\sum_{k=1}^K f(Y_N^{N,k})
+\right\|_{L^2}
+\le C(N^{-2}+K^{-1/2}).
+$$
+
+<a id="13.4"><b>Complexity: balancing discretization and integration</b></a>
+
+Now assume that one step costs a fixed amount of work independent of $N$, so the total work is proportional to $NK$. For both Euler and Milstein the estimate $N^{-r} + K^{-1/2}$ balances two terms: the first one ($N^{-r}$) is the discretization error from using $N$ time steps, the second $K^{-1/2}$ is the sampling error from averaging $K$ simulated paths.
+
+To balance them we can make them roughly equal by setting: $N^{-r} \approx K^{-1/2} \implies K \approx N^{2r}$. So there are $K$ paths with $N$ steps and the total work is proportional to $NK$. If we substitute the balanced choices we have:
+
+$$
+\mathrm{work} \approx N \cdot N^{2r} = N^{2r+1}
+$$
+
+where $r$ is the order of the method. _For example,_ with Euler (global order $= 1$) we have $K \approx N^2$ and so the total work grows like $N^3$.
+
+_Furthermore,_ if we want to obtain an RMSE of at most $\epsilon$, we have to choose $N \approx \epsilon^{-1/2}$ and $K \approx \epsilon^2$, so we have:
+
+| Weak order $r$ | Balanced $K$ | Work for accuracy $\varepsilon$ | Error vs work |
+|---|---|---|---|
+| $1$ (Euler) | $N^2$ | $O(\varepsilon^{-3})$ | $O(\mathrm{Work}^{-1/3})$ |
+| $2$ (Taylor) | $N^4$ | $O(\varepsilon^{-5/2})$ | $O(\mathrm{Work}^{-2/5})$ |
+| general $r$ | $N^{2r}$ | $O(\varepsilon^{-2-1/r})$ | $O(\mathrm{Work}^{-r/(2r+1)})$ |
+
+<br/>
+---
+<br/>
+<b>Why is one-level Monte Carlo a weak approximation method?</b>
+
+_Note that_ $I = E[f(X_T)]$ is a deterministic scalar, so averaging independent numerical samples is a way to compute an integral, but this is a weak estimate; indeed it does not require each simulated path to closely follow the exact path.
+
+_On the other hand_, strong approximation compares the exact and the numerical solutions path by path, _typically with the same Brownian motion and initial condition,_ so we have average error $D_N = E[\|X_T - Y_N\|]$, and we see that adding more paths does not improve the approximation by any particular path.
+
+If we now set $A_N = \|X_T - Y_T\|$ and we have available exact coupled paths, we can average $K$ independent copies of $A_N$ to estimate $D$, so the estimator's sampling error is:
+
+$$
+\|\hat D_{N,K} - D_N\|_2 = \frac{\operatorname{Var}(A_N)}{\sqrt{K}}
+$$
+
+Suppose now that $X_T$ and $Y_T$ are independent but have the same distribution, so the weak error is zero. _However,_ if their realized paths generally differ, their strong error is positive _(same distribution does not imply same paths)_.
+
+_However,_ note that a <b>strong scheme</b> can still be used inside Monte Carlo, _i.e._ we can construct random paths that move together. _In particular,_ if we consider <b>Multilevel Monte Carlo (MLMC)</b>, instead of simulating paths only on a grid, it estimates $E[f(Y_L)]$ by simulating the paths on different time grids:
+
+$$
+E[f(Y_L)] = E[f(Y_0)] + \sum_{\ell=1}^L E[f(Y_\ell)-f(Y_{\ell-1})]
+$$
+
+The idea is that $Y_0$ uses a coarse time grid and $Y_L$ a fine one. MLMC estimates the coarse expectation with many cheap samples, then estimates each correction using paired fine and coarse paths.
+
+So because each pair shares the Brownian motion, its difference has low variance and therefore we can use fewer expensive fine paths compared to ordinary Monte Carlo.
