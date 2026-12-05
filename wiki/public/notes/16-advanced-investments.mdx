@@ -1838,8 +1838,6 @@ _Empirically,_ average holding period returns of bonds of different maturities a
 
 _For example,_ if we consider the period 1961–2005, the average <b>continuously compounded</b> one-year return on zero-coupon US Treasury bonds was:
 
-**Zero-coupon bond returns**
-
 | Bond maturity | Average holding period return | Standard deviation |
 | --- | --- | --- |
 | 1 | 4.78 | 3.22 |
@@ -1907,6 +1905,8 @@ $$
 
 _Note that_ this must hold both ex post _(using realized values, i.e. the current $r_{t+1}^{(2)}$ and $y_{t+1}^{(1)}$)_ and ex ante _(using expectations conditional on today's information)_.
 
+---
+<br/>
 <b>Fama–Bliss Regressions</b>
 
 The decomposition of the forward-spot spread for $n = 2$ suggests two complementary regressions, first run by Fama and Bliss in 1987 in <a href="https://econpapers.repec.org/RePEc:aea:aecrev:v:77:y:1987:i:4:p:680-92" target="_blank">"The Information in Long-Maturity Forward Rates"</a>. Indeed, from:
@@ -2100,7 +2100,7 @@ To take advantage of this, we can consider the following strategy:
 - at the end of each year $t$, compute the yield spread $y_t^{(5)} - y_t^{(1)}$;
 - if $y_t^{(5)} - y_t^{(1)} > 0$, go long on the five-year bond;
 - if $y_t^{(5)} - y_t^{(1)} < 0$, short the five-year bond and invest the capital and the short-sale proceeds in the one-year bond.
-
+<br/>
 | Strategy | 5-Y Bond | Spread |
 | --- | --- | --- |
 | Mean Xs Return | 1.10% | 1.51% |
@@ -2113,9 +2113,8 @@ To take advantage of this, we can consider the following strategy:
 
 <br/>
 ---
-<b>The Cross-Section of Bond Returns</b>
-
-<b>Single-Factor Model</b> 
+<br/>
+<b>The Cross-Section of Bond Returns: the single-factor model</b>
 
 We now investigate if there's a <b>common factor</b> that drives expected returns on bonds across different maturities.
 
@@ -2374,6 +2373,8 @@ $$
 rx_{t,k} = s_{t+k} - s_t + r_{t,k}^* - i_{t,k}.
 $$
 
+---
+<br/>
 <b>Covered Interest Rate Parity (CIP)</b>
 
 Assume we are a domestic investor considering investing in a foreign money or bond market. Let $I_{t,k}$ denote the $k$-period cumulative discrete interest earned on the <b>domestic</b> currency at time $t$ and $i_{t,k} = \ln(1 + I_{t,k})$ the equivalent continuously compounded interest.
@@ -2457,7 +2458,8 @@ _However,_ note that UIP is <b>not an arbitrage relation</b> since its condition
 ---
 <br/>
 <b>Currency Risk Premia</b>
-Recall that the excess log return from an unhedged money market investment in the foreign currency consists of two components:
+
+_Recall that_ the excess log return from an unhedged money market investment in the foreign currency consists of two components:
 - the forex return
 - the interest rate differential between the two currencies
 
@@ -2899,6 +2901,7 @@ _To sum up..._ this study showed that:
 - Common risk factors including carry cannot explain the returns of the Change and Term portfolios.
 <br/>
 ---
+<br/>
 <b>Momentum Strategies</b>
 
 We've already seen that there's [momentum in equity returns](#equity-momentum). _Well..._ we see the same for currencies: returns over the past 1 to 12 months positively predict returns over the next 1 to 12 months.
@@ -2924,7 +2927,7 @@ _(Note that this pattern is consistent with behavioral explanations such as slow
 _Furthermore,_ long-short momentum portfolio returns have <b>low unconditional correlation</b> with carry trade returns and, _of course,_ <b>no correlation</b> with the state of the business cycle and <b>little return</b> with macroeconomic risk:
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/business-cycle.png)
+![Bias variance tradeoff](/images/notes/third-semester/business-cycle-fx.png)
 </div>
 
 _Also,_ even if carry and momentum returns have low unconditional correlation with each other, they are actually closely related.
@@ -3054,6 +3057,8 @@ $$
 
 _Therefore_ we can use a GARCH(1,1) to approximate higher-order ARCH _(note that GARCH(1,1) is one of the most used volatility models; Hamilton and Susmel's 1994 paper <a href="https://doi.org/10.1016/0304-4076(94)90067-1" target="_blank">"Autoregressive Conditional Heteroskedasticity and Changes in Regime"</a> considers an ARCH model with regime changes)_
 
+---
+<br/>
 <b>Estimation via Maximum Likelihood of GARCH, ARCH</b>
 
 ARCH and GARCH models are estimated by a <b>maximum likelihood</b> function.
@@ -3207,6 +3212,10 @@ where $\Theta_t(T,K)$ is the price at time $t$ of an OTM option with strike $K >
 
 _Note that_ the <a href="https://www.cboe.com/tradable-products/vix/" target="_blank">VIX index</a>, often used as a measure of <b>volatility </b> _(not variance),_ is computed using a variant of this methodology in order to measure implied volatility for a constant 30-day horizon.
 
+---
+<br/>
+<b>VIX methodology</b>
+
 _In particular,_ the VIX (methodology from <a href="https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf" target="_blank">Cboe</a>) summarizes the volatility implied by S&P 500 index options over the next 30 calendar days, expressed as an annualized percentage.
 
 _Starting from the previous notes_ on the risk-neutral expected quadratic variation of the forward price, Cboe selects eligible S&P 500 options with expiry around the 30-day target: one with near-term expiration and one with next-term expiration.
@@ -3255,7 +3264,7 @@ _Empirically,_ Jiang and Tian in their 2005 paper <a href="https://doi.org/10.10
 _Note that_ this is true for both implied and realized volatility
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/vol-1.png)
+![Bias variance tradeoff](/images/notes/third-semester/v-1.png)
 </div>
 
 <b>Volatility co-moves</b>
@@ -3263,7 +3272,7 @@ _Note that_ this is true for both implied and realized volatility
 There is comovement both across assets in the same class _(e.g. S&P 500 and Eurostoxx)_ and across asset classes _(e.g. equities, bonds, currencies)_.
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/vol-2.png)
+![Bias variance tradeoff](/images/notes/third-semester/v-2.png)
 </div>
 
 <b>Volatility is countercyclical</b>
@@ -3271,7 +3280,7 @@ There is comovement both across assets in the same class _(e.g. S&P 500 and Euro
 The correlation between daily equity returns and relative implied volatility changes for 2006-2026 is −74% for the S&P 500 and −75% for the EuroStoxx 50. It is only −18% for EURUSD and −7% for Treasuries.
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/vol-3.png)
+![Bias variance tradeoff](/images/notes/third-semester/v-3.png)
 </div>
 
 <b>Volatility clusters</b>
@@ -3279,7 +3288,7 @@ The correlation between daily equity returns and relative implied volatility cha
 Large returns tend to be followed by large ones and small returns by small ones:
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/vol-4.png)
+![Bias variance tradeoff](/images/notes/third-semester/v-4.png)
 </div>
 
 
@@ -3296,7 +3305,7 @@ to S&P 500 index option data for the period 2007-2017 and obtain the following p
 
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/vol-5.png)
+![Bias variance tradeoff](/images/notes/third-semester/v-5.png)
 </div>
 
 <b>Implied Volatility Exceeds Realized Volatility</b>
@@ -3304,7 +3313,7 @@ to S&P 500 index option data for the period 2007-2017 and obtain the following p
 For the S&P 500, average realized volatility for 2006-2026 is 16.1%, while average implied volatility is 19.4%. _However,_ no difference is observed for individual stocks.
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/vol-6.png)
+![Bias variance tradeoff](/images/notes/third-semester/v-6.png)
 </div>
 
 <b>Implied volatility smile</b>
@@ -3312,7 +3321,7 @@ For the S&P 500, average realized volatility for 2006-2026 is 16.1%, while avera
 For equity index options, implied volatility is usually lowest for options that are close to ATM and highest for options with a low strike price.
 
 <div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/vol-7.png)
+![Bias variance tradeoff](/images/notes/third-semester/v-7.png)
 </div>
 
 ---
@@ -3605,3 +3614,82 @@ _Note that_ the same idea can be used internationally using country index and ET
 ---
 <br/>
 <b>Idiosyncratic Variance Risk</b>
+
+Schürhoff and Ziegler in their 2011 paper <a href="https://cepr.org/publications/dp8268" target="_blank">"Variance Risk, Financial Intermediation, and the Cross-Section of Expected Option Returns"</a> analyze a large set of variance swap returns on indices and individual stocks, showing that the returns can differ substantially:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/idio-var.png)
+</div>
+
+
+But they have very similar dynamics:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/idio-var-2.png)
+</div>
+
+_Again,_ recall that a variance swap pays the difference between realized variance and a fixed agreed level, so going long on index variance swaps provides protection against the underlying volatility.
+
+To understand this, consider a setting where stock returns are driven by <b>common factors</b> and an <b>idiosyncratic component</b>. Therefore, we have:
+- stock return = systematic factor returns + idiosyncratic return
+- index return = systematic factor return
+
+_So_ the same applies to variance:
+- stock variance risk = systematic variance risk + idiosyncratic variance risk
+- index variance risk = systematic variance risk
+
+_And finally,_ for the variance risk premium:
+- stock VRP = systematic VRP + idiosyncratic VRP
+- index VRP = systematic VRP
+
+So systematic variance risk has a <b>negative</b> risk premium, while idiosyncratic variance risk has a <b>positive</b> risk premium.
+
+If we then construct a portfolio exposed only to idiosyncratic variance by going long and short variance swaps, we obtain a portfolio <b>uncorrelated</b> with the index variance swap that has:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/idio-var-3.png)
+</div>
+
+_Note that_ stock options are exposed to priced risk factors that are absent from the index, but idiosyncratic variance risk must be priced.
+
+So we can decompose the variance risk premium on an individual stock into its idiosyncratic-variance and systematic-variance components. We can clearly see that the monthly variance risk premia for index constituents are made up of idiosyncratic variance:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/idio-var-4.png)
+</div>
+
+So stock options become cheap if we account for their exposure to systematic variance only. _In other words,_ if we leave out the systematic part, the remaining option-specific variance premium makes the options look cheap, since their prices imply less variance than is realized on average _(i.e., the realized variance includes the systematic component)_.
+
+<b>Other sources of abnormal returns using sorted portfolios</b>
+
+_In addition_ to the results of Goyal and Saretto (2009), which show that portfolios sorted on the difference between historical and implied volatility earn returns, several similar portfolio sorts earn similar returns.
+
+The table below reports monthly returns on equally weighted long-short sort portfolios _(the universe is S&P 100 and Nasdaq 100 index members at the time of portfolio construction):_
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/abnormal.png)
+</div>
+
+_However,_ notice that if we estimate time-series regressions of the long-short sort portfolios on:
+- market, size, value, and momentum factors (FF4)
+- systematic variance risk factors (_i.e., S&P 500 and Nasdaq index variance swap returns, VRP)_
+- idiosyncratic variance risk factors _(S&P and Nasdaq CIVR factors)_
+
+we _clearly_ see that the abnormal returns become insignificant when accounting for idiosyncratic variance risk exposure:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/abnormal-2.png)
+</div>
+
+
+It is also interesting to see whether variance <b>predicts macroeconomic outcomes</b> or <b>changes in the investment opportunity set</b>. A predictive multivariate regression with quarterly data shows:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/abnormal-3.png)
+</div>
+
+From this, we can say:
+- <b>High market variance</b> is associated with <b>bad future outcomes</b>, given its negative coefficient with investment growth.
+- _On the other hand,_ if we control for systematic variance, <b>idiosyncratic variance does not have predictive ability</b>, so the ICAPM-specific explanation that idiosyncratic variance earns a premium because it proxies for hedging needs or changes in future market conditions does not explain the premium in this analysis.
+
+_Recall that_ ICAPM stands for Intertemporal Capital Asset Pricing Model. It extends the classical CAPM by taking into consideration that investors care not only about an asset's movements with the market, but also about whether it helps protect them in new market scenarios.
