@@ -6156,7 +6156,7 @@ plt.plot(Y_path[:, 0], Y_path[:, 1], "o--", ms=3, label="Euler")
 <br/>
 <b>Strong Milstein</b>
 
-The Euler–Maruyama method keeps the first-order terms in the SDE expansion, but omits iterated stochastic integrals:
+The Euler–Maruyama method keeps only the first-order terms in the SDE expansion, but omits iterated stochastic integrals:
 
 $$
 I_{ij}^{(n)}
@@ -6166,6 +6166,10 @@ I_{ij}^{(n)}
 dW_s^j\,dW_t^i.
 $$
 
+_Note that_ the inner integral accumulate movement of W^j while the outer integral weights that movement by W^i, so it repreents how two noise components interact each other in one tep.
+
+For Ito's integral, if i = j, we have: I_ii^(n) = \frac{1}{2}((\Delta W_n^i)^2 - \Delta t), instead for indepedent compoents with i \new j, we have I_ij^(n) + I_ji^(n) = \Delta W_n^i \Delta_W_n^j.
+
 _In contrast,_ if we keep the iterated integrals, _i.e._ we keep the indices $(i,j)$ with $i,j\geq1$, we have the Milstein scheme:
 
 $$
@@ -6174,6 +6178,10 @@ Y_{n+1}
 +\sum_i\sigma_i(Y_n)\Delta W_n^i
 +\sum_{i,j}(L^j\sigma_i)(Y_n)I_{ij}^{(n)}.
 $$
+
+_In one dimension,_ this trlates nicely in:
+
+Y_n+1 = Y_n + \mu(Y_n)h + \sigma(Y_n)\Detla W_n + \frac{1}{2} u'(Y_n)u(Y_n)((\Delta W_n^2)-\Delta t)
 
 The first omitted terms now have $L^2$ size $O(h^{3/2})$, yielding a global strong error of order $1$.
 

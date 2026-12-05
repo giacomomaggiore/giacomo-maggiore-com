@@ -116,24 +116,24 @@ export async function getAverageViews() {
     : null
 }
 
-// Page views (only $pageview events, not clicks or page leaves) of every blog/notes URL in one
-// query, so a burst of different pages costs PostHog one query. Explicit LIMIT: HogQL defaults to 100 rows.
+// Aggregate article pageviews by path in one query. HogQL defaults to 100 rows.
 function getPageViews() {
   return cachedQuery(
     'pageViews',
     'get blog views',
-    `SELECT properties.$current_url AS url, count() AS views
+    `SELECT properties.$pathname AS path, count() AS views
      FROM events
      WHERE event = '$pageview'
-       AND (properties.$current_url LIKE '%/blog/%' OR properties.$current_url LIKE '%/notes/%')
-     GROUP BY url
+       AND (properties.$pathname LIKE '/blog/%' OR properties.$pathname LIKE '/notes/%')
+     GROUP BY path
      ORDER BY views DESC
      LIMIT 5000`,
   )
 }
 
-// Rows `[url, views]` for one exact URL (empty when it has no views)
+// Preserve the URL-based API response while matching PostHog's path-based counts.
 export async function getUrlViews(url: string) {
   const rows = await getPageViews()
-  return rows.filter((row) => row[0] === url)
+  const path = new URL(url).pathname
+  return rows.filter((row) => row[0] === path).map((row) => [url, row[1]])
 }
