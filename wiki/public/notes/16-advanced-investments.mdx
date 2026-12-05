@@ -444,7 +444,7 @@ $$
 R_{p,t}-R_{f,t}=\alpha_p+\beta_p(R_{M,t}-R_{f,t})+\epsilon_{p,t}.
 $$
 
-_Similarly,_ we can extend this regression to the <b><a href="https://doi.org/10.1016/0304-405X(93)90023-5" target="_blank">Fama–French three-factor model</a></b> _(market factor, SMB size factor, and HML value factor)_:
+_Similarly,_ we can extend this regression to the <b>Fama–French three-factor model</b> from <a href="https://doi.org/10.1016/0304-405X(93)90023-5" target="_blank">"Common Risk Factors in the Returns on Stocks and Bonds"</a> _(market factor, SMB size factor, and HML value factor)_:
 
 $$
 \begin{aligned}
@@ -454,7 +454,7 @@ R_{p,t}-R_{f,t}={}&\alpha_p+\beta_{M,p}(R_{M,t}-R_{f,t})\\
 \end{aligned}
 $$
 
-By adding the momentum factor, we obtain the <b><a href="https://doi.org/10.1111/j.1540-6261.1997.tb03808.x" target="_blank">Fama–French–Carhart four-factor model</a></b>:
+By adding the momentum factor, we obtain the <b>Fama–French–Carhart four-factor model</b> from <a href="https://doi.org/10.1111/j.1540-6261.1997.tb03808.x" target="_blank">"On Persistence in Mutual Fund Performance"</a>:
 
 $$
 \begin{aligned}
@@ -514,7 +514,7 @@ _Secondly_, if a strategy is <b>successful at timing the market</b>, the portfol
 ![Bias variance tradeoff](/images/notes/third-semester/timing-2.png)
 </div>
 
-Therefore, we can detect timing ability by testing for <b>nonlinearity</b> in the relationship between market returns and portfolio returns. One common approach is the <b><a href="https://hbr.org/1966/07/can-mutual-funds-outguess-the-market" target="_blank">Treynor–Mazuy procedure</a></b>, which fits a quadratic curve to the returns using the following _(linear, despite the quadratic curve!)_ regression:
+Therefore, we can detect timing ability by testing for <b>nonlinearity</b> in the relationship between market returns and portfolio returns. One common approach is the <b>Treynor–Mazuy procedure</b>, from <a href="https://hbr.org/1966/07/can-mutual-funds-outguess-the-market" target="_blank">"Can Mutual Funds Outguess the Market?"</a>, which fits a quadratic curve to the returns using the following _(linear, despite the quadratic curve!)_ regression:
 
 $$
 R_{p,t}-R_{f,t}=\alpha_p+\beta_p(R_{M,t}-R_{f,t})+\gamma_p(R_{M,t}-R_{f,t})^2+\epsilon_{p,t}.
@@ -522,7 +522,7 @@ $$
 
 In the case of good timing ability, we expect a positive and statistically significant $\gamma_p$ coefficient.
 
-Furthermore, the <b><a href="https://doi.org/10.1086/296131" target="_blank">Merton–Henriksson procedure</a></b> tests whether the portfolio return resembles the <b>payoff diagram of a long market position plus a long call</b> on the market by running the regression:
+Furthermore, the <b>Merton–Henriksson procedure</b>, from <a href="https://doi.org/10.1086/296144" target="_blank">"On Market Timing and Investment Performance. II. Statistical Procedures for Evaluating Forecasting Skills"</a>, tests whether the portfolio return resembles the <b>payoff diagram of a long market position plus a long call</b> on the market by running the regression:
 
 $$
 R_{p,t}-R_{f,t}=\alpha_p+\beta_p(R_{M,t}-R_{f,t})+\gamma_p\max(R_{M,t}-R_{f,t},0)+\epsilon_{p,t}.
@@ -638,7 +638,7 @@ _Deep dive:_ if you want to know more about risk premia, well, it is better to s
 
 However, notice that average return estimates are _noisy_, so we must rely on <b>long sample periods</b>. Furthermore, _note that_ <b>risk premia are not constant over time</b> and therefore estimating <b>conditional risk premia</b> is much harder than obtaining unconditional estimates. (Recall that the unconditional risk premium is the long-run average return without conditioning on/knowing the current market information, while the conditional risk premium is the expected excess return given the information available today, such as valuation, interest rates, volatility, and market conditions.)
 
-In this context, the <b id="fama-macbeth"><a href="https://doi.org/10.1086/260061" target="_blank">Fama–MacBeth method</a></b> is a common approach to estimate risk premia. Suppose we have $N$ assets with excess return on asset $n$ given by:
+In this context, the <b id="fama-macbeth">Fama–MacBeth method</b>, from <a href="https://doi.org/10.1086/260061" target="_blank">"Risk, Return, and Equilibrium: Empirical Tests"</a>, is a common approach to estimate risk premia. Suppose we have $N$ assets with excess return on asset $n$ given by:
 
 $$
 R_{n,t} - R_{f,t} = a_n + \beta_n^{\mathsf{T}} f_t + \epsilon_{n,t}
@@ -1167,7 +1167,7 @@ However, the out-of-sample predictive power is still poor, making it difficult t
 ![Bias variance tradeoff](/images/notes/third-semester/p-d-ratio-2.png)
 </div>
 
-_Note that_ the one-period model can be extended to multiple periods, as Campbell and Shiller did in 1988. In this case, we start from the one-period return.
+_Note that_ the one-period model can be extended to multiple periods, as Campbell and Shiller did in 1988 in <a href="https://doi.org/10.1093/rfs/1.3.195" target="_blank">"The Dividend-Price Ratio and Expectations of Future Dividends and Discount Factors"</a>. In this case, we start from the one-period return.
 
 $$
 R_{t+1} = \frac{P_{t+1}+D_{t+1}}{P_t}
@@ -1245,7 +1245,7 @@ $$
 
 We can then see that the dividend yield can only vary if it forecasts changes in future dividend growth or returns. This implies that P/D empirically predicts returns rather than dividend growth, and that variation in the P/D ratio comes from movements in expected returns.
 
-_Note that_ this analysis was conducted at the aggregate level _(focusing on the index)_. Vuolteenaho in 2002, in the paper <a href="https://doi.org/10.1111/1540-6261.00417" target="_blank">"What Drives Firm-Level Stock Returns?"</a> _(Journal of Finance)_, showed that most of the variation in <b>single-stock returns</b> comes from cash-flow news rather than expected return news.
+_Note that_ this analysis was conducted at the aggregate level _(focusing on the index)_. Vuolteenaho in 2002, in the paper <a href="https://doi.org/10.1111/1540-6261.00421" target="_blank">"What Drives Firm-Level Stock Returns?"</a> _(Journal of Finance)_, showed that most of the variation in <b>single-stock returns</b> comes from cash-flow news rather than expected return news.
 
 Indeed, at the single-stock level, D/P is driven by changes in cash flows, while at the aggregate level it is driven by changes in expected returns.
 
@@ -2762,7 +2762,7 @@ Indeed, regressions show that the average forward discount versus the USD and th
 <br/>
 <b>Theory: Pricing Kernel</b>
 
-While carry trades use short-term interest rates to predict excess exchange returns, Ang and Chen, in their <a href="https://doi.org/10.2139/ssrn.1542342" target="_blank">2013 paper</a>, investigate the ability of <b>additional term-structure</b> variables to predict returns.
+While carry trades use short-term interest rates to predict excess exchange returns, Ang and Chen, in their 2013 paper <a href="https://doi.org/10.2139/ssrn.1542342" target="_blank">"Yield Curve Predictors of Foreign Exchange Returns"</a>, investigate the ability of <b>additional term-structure</b> variables to predict returns.
 
 They show theoretically how other yield-curve variables may affect expected FX returns using a no-arbitrage framework.
 
@@ -2907,12 +2907,12 @@ _To sum up..._ this study showed that:
 We've already seen that there's [momentum in equity returns](#equity-momentum). _Well..._ we see the same for currencies: returns over the past 1 to 12 months positively predict returns over the next 1 to 12 months.
 
 The idea is _as always_ that we buy winners and sell losers. This can be done in two ways:
-- <b>time-series</b> method: buying currencies that appreciated during the past $k$ months and selling the opposite _(from <a href="https://doi.org/10.1016/j.jfineco.2011.11.003" target="_blank">Moskowitz et al. in 2012</a>)_
+- <b>time-series</b> method: buying currencies that appreciated during the past $k$ months and selling the opposite _(from Moskowitz et al. in 2012, <a href="https://doi.org/10.1016/j.jfineco.2011.11.003" target="_blank">"Time Series Momentum"</a>)_
 - <b>cross-section</b> method: sorting currencies into quantiles based on returns, then going long in the upper bucket and selling the others.
 
 _Note that_ currency momentum strategies are usually implemented using <b>long-short</b> portfolios that are dollar-neutral _(one is one dollar long in the past winners and one dollar short in the past losers)_. Within the long and short legs one can use equal weights or weights based on the strength of the signal _(e.g. return size or rank)._
 
-In their <a href="https://doi.org/10.1016/j.jfineco.2012.06.009" target="_blank">2012b paper</a>, Menkhoff et al. investigate currency momentum strategies for up to 48 currencies between 1976 and 2010. These portfolios earn sizable returns, which are largest for a holding period of one month. _Furthermore,_ the profitability of currency momentum is also visible in spot-rate changes themselves, so it is <b>not driven</b> by the interest-rate differential _(in contrast with carry)_.
+In their 2012b paper <a href="https://doi.org/10.1016/j.jfineco.2012.06.009" target="_blank">"Currency Momentum Strategies"</a>, Menkhoff et al. investigate currency momentum strategies for up to 48 currencies between 1976 and 2010. These portfolios earn sizable returns, which are largest for a holding period of one month. _Furthermore,_ the profitability of currency momentum is also visible in spot-rate changes themselves, so it is <b>not driven</b> by the interest-rate differential _(in contrast with carry)_.
 
 _However,_ if we take transaction costs into consideration, <b>returns become much lower</b>.
 
@@ -2940,7 +2940,7 @@ Following a period when carry has done well, the momentum strategy will tend to 
 <br/>
 <b>Momentum and Value for FX</b>
 
-Asness et al., in their <a href="https://doi.org/10.1111/jofi.12021" target="_blank">2013 paper</a>, investigate value strategies for different asset classes, including currencies. However, value is hard to define for currencies, so the authors used the <b>opposite of momentum</b> over a five-year lookback period _(losers of the last five years become the long portfolio and the winners of the last five years the short portfolio)_.
+Asness et al., in their 2013 paper <a href="https://doi.org/10.1111/jofi.12021" target="_blank">"Value and Momentum Everywhere"</a>, investigate value strategies for different asset classes, including currencies. However, value is hard to define for currencies, so the authors used the <b>opposite of momentum</b> over a five-year lookback period _(losers of the last five years become the long portfolio and the winners of the last five years the short portfolio)_.
 
 _As we have seen for [equities](#equity-momentum),_ value and momentum are negatively correlated for currencies, so it is advantageous to combine them.
 
@@ -3662,7 +3662,7 @@ So stock options become cheap if we account for their exposure to systematic var
 
 <b>Other sources of abnormal returns using sorted portfolios</b>
 
-_In addition_ to the results of Goyal and Saretto (2009), which show that portfolios sorted on the difference between historical and implied volatility earn returns, several similar portfolio sorts earn similar returns.
+_In addition_ to the results of Goyal and Saretto (2009) in <a href="https://doi.org/10.1016/j.jfineco.2009.01.001" target="_blank">"Cross-section of Option Returns and Volatility"</a>, which show that portfolios sorted on the difference between historical and implied volatility earn returns, several similar portfolio sorts earn similar returns.
 
 The table below reports monthly returns on equally weighted long-short sort portfolios _(the universe is S&P 100 and Nasdaq 100 index members at the time of portfolio construction):_
 
@@ -3693,3 +3693,50 @@ From this, we can say:
 - _On the other hand,_ if we control for systematic variance, <b>idiosyncratic variance does not have predictive ability</b>, so the ICAPM-specific explanation that idiosyncratic variance earns a premium because it proxies for hedging needs or changes in future market conditions does not explain the premium in this analysis.
 
 _Recall that_ ICAPM stands for Intertemporal Capital Asset Pricing Model. It extends the classical CAPM by taking into consideration that investors care not only about an asset's movements with the market, but also about whether it helps protect them in new market scenarios.
+
+---
+<br/>
+<b>Why and How is Idiosyncratic Variance Risk Priced?</b>
+
+There is a large <b>supply of stock options </b> in the market _(as shown in the 2009 paper <a href="https://doi.org/10.1093/rfs/hhp005" target="_blank">"Demand-Based Option Pricing"</a> from Gârleanu, Pedersen and Poteshman)_.
+
+Employees, funds and other investors may supply options by selling them. Market makers absorb the other side, but holding these options exposes them to changes in volatility. They require compensation for bearing that risk and the compensation required will depend on the risks that market makers have to take when buying an additional option.
+
+_So_ we can obtain the <b>equilibrium variance risk premia</b> by solving market makers' portfolio problem and requiring their demand to match end users' supply. This model predicts that the <b>variance risk premium</b> is higher for assets that:
+- have larger exposure to market-wide variance
+- have larger idiosyncratic variance risk
+- have larger option supply from end users.
+
+_Note that_ all three of these predictors are in the data, so this can be seen by estimating Fama-MacBeth regressions _(see <a href="https://doi.org/10.1086/260061" target="_blank">"Risk, Return, and Equilibrium: Empirical Tests"</a>)_ of variance swap returns on the following risk factors:
+- market, size, value, momentum factors
+- variance risk factor
+- stock's truly idiosyncratic variance risk _(time-series variance of residuals from regression of variance swap returns on FF4 and variance risk factor)_
+- proxies for supply pressure
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/option-supply.png)
+</div>
+
+---
+<br/>
+<b>The Role of Factors of Expected Option Returns </b>
+
+Goyal and Saretto in their 2025 paper <a href="https://doi.org/10.1093/rfs/hhae087" target="_blank">"Can Equity Option Returns Be Explained by a Factor Model? IPCA Says Yes"</a> investigate the returns of long-short delta-hedged call-option portfolios constructed by sorting on 46 variables from the literature. Of these 46 sorts, 39 earn statistically significant returns before transaction costs and 16 earn returns even after.
+
+The significant variables after transaction costs include:
+- IV, VS, and idiosyncratic volatility,
+- the slope of IV with respect to moneyness and maturity,
+- the volatility of IV
+- RV − IV and RV − VS,
+- option vega
+- model-free implied skewness,
+- the kurtosis of realized returns
+- underlying firms’ market cap, assets, profit margin, and stock prices.
+
+The authors extract latent factors from the 46 return series and find that three factors are priced. These factors are just the linear combination of the original 46 return series and are hard to interpret.
+
+_However,_ note that the variables with the strongest weights in the factors revolve around RV, RV, IV, RV - VS, firm size, moneyness, recent stock returns and the option Greeks _(vega, delta, gamma)_.
+
+The factor returns are contemporaneously related to economic conditions including market returns, changes in VIX, a measure of tail risk, and S&P 500 variance swap returns.
+
+_Moreover,_ if we account for the factor premia, only two sorts show abnormal returns (RV - IV and the slope of IV), confirming that the cross-section of expected option returns is <b>driven by a small number of factors</b>.
