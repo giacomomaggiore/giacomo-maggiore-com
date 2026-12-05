@@ -20,45 +20,50 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
 
 ## <b>Index</b>
 
-- [1. Basics of probability theory](#1)
+- [<b>1. Basics of probability theory</b>](#1)
     - [1.1. Probability foundations](#1.1)
     - [1.2. Sampling and random numbers](#1.2)
-- [2. Introduction to Stochastic Differential Equations](#2)
+- [<b>2. Introduction to Stochastic Differential Equations</b>](#2)
     - [2.1. Financial and physical stochastic models](#2.1)
     - [2.2. Filtering and noisy observations](#2.2)
-- [3. The Inversion Method](#3)
+- [<b>3. The Inversion Method</b>](#3)
     - [3.1. Generalized inverse distribution functions](#3.1)
     - [3.2. Gaussian and multidimensional sampling](#3.2)
-- [4. Monte Carlo Integration](#4)
+- [<b>4. Monte Carlo Integration</b>](#4)
     - [4.1. Monte Carlo estimators](#4.1)
     - [4.2. Error analysis and practical integration](#4.2)
-- [5. Stochastic Integration and Itô Calculus](#5)
+- [<b>5. Stochastic Integration and Itô Calculus</b>](#5)
     - [5.1. Stochastic processes and Brownian motion](#5.1)
     - [5.2. Itô integration and calculus](#5.2)
-- [6. Stochastic Ordinary Differential Equations](#6)
+- [<b>6. Stochastic Ordinary Differential Equations</b>](#6)
     - [6.1. SDE formulation and well-posedness](#6.1)
     - [6.2. Examples and numerical illustrations](#6.2)
-- [7. Tractability](#7)
+- [<b>7. Tractability</b>](#7)
     - [7.1. Explicit solutions and generators](#7.1)
     - [7.2. Transform methods and option pricing](#7.2)
-- [8. Strong approximation of Stochastic Differential Equations](#8)
+- [<b>8. Strong approximation of Stochastic Differential Equations</b>](#8)
     - [8.1. Coefficient regularity and convergence](#8.1)
     - [8.2. Euler–Maruyama approximation](#8.2)
-- [9. Euler-Maruyama beyond the globally Lipschitz case](#9)
+- [<b>9. Euler-Maruyama beyond the globally Lipschitz case</b>](#9)
     - [9.1. Continuous and discrete Gronwall lemmas](#9.1)
     - [9.2. Divergence of explicit Euler moments](#9.2)
     - [9.3. Drift-implicit Euler Maruyama](#9.3)
     - [9.4. Increment-tamed Euler-Maruyama](#9.4)
-- [10. Stratonovich Integration and Stochastic Taylor Expansions](#10)
+- [<b>10. Stratonovich Integration and Stochastic Taylor Expansions</b>](#10)
     - [10.1. Vector fields](#10.1)
     - [10.2. Words and Brownian signatures](#10.2)
     - [10.3. Stratonovich stochastic Taylor expansion](#10.3)
     - [10.4. Remainder estimate](#10.4)
-- [11. Weak Approximation through semigroups and Kusuoka-type operators](#11)
+- [<b>11. Weak Approximation through semigroups and Kusuoka-type operators</b>](#11)
     - [11.1. The generator operator](#11.1)
     - [11.2. The Markov semigroup](#11.2)
     - [11.3. Constructing accurate one-step operators](#11.3)
     - [11.4. Cubature on Wiener space](#11.4)
+- [<b>12. Four numerical schemes from the stochastic Taylor expansion</b>](#12)
+    - [12.1. Strong Euler-Maruyama](#12.1)
+    - [12.2. Strong Milstein](#12.2)
+    - [12.3. Weak Euler](#12.3)
+    - [12.4. General weak order-two Stochastic Taylor Scheme](#12.4)
 <br/>
 ---
 
@@ -4960,7 +4965,7 @@ Superlinear coefficients can create rare explosive Euler trajectories.
 
 ---
 
-## <a id="10">Stratonovich Integration and Stochastic Taylor Expansions</a>
+## <a id="10"><b>Stratonovich Integration and Stochastic Taylor Expansions</b></a>
 
 In this section, we spend some time building better numerical approximations of stochastic differential equations, starting from the central idea _(familiar from Taylor expansions)_ that we can approximate a "complicated" change by adding terms of increasing importance.
 
@@ -5780,11 +5785,15 @@ $$
 
 If we now define $a_h=e^{-\kappa h}$ and $s_h^2=\frac{\sigma^2}{2\kappa}(1-e^{-2\kappa h})$, then the one-step distribution can be written as:
 
+$$
 X_h = a_h x + s_h Z
+$$
 
 So we have that:
 
+$$
 (P_h f)(x) = E[f(a_h x + s_h Z)]
+$$
 
 _Important remark:_ for an Itô integral with respect to Brownian motion, provided that the deterministic integrand $g$ is square-integrable, we have
 
@@ -5924,25 +5933,33 @@ So the aim is to make $Q_h$ match $P_h$ accurately enough per step that the accu
 
 <b>Intuition summary</b>
 
-We can then summaerize the whole framweork to:
+We can then summarize the whole framework as:
 
+$$
 P_t f(x) = E[f(X_t^x)]
+$$
 
+$$
 Q_h f(x) = \widetilde E[f(Y_h^x)]
+$$
 
 So we have
 
+$$
 P_h-Q_h=\mathcal O(h^{r+1})
+$$
 
 and
 
+$$
 P_h^n-Q_h^n
 =\sum_{i=1}^n P_h^{n-i}(P_h-Q_h)Q_h^{i-1}
 =\mathcal O(h^2)
+$$
 
 ---
 <br/>
-## <b>Four numerical schemes from the stochastic Taylor expansion</b>
+## <a id="12"><b>Four numerical schemes from the stochastic Taylor expansion</b></a>
 
 The central idea of this chapter is that we start from a <b>stochastic Taylor expansion</b> and then keep different terms depending on what we want to approximate.
 
@@ -6020,7 +6037,7 @@ _Given this,_ we can better define the four truncation schemes:
 <br/>
 ---
 <br/>
-<b>Strong Euler-Maruyama</b>
+<a id="12.1"><b>Strong Euler-Maruyama</b></a>
 
 Euler keeps only the current state, the time increment, and the Brownian increments:
 
@@ -6118,9 +6135,9 @@ for N in Ns:
 
     err = np.linalg.norm(Y-X_exact, axis=1)
     strong_euler_errors.append(np.sqrt(np.mean(err**2)))
+```
 
-
-It is also interesting to look at the trajectory line in the (S^1, S^2) plane _(note that euler path and exact path are driven by ame Browninan increments)_.
+It is also interesting to look at the trajectory line in the $(S^1, S^2)$ plane _(note that the Euler path and exact path are driven by the same Brownian increments)_.
 
 ```python
 N_path = 32
@@ -6154,7 +6171,7 @@ plt.plot(Y_path[:, 0], Y_path[:, 1], "o--", ms=3, label="Euler")
 
 ---
 <br/>
-<b>Strong Milstein</b>
+<a id="12.2"><b>Strong Milstein</b></a>
 
 The Euler–Maruyama method keeps only the first-order terms in the SDE expansion, but omits iterated stochastic integrals:
 
@@ -6166,9 +6183,9 @@ I_{ij}^{(n)}
 dW_s^j\,dW_t^i.
 $$
 
-_Note that_ the inner integral accumulate movement of W^j while the outer integral weights that movement by W^i, so it repreents how two noise components interact each other in one tep.
+_Note that_ the inner integral accumulates movement of $W^j$ while the outer integral weights that movement by $W^i$, so it represents how two noise components interact with each other in one step.
 
-For Ito's integral, if i = j, we have: I_ii^(n) = \frac{1}{2}((\Delta W_n^i)^2 - \Delta t), instead for indepedent compoents with i \new j, we have I_ij^(n) + I_ji^(n) = \Delta W_n^i \Delta_W_n^j.
+For Itô's integral, if $i = j$, we have $I_{ii}^{(n)} = \frac{1}{2}((\Delta W_n^i)^2 - \Delta t)$; instead, for independent components with $i \ne j$, we have $I_{ij}^{(n)} + I_{ji}^{(n)} = \Delta W_n^i \Delta W_n^j$.
 
 _In contrast,_ if we keep the iterated integrals, _i.e._ we keep the indices $(i,j)$ with $i,j\geq1$, we have the Milstein scheme:
 
@@ -6179,9 +6196,11 @@ Y_{n+1}
 +\sum_{i,j}(L^j\sigma_i)(Y_n)I_{ij}^{(n)}.
 $$
 
-_In one dimension,_ this trlates nicely in:
+_In one dimension,_ this translates nicely into:
 
-Y_n+1 = Y_n + \mu(Y_n)h + \sigma(Y_n)\Detla W_n + \frac{1}{2} u'(Y_n)u(Y_n)((\Delta W_n^2)-\Delta t)
+$$
+Y_{n+1} = Y_n + \mu(Y_n)h + \sigma(Y_n)\Delta W_n + \frac{1}{2} \sigma'(Y_n)\sigma(Y_n)((\Delta W_n)^2-\Delta t)
+$$
 
 The first omitted terms now have $L^2$ size $O(h^{3/2})$, yielding a global strong error of order $1$.
 
@@ -6297,8 +6316,271 @@ plt.loglog(Ns_mil, err_milstein, "s-", label="Milstein")
 plt.loglog(Ns_mil, ref_m, "--", label=r"reference $N^{-1}$")
 ```
 
-<div align = "center">
-![Bias variance tradeoff](/images/notes/numerical-sol-sde/2d-euler.png)
-</div>
+
+
+
 
 Note that the difference is structural because Euler knows only $\Delta W_n$, while Milstein also uses the level-two information $\frac12((\Delta W_n)^2-h)$.
+
+---
+<br/>
+<a id="12.3"><b>Weak Euler</b></a>
+
+In this method, we do not compare the paths anymore. _Indeed,_ let the exact time step be:
+
+$$
+P_h f(x) = E[f(X_h^x)]
+$$
+
+The <b>weak Euler operator</b> is:
+
+$$
+Q_h f(x) = \widetilde E[f(x + \mu(x)h + \sigma(x)\sqrt{h}\xi)]
+$$
+
+where $\xi$ may live on another probability space and it is enough that its low-order moments match those of a standard Gaussian. _For example,_ in one dimension for weak order one, we often choose $P(\xi = 1) = P(\xi = -1) = 1/2$.
+
+_Note that_ the Euler stochastic Taylor remainder is $\mathcal O(h)$ in $L^2$. However, the Brownian motion term $((\Delta W)^2 -h)$ has size $\mathcal O(h)$, but its expectation is zero since $E[(\Delta W)^2] = h$, so fluctuations cancel in expectations.
+
+_Therefore,_ for a smooth $f$, taking expectations the one-step bias is proportional to $h^2$, not to $h$ anymore:
+
+$$
+P_h f - Q_h f = \mathcal O(h^2)
+$$
+
+Over $N = T/h$ steps the biases add, so we have each step contributing of order $h^2$, but we have $N = T/h$ steps, so $\mathcal O(Nh^2)=\mathcal O(h^2 T / h) =\mathcal O(Th) = \mathcal O(h)$ since $T$ is fixed, and therefore we can say that <b>weak Euler</b> _(weak because we only consider expectations)_ has <b>global order 1</b> _(i.e. for a sufficiently small $h$ the error is linearly proportional to the time step)_.
+
+<b>Example: weak Euler pricing of a power option</b>
+
+Consider under a risk-neutral Black–Scholes model $dS_t = rS_t\,dt + \sigma S_t\,dW_t$ a <b>quadratic European payoff</b> $H$ and its discounted price $V_0$, _that is:_
+
+$$
+H = S_T^2
+$$
+
+$$
+V_0 = e^{-rT} E[H] = e^{-rT} E[S_T^2] = S_0^2 e^{(r+\sigma^2)T}
+$$
+
+We apply now the <b>weak Euler recursion</b> using a Rademacher variable $\xi = \pm 1$:
+
+$$
+Y_{n+1} = Y_n (1 + rh + \sigma \sqrt{h} \xi_n)
+$$
+
+so for the quadratic payoff we have, using $E[\xi]= 0$ and $E[\xi^2] = 1$:
+
+$$
+E[Y_N^2] = S_0^2 (E[(1+ rh + \sigma \sqrt{h}\xi)^2])^N = S_0^2 ((1 + rh)^2 + \sigma^2 h)^N
+$$
+
+We now show the pricing error considering the weak Euler and the exact solution from the Black–Scholes model.
+
+```python
+S0_f = 100
+r = 0.03
+sigma_f = 0.25 
+T = 1 
+
+#exact solution from BlackScholes (i.e. S_t to the power of 2)
+exact_power2 = S0_f ** 2 * np.exp((r + sigma_f**2)*T)
+
+# time stpes 
+Ns_w1 = np.array([4, 8, 16, 32, 64, 128, 256, 512])
+weak1_errors = []
+weak1_prices = []
+
+for N in Ns_w1:
+    h = T/N 
+
+    # E[(1 + r h + sigma sqrt(h) xi)^2], xi = +/-1
+    one_step_second_moment = (1+r*h)**2 + sigma_f**2*h
+
+    # np.exp(-r*T) to consider the discounting
+    approx = (
+        np.exp(-r*T)
+        * S0_f**2
+        * one_step_second_moment**N)
+
+    weak1_prices.append(approx)
+    weak1_errors.append(abs(approx-exact_power2))
+```
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/numerical-sol-sde/weak-euler.png)
+</div>
+
+---
+<br/>
+<a id="12.4"><b>General weak order-two Stochastic Taylor Scheme</b></a>
+
+We now construct a scheme with order two by retaining all stochastic Taylor words of ordinary length at most two, _that means:_
+
+$$
+A_2 = \{\emptyset\} \cup \{0,1,\ldots,m\} \cup \{0,1,\ldots,m\}^2
+$$
+
+The resulting scheme is called the <b>Milstein–Talay stochastic Taylor scheme</b> and its one-step form is:
+
+$$
+Y_{n+1}
+=
+Y_n
++
+\sum_{i=0}^{m}(L^i\operatorname{id})(Y_n)I_i
++
+\sum_{i,j=0}^{m}(L^jL^i\operatorname{id})(Y_n)I_{i,j}.
+$$
+
+Under the standard smoothness assumptions, the <b>local weak error</b> is $\mathcal O(h^3)$, _i.e._ $E[f(X_{t+h})\mid X_t = x]-E[f(Y_{n+1})\mid Y_n = x] = \mathcal O(h^3)$ and the <b>global weak order</b> is 2, _i.e._ $E[f(X_T)]-E[f(Y_N)] = \mathcal O(h^2)$.
+
+In the case of one Brownian motion, the <b>scalar iterated integrals </b> simplify, _indeed we have:_
+
+$$
+I_0 = h, \quad I_1 = \Delta W
+$$
+
+$$
+I_{1,1} = \frac{1}{2} ((\Delta W)^2 - h)
+$$
+
+$$
+I_{1,0} = \int_t^{t+h}(W_s - W_t)\,ds
+$$
+
+$$
+I_{0,1} = \int_t^{t+h} (s-t)\,dW_s
+$$
+
+$$
+I_{1,0} + I_{0,1} = h \Delta W
+$$
+
+_For the simulations,_ we often use, with $Z \sim N(0,1)$ independent of $W$:
+
+$$
+I_{1,0} = \frac{h}{2}\Delta W + \sqrt{\frac{h^3}{12}}Z
+$$
+
+$$
+I_{0,1} = \frac{h}{2}\Delta W - \sqrt{\frac{h^3}{12}}Z
+$$
+
+_In particular,_ if we consider the common SDE $dS_t = rS_t\,dt + \sigma S_t\,dW_t$ for $\mu(s) = rs$ and $b(s) = \sigma s$, the relevant derivatives are:
+
+$$
+L^0 f=rsf'(s)+\frac12\sigma^2s^2f''(s),\qquad L^1 f=\sigma s f'(s)
+$$
+
+then we find the ordinary derivative:
+
+$$
+\mu(s) = rs \implies \mu'(s) = r \implies \mu''(s) = 0
+$$
+
+$$
+b(s) = \sigma s \implies b'(s) = \sigma \implies b''(s) = 0
+$$
+
+if we substitute this into $L^0, L^1$ we get:
+
+$$
+\begin{aligned}
+L^0\mu &= rs(r)+\frac12\sigma^2s^2(0)=r^2s,\\
+L^1\mu &= \sigma s(r)=r\sigma s,\\
+L^0b &= rs(\sigma)+\frac12\sigma^2s^2(0)=r\sigma s,\\
+L^1b &= \sigma s(\sigma)=\sigma^2s.
+\end{aligned}
+$$
+
+and, _since the mixed coefficients agree,_ we also have $I_{1,0} + I_{0,1} = h\Delta W$. This allows us to simplify the scheme to:
+
+$$
+Y_{n+1} = Y_n \left[1 + rh + \sigma \Delta W_n + \frac{1}{2}r^2 h^2 + r\sigma h \Delta W_n + \frac{1}{2}\sigma^2 ((\Delta W_n)^2- h)\right]
+$$
+
+In the case of weak order 2, the Brownian increments can be replaced by $\Delta W = \sqrt{h}\xi$, where
+
+$$
+\xi = \begin{cases}
+-\sqrt{3}, & \text{probability } 1/6, \\
+0, & \text{probability } 2/3, \\
++\sqrt{3}, & \text{probability } 1/6.
+\end{cases}
+$$
+
+_Notice that_ this discrete variable matches standard Gaussian moments up to degree 5, _i.e._ we have $E[\xi^k] = E[Z^k] for $k = 0,\ldots,5$.
+
+<b>Example: weak order-two pricing of a cubic power option</b>
+
+_Similarly,_ consider the payoff $H$ and under risk-neutral Black–Scholes:
+
+$$
+H = S_T^3
+$$
+
+$$
+E[S_T^3] = S_0^3 e^{(3r + 3\sigma^2)T}
+$$
+
+$$
+V_0 = S_0^3 e^{(2r + 3\sigma^2)T}
+$$
+
+For the weak-order two update, we have
+
+$$
+M_h(\xi) = 1 + rh + \sigma \sqrt{h}\xi + \frac{1}{2}r^2 h^2 + r\sigma h^{3/2}\xi + \frac{1}{2}\sigma^2 h (\xi^2 -1)
+$$
+
+then we can build $Y_N = S_0 \prod_{n=1}^N M_h(\xi_n)$ and, since the increments are i.i.d., we can write:
+
+$$
+E[Y_N^3] = S_0^3 (E[M_h(\xi)^3])^N
+$$
+
+_Again,_ in Python we can nicely see how the approximate price is available exactly, without Monte Carlo error:
+
+```python
+exact_power3 = S0_f**3*np.exp((2*r+3*sigma_f**2)*T)
+
+xi_vals = np.array([-np.sqrt(3.0), 0.0, np.sqrt(3.0)])
+xi_probs = np.array([1/6, 2/3, 1/6])
+
+Ns_w2 = np.array([4, 8, 16, 32, 64, 128, 256, 512])
+weak2_errors = []
+weak2_prices = []
+
+for N in Ns_w2:
+    h = T/N
+
+    dw = np.sqrt(h)*xi_vals
+
+    Mstep = (
+        1.0
+        + r*h
+        + sigma_f*dw
+        + 0.5*r**2*h**2
+        + r*sigma_f*h*dw
+        + 0.5*sigma_f**2*(dw**2-h)
+    )
+
+    one_step_third_moment = np.sum(
+        xi_probs * Mstep**3
+    )
+
+    approx = (
+        np.exp(-r*T)
+        * S0_f**3
+        * one_step_third_moment**N
+    )
+    weak2_prices.append(approx)
+    weak2_errors.append(abs(approx-exact_power3))
+
+weak2_prices = np.array(weak2_prices)
+weak2_errors = np.array(weak2_errors)
+```
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/numerical-sol-sde/cubic-option.png)
+</div>
