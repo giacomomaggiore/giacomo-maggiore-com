@@ -1,0 +1,97 @@
+---
+image: '/images/blog/cinnamon-roll-2.jpeg'
+title: 'Asset location is a about trade-offs'
+publishedAt: '2026-12-8'
+summary: ''
+---
+
+A choice A is said to be <b><a href="" target="_blank">Pareto-superior</a></b> to an option B when it is <b>strictly better</b> than B in at least one respect and no worse in any other. But what does that mean, _in practice,_ when comparing investment choices?
+
+The answer is far from straightforward, as not all aspects can be quantified and placed on a continuous axis. The problem lies in a partially ordered $n$-dimensional space _(with $n$ sufficiently large)_ in which each allocation of capital has different _(qualitative and quantitative)_ characteristics that are not always comparable.
+
+The first to formulate this problem rigorously was <a href="https://finance.martinsewell.com/capm/Markowitz1952.pdf" target="_blank">Markowitz in 1952</a>, who, through the <b><a href="https://en.wikipedia.org/wiki/Efficient_frontier" target="_blank">efficient frontier</a></b> and mean-variance optimization, compared all possible allocations according to two parameters.
+
+As elegant as his solution is, and as fundamental as it remains to modern finance, two coordinates do not exhaust the comparison: they neglect practical implementation and leave out qualitative preferences, making them of limited use when comparing two allocations or, _worse,_ two financial products.
+
+A portfolio problem rarely has a single universally better _(Pareto-superior)_ answer: it is often possible to iteratively eliminate alternatives that are clearly worse, <a href="https://www.theallocatorslens.com/2026/10/portfolio-construction-is-exercise-in.html" target="_blank">but the rest of the game remains an explicit and continuous trade-off.</a>
+
+<div align = "center">
+![Cene no ai!](/images/blog/ef.jpg)
+</div>
+
+
+
+### <b>The devil is in the details</b>
+
+Specifically, _considering the retail investor,_ once the target asset allocation has been set, the trade-off becomes much more pronounced at the more granular level of choice, _i.e._ when choosing the specific financial instruments.
+
+For some parameters the choice is easy: generally, <b>lower costs</b>, lower <a href="https://en.wikipedia.org/wiki/Tracking_error" target="_blank">tracking error</a> and larger fund sizes are better.
+
+Conversely, transaction costs _(provided they are within a few basis points of the transaction value or negligible in absolute terms),_ <a href="https://en.wikipedia.org/wiki/Bid%E2%80%93ask_spread" target="_blank">bid-ask spread</a>, reporting currency _(net of exchange fees)_ and listing exchange are just <b>background noise</b> and, _although people like to micro-optimize these details,_ in most cases they should not weigh on the decision.
+
+Before starting any portfolio evaluation, the analysis should therefore be narrowed down to a subset of relevant aspects with the <b>greatest marginal impact </b> on the portfolio over the medium to long term. _(Presumably, my reference subset will be <s>almost</s> disjoint from that of someone my age in the US or a family with multigenerational wealth)_.
+
+The problem is that, _even after choosing the axes $x,y,z...n$,_ there is often no single ideal product with all the optimal characteristics and, _above all,_ <b>1)</b> when considering the portfolio as a whole, <b>2)</b> as the number of products increases and <b>3)</b> as wealth increases, the trade-off becomes even more complicated.
+
+_First of all,_ excluding a young product with low AUM, _even at the cost of slightly higher fees or despite promises of lower tracking error,_ may be reasonable because it reduces the <b>non-financial</b> risk of the fund being withdrawn from the market. _Similarly,_ it may make sense to sacrifice a few percentage points of TER to <b>diversify</b> providers (and their respective countries), _especially in the case of substantial wealth,_ to reduce <b>model risk</b>, avoid having one's funds _(temporarily)_ frozen or encountering other  operational issues.
+
+If the investment universe is then expanded to include instruments that are <b>not entirely passive</b>, _where methodology plays a significant role,_ the situation becomes more complicated. For global equities, even accounting for all the trade-offs and accepting small variations such as whether or not to include emerging markets, the options on the market are often broadly similar and the differences have little impact on the final result.
+
+| ETF | TER | AUM | Inception date |
+| --- | ---: | ---: | --- |
+| [iShares Core MSCI World UCITS ETF USD (Acc)](https://www.justetf.com/en/etf-profile.html?isin=IE00B4L5Y983) | 0.20% | 130 billion EUR | 25 September 2009 |
+| [Xtrackers MSCI World UCITS ETF](https://www.justetf.com/en/etf-profile.html?isin=IE00BJ0KDQ92) | 0.12% | 22 billion EUR | 22 July 2014 |
+| [State Street SPDR MSCI World UCITS ETF USD (Acc)](https://www.justetf.com/en/etf-profile.html?isin=IE00BFY0GT14) | 0.12% | 19 billion EUR | 28 February 2019 |
+| [UBS Core MSCI World UCITS ETF USD acc](https://www.justetf.com/en/etf-profile.html?isin=IE00BD4TXV59) | 0.06% | 12 billion EUR | 7 June 2019 |
+
+<div align = "center">
+![Spider man meme!](/images/blog/spider-man.jpg)
+</div>
+
+---
+
+### <b>A matter of method</b>
+
+
+_Conversely,_ when considering a more niche product, with factor exposure or an <b>active/systematic strategy</b>, it becomes increasingly important to evaluate the product holistically _(i.e. its marginal contribution to the portfolio)_ rather than as a standalone: evaluating it based on its return, cost or comparison with a hypothetical passive benchmark remains misleading, insufficient and of little use.<br/>
+_(Note that we are terrible at doing this: Choi, Laibson and Madrian, in their 2010 paper [“Why Does the Law of One Price Fail? An Experiment on Index Mutual Funds”](https://pmc.ncbi.nlm.nih.gov/articles/PMC2872995/), asked 730 participants to allocate 10,000 dollars among four S&P 500 funds. Most participants failed spectacularly to minimize fees and were unable to compare the funds' returns.)_
+
+For systematic/active funds in particular, the usual risk and return are often of little relevance to the choice: <b>transparency about the methodology</b> and especially the <b>underlying assets </b>is much more important: _specifically,_ the strategy and rationale must be clearly stated, or at least there should be academic research behind them.<br/>
+_(Note that even backtests can be insufficient: Harvey, Liu and Zhu, in [“...and the Cross-Section of Expected Returns”](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2249314) (2015), conclude that a new factor must exceed a t-statistic threshold of > 3 to be statistically significant.)_
+
+Considering, for example, exposure to <a href="/blog/23-trend-following" target="_blank">trend following</a>, the choice is far from straightforward.
+
+| ETF  | TER | Inception date | CAGR | AUM | Max drawdown |
+| --- |  ---: | --- | ---: | ---: | ---: |
+| [DBMF](https://www.imgp.com/us/dbmf/)  | 0.85% | 7 May 2019 | 9.65%  | 5.73 billion USD  | -20.39% |
+| [KMLM](https://kraneshares.com/etf/kmlm/) | 0.90% | 1 December 2020 | 6.90%  | 473 million USD  | -27.47% |
+| [CTA](https://www.simplify.us/etfs/cta-simplify-managed-futures-strategy-etf)  | 0.86%  | 7 March 2022 | 6.22% | 1.06 billion USD | -21.90% |
+
+_First of all,_ different launch dates make the CAGR comparison <s>useless</s> _"uneven"_ and, _more importantly,_ although the three ETFs carry the <b>"trend following"</b> label, their strategies differ, including qualitatively: DBMF replicates the performance of the largest trend-following hedge funds, CTA takes long/short positions in commodity and interest rate futures using a systematic strategy, and KMLM expands the investment universe to many more contracts.
+
+Although DBMF may therefore appear "pareto superior" in terms of risk and return, it remains a relatively small ETF and may not meet constraints on underlying assets _(since it also covers equities)_, the required degree of diversification or a minimum level of transparency.
+
+---
+
+### <b>A few fewer coffees</b>
+
+In most cases, the purpose of choosing a systematic/active fund to complement a buy-and-hold position in an entirely passive fund that tracks the market is to add <b>further diversification</b> _(the famous third leg of the portfolio..!)_, even accepting a higher cost and lower return on the individual product in exchange for <b>less concavity</b> in returns and <b>lower sequence risk</b> when considering the portfolio as a whole. _Again:_ in many cases it is not about Pareto superiority, but about identifying opportunities and downsides, accepting a trade-off and looking at results across all <b>possible quantiles</b>, not just the mean or median case.
+
+Costs, specifically, _provided they are within a reasonable range,_ should only be compared between funds that replicate, within a reasonable margin of error, the same strategy: inevitably, a <a href="https://en.wikipedia.org/wiki/Global_macro" target="_blank">macro</a> or trend-following ETF will have a higher TER than a passive fund with a few billion in AUM: the comparison, however, besides being uneven, does not answer the right question. _Nonetheless,_ small differences in basis points should not influence a decision too much: at worst, it means a couple fewer coffees a year...
+
+Conversely, _unlike with a passive fund,_ for systematic/rule-based funds <b>backtests and the availability</b> of historical data inevitably make the product more reliable, as they reduce <a href="https://en.wikipedia.org/wiki/Survivorship_bias" target="_blank">survivorship bias</a> and allow for more realistic estimates _(and expectations)_ of correlations, drawdowns and the volatility of annual returns _(a much more accurate measure of risk than annualized daily volatility for the long-term investor)_.
+
+<div align = "center">
+![Cene no ai!](/images/blog/cinnamon-roll.jpeg)
+</div>
+<small><i>One of the few reasons it would make sense to save a few basis points...</i></small>
+
+### <b>It depends, as always.</b>
+
+Finally, there are a number of <b>qualitative considerations</b> to bring to the table: _first of all,_ the reputation of fund managers _(and their history)_ can be decisive when evaluating non-financial risks. _Secondly,_ personal values may be relevant when choosing underlying assets, through ESG or sector filters or countries one wishes to include/avoid.
+
+<b>That's it.</b> There are probably many other aspects intentionally left unaddressed _(e.g. taxation!)_ or that could become relevant, and the conversation could probably continue in a more philosophical/practical/complex direction, _especially_ from the perspective of an institutional investor or an HNW individual.
+
+_In any case,_ the central point remains that <b>asset location</b> (even more so than asset allocation), meaning the choice of specific products to invest in, is, _like all of personal finance,_ an imperfect science that depends closely on one's wealth, preferences and personal values and, _once Pareto-inferior (dominated) alternatives have been discarded,_ the problem boils down to a series of trade-offs.
+
+Cheers!

@@ -1,0 +1,97 @@
+---
+image: '/images/blog/cinnamon-roll-2.jpeg'
+title: 'L'asset location è una questione di trade-off'
+publishedAt: '2026-12-8'
+summary: ''
+---
+
+Una scelta A si dice <b><a href="" target="_blank">Pareto-superiore</a></b> a un’opzione B quando è <b>strettamente migliore</b> di B sotto almeno un aspetto e non inferiore sotto nessun altro. Ma cosa significa, _concretamente,_ quando confrontiamo due scelte di investimento?
+
+La risposta è tutt'altro che immediata, in quanto non tutti gli aspetti possono essere quantificati e posti su un asse continuo. Il problema infatti risiede in uno spazio $n$-dimensionale _(con $n$ sufficientemente grande)_ parzialmente ordinato in cui ogni allocazione del capitale presenta caratteristiche _(qualitative e quantitative)_ diverse non sempre confrontabili.
+
+Il primo a formulare questo problema in modo rigoroso fu <a href="https://finance.martinsewell.com/capm/Markowitz1952.pdf" target="_blank">Markowitz nel 1952</a>, che, tramite la <b><a href="https://en.wikipedia.org/wiki/Efficient_frontier" target="_blank">frontiera efficiente</a></b> e l'ottimizzazione media-varianza, permise di paragonare secondo due parametri tutte le possibili allocazioni.
+
+Per quanto la sua soluzione sia molto elegante e tuttora alla base della finanza moderna, due coordinate non esauriscono il confronto, trascurano l'implementazione pratica e omettono preferenze qualitative, risultando quindi poco utili nel confronto tra due allocazioni o, _peggio,_ tra due prodotti finanziari.
+
+Ogni problema relativo al portafoglio difficilmente trova un'unica risposta universalmente migliore _(Pareto-superiore):_ è spesso possibile eliminare iterativamente alternative che sono chiaramente peggiori rispetto alle altre, <a href="https://www.theallocatorslens.com/2026/10/portfolio-construction-is-exercise-in.html" target="_blank">ma il resto del gioco resta un esplicito e continuo trade-off.</a>
+
+<div align = "center">
+![Cene no ai!](/images/blog/ef.jpg)
+</div>
+
+
+
+### <b>Il diavolo sta nei dettagli</b>
+
+Nello specifico, _considerando l'investitore retail,_ una volta fissata la asset allocation target, il compromesso diventa molto più marcato al livello più granulare di scelta, _i.e._ quando è necessario scegliere gli strumenti finanziari specifici in cui investire.
+
+Per alcuni parametri la scelta è facile: in genere, si preferiscono <b>costi minori</b>, <a href="https://en.wikipedia.org/wiki/Tracking_error" target="_blank">tracking error</a> ridotti e dimensioni del fondo maggiori.
+
+Al contrario, costi di transazione _(purché in un intorno di qualche basis point sul transato o trascurabili in valore assoluto),_ <a href="https://en.wikipedia.org/wiki/Bid%E2%80%93ask_spread" target="_blank">bid-ask spread</a>, valuta _(al netto delle commissioni di cambio)_ e borsa di quotazione sono solo <b>rumore di fondo</b> e, _nonostante alla gente piaccia micro-ottimizzare questi dettagli,_ nella maggior parte dei casi non dovrebbero pesare sulla scelta.
+
+Prima di iniziare qualsiasi valutazione di portafoglio, occorre quindi restringere l'analisi a un sottoinsieme di aspetti rilevanti con il <b>maggior impatto marginale </b> sul portafoglio nel medio-lungo periodo. _(Verosimilmente, il mio sottoinsieme di riferimento sarà <s>quasi</s> disgiunto da quello di un mio coetaneo negli USA o di una famiglia con patrimonio milionario multigenerazionale)_.
+
+Il problema è che, _anche una volta scelti gli assi $x,y,z...n$,_ spesso non esiste un unico prodotto ideale che detiene tutte le caratteristiche ottimali e, _soprattutto,_ <b>1)</b> considerando il portafoglio nel suo insieme, <b>2)</b> all'aumentare del numero di prodotti e <b>3)</b> all'aumentare del patrimonio, il trade-off si complica ulteriormente.
+
+_In primis,_ escludere un prodotto giovane e con AUM ridotto, _anche a fronte di costi leggermente più alti o promesse di tracking error ridotto,_ può essere ragionevole in quanto riduce il rischio <b>non-finanziario</b> che il fondo venga ritirato dal mercato. _Allo stesso modo,_ può avere senso sacrificare qualche punto percentuale di TER per <b>diversificare</b> i provider (e le rispettive nazioni), _soprattutto in caso di patrimoni importanti,_ per diminuire il <b>model risk</b>, evitare di vedere i propri fondi _(momentaneamente)_ bloccati o incorrere in altri imprevisti operativi.
+
+Se poi si allarga l'universo investibile anche a strumenti <b>non totalmente passivi</b>, _in cui la metodologia assume un ruolo rilevante,_ la situazione si complica. Per un azionario globale, pur assumendo tutti i trade-off e accettando piccole varianti includendo o meno paesi emergenti, spesso le possibilità sul mercato sono tutto sommato simili e le differenze poco impattanti sul risultato finale.
+
+| ETF | TER | AUM | Inception date |
+| --- | ---: | ---: | --- |
+| [iShares Core MSCI World UCITS ETF USD (Acc)](https://www.justetf.com/en/etf-profile.html?isin=IE00B4L5Y983) | 0,20% | 130 mld EUR | 25 settembre 2009 |
+| [Xtrackers MSCI World UCITS ETF](https://www.justetf.com/en/etf-profile.html?isin=IE00BJ0KDQ92) | 0,12% | 22 mld EUR | 22 luglio 2014 |
+| [State Street SPDR MSCI World UCITS ETF USD (Acc)](https://www.justetf.com/en/etf-profile.html?isin=IE00BFY0GT14) | 0,12% | 19 mld EUR | 28 febbraio 2019 |
+| [UBS Core MSCI World UCITS ETF USD acc](https://www.justetf.com/en/etf-profile.html?isin=IE00BD4TXV59) | 0,06% | 12 mld EUR | 7 giugno 2019 |
+
+<div align = "center">
+![Cene no ai!](/images/blog/spider-man.jpg)
+</div>
+
+---
+
+### <b>Questione di metodo</b>
+
+
+_Al contrario,_ quando si considera un prodotto più di nicchia, con esposizione fattoriale o con <b>strategia attiva/sistematica</b>, diventa sempre più importante valutare il prodotto in maniera olistica _(i.e. il suo contributo marginale al portafoglio)_ e non come standalone: valutarlo sulla base del suo rendimento, costo o secondo il confronto con un ipotetico benchmark passivo resta infatti fuorviante, insufficiente e poco utile.<br/>
+_(Si noti che siamo pessimi a fare questo: Choi, Laibson e Madrian, nel paper del 2010 [“Why Does the Law of One Price Fail? An Experiment on Index Mutual Funds”](https://pmc.ncbi.nlm.nih.gov/articles/PMC2872995/), chiesero a 730 partecipanti di allocare 10.000 dollari tra quattro fondi sull'S&P 500. La maggior parte dei partecipanti fallì clamorosamente nel minimizzare le commissioni e non fu in grado di paragonare i rendimenti dei fondi.)_
+
+Per i fondi sistematici/attivi in particolare, i soliti rischio e rendimento spesso sono poco rilevanti nella scelta: la <b>trasparenza sulla metodologia</b> e soprattutto sui <b>sottostanti </b>risulta molto più importante: _nello specifico,_ dev'essere chiaramente dichiarata la strategia, la ratio o quanto meno esserci ricerca accademica alla base.<br/>
+_(Si noti che anche i backtest possono essere insufficienti: Harvey, Liu e Zhu, in [“...and the Cross-Section of Expected Returns”](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2249314) (2015), concludono che un nuovo fattore deve superare una soglia di t-statistic > 3 per essere statisticamente significante.)_
+
+Considerando ad esempio un'esposizione al <a href="/blog/23-trend-following" target="_blank">trend following</a>, la scelta è tutt'altro che immediata.
+
+| ETF  | TER | Inception date | CAGR | AUM | Max drawdown |
+| --- |  ---: | --- | ---: | ---: | ---: |
+| [DBMF](https://www.imgp.com/us/dbmf/)  | 0,85% | 7 maggio 2019 | 9,65%  | 5,73 mld USD  | -20,39% |
+| [KMLM](https://kraneshares.com/etf/kmlm/) | 0,90% | 1 dicembre 2020 | 6,90%  | 473 mln USD  | -27,47% |
+| [CTA](https://www.simplify.us/etfs/cta-simplify-managed-futures-strategy-etf)  | 0,86%  | 7 marzo 2022 | 6,22% | 1,06 mld USD | -21,90% |
+
+_In primis,_ date di lancio diverse rendono il paragone del CAGR <s>inutile</s> _"ad armi impari"_ e, _più importante,_ nonostante i tre ETF abbiano l'etichetta <b>"trend following"</b>, le loro strategie, anche dal punto di vista qualitativo, sono diverse: DBMF replica la performance dei maggiori hedge funds trend, CTA assume posizioni long/short su futures su materie prime e tassi con una strategia sistematica e KMLM espande l'universo investibile a molti più contratti.
+
+Seppure DBMF possa risultare quindi "pareto superior" sotto il profilo rischio-rendimento, resta comunque un ETF relativamente piccolo e potrebbe non rispettare i vincoli sul sottostante _(in quanto copre anche l'azionario)_, il grado di diversificazione richiesto o un livello di trasparenza minimo.
+
+---
+
+### <b>Qualche caffè in meno</b>
+
+Nella maggior parte dei casi infatti, la scelta di un fondo sistematico/attivo da poter affiancare a un buy and hold su uno totalmente passivo che traccia il mercato ha il fine di aggiungere <b>ulteriore diversificazione</b> _(la famosa terza gamba del portafoglio..!)_, anche accettando un costo più alto e un rendimento minore sul singolo prodotto, a fronte di una <b>minore concavità</b> dei ritorni e un <b>minore rischio di sequenza</b> considerando il portafoglio nell'aggregato. _Again:_ in molti casi non si tratta di Pareto superiority, bensì di individuare opportunità, downside, accettare un trade-off e guardare i risultati in tutti i <b>quantili possibili</b>, non solo nel caso medio o mediano.
+
+I costi, nello specifico, _purché in un intorno ragionevole,_ andrebbero paragonati solo tra fondi che replicano, con un buon margine di errore, la stessa strategia: per forza di cose, un ETF <a href="https://en.wikipedia.org/wiki/Global_macro" target="_blank">macro</a> o di trend following avrà un TER più alto di un fondo passivo con qualche miliardo di AUM: il paragone tuttavia, oltre a essere impari, non risponde alla domanda giusta. _Nondimeno,_ piccole differenze in basis point non dovrebbero influenzare troppo una decisione: alla peggio, si tratta di un paio di caffè in meno all'anno...
+
+Al contrario, _a differenza di un fondo passivo,_ per fondi sistematici/rule-based <b>backtest e disponibilità</b> di dati storici rendono il prodotto inevitabilmente più affidabile in quanto riducono il <a href="https://en.wikipedia.org/wiki/Survivorship_bias" target="_blank">survivorship bias</a> e permettono di avere stime _(e aspettative)_ più realistiche riguardo a correlazioni, drawdowns e volatilità dei rendimenti annuali _(misura di rischio molto più accurata della volatilità giornaliera annualizzata per l'investitore di lungo termine)_.
+
+<div align = "center">
+![Cene no ai!](/images/blog/cinnamon-roll.jpeg)
+</div>
+<small><i>Uno dei pochi motivi per cui avrebbe senso risparmiare qualche basis point...</i></small>
+
+### <b>Dipende, come sempre.</b>
+
+Infine, vi sono una serie di <b>considerazioni qualitative</b> da mettere sul piatto: _in primis,_ la reputazione dei fund manager _(e la loro storia)_ può essere determinante per valutare i rischi non finanziari. _Secondariamente,_ i valori personali potrebbero essere rilevanti nella scelta del sottostante per eventuali filtri ESG, settoriali o su nazioni che si vogliono includere/evitare.
+
+<b>That's it.</b> Ci sono probabilmente molteplici altri aspetti intenzionalmente non affrontati _(e.g. la tassazione!)_ o che potrebbero tornare rilevanti e probabilmente la conversazione potrebbe continuare in maniera più filosofica/pratica/complessa, _soprattutto_ se si adotta il punto di vista di un investitore istituzionale o di un HNW individual.
+
+_In ogni caso,_ il tema centrale resta che l'<b>asset location</b> (ancora di più dell'asset allocation), ossia la scelta dei prodotti specifici in cui investire, è, _come tutta la finanza personale,_ una scienza imperfetta e strettamente dipendente dal proprio patrimonio, preferenze e valori personali e, _una volta scartate le alternative Pareto-inferiori (dominate),_ il problema si riduce a una serie di tradeoff.
+
+Cheers!

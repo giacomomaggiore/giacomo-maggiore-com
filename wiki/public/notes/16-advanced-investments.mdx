@@ -14,19 +14,62 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
 ### Index
 
 1. [Introduction to Asset Management: Asset Allocation, Hedging and Performance Measures](#1)
+   1. [Asset Allocation and Hedging](#1)
+   2. [Performance Measures](#performance-measures)
 2. [Strategy Development: Sources of Returns, Return Calculations, Performance Measurement and Timing Ability](#2)
+   1. [Returns](#returns)
+   2. [Portfolios with Futures Contracts](#futures-contracts)
+   3. [Performance measurement](#performance-measurement)
+   4. [Measuring timing ability](#timing-ability)
 3. [Principles of Strategy Development: Statistical Significance, Overfitting, Biases and Transaction Costs](#3)
+   1. [Statistical significance](#statistical-significance)
+   2. [Overfitting and Biases](#overfitting-and-biases)
+   3. [Transaction costs](#transaction-costs)
 4. [Constant-Allocation, Timing and Selection Strategies: Risk Premium Estimation and Predictive Models](#4)
+   1. [Risk Premium Estimation](#risk-premium-estimation)
+   2. [Timing Models](#timing-models)
+   3. [Selection models](#selection-models)
 5. [Combining Strategies and Implementation: Portfolio Weights, Leverage, Short Selling and Levered ETFs](#5)
+   1. [Combining strategies](#combining-strategies)
+   2. [Implementation Issues](#implementation-issues)
+   3. [Leverage Constraints and Problems with Short Positions](#leverage-and-short-positions)
+   4. [Use of Levered and Inverse ETFs](#levered-and-inverse-etfs)
 6. [Equity Risk Premium and Return Predictability: Valuation Ratios, Dividend Yield and the Term Premium](#6)
+   1. [Equity Return Predictability](#equity-return-predictability)
+   2. [Price/Dividend Ratio Predictor](#price-dividend-ratio)
+   3. [Other Profitability Ratios](#profitability-ratios)
+   4. [D/P and the term premium](#dividend-yield-and-term-premium)
 7. [Volatility, News Sentiment and Seasonality: Further Predictors of Equity Returns](#7)
+   1. [Volatility](#equity-volatility)
+   2. [News Sentiment](#news-sentiment)
+   3. [Seasonality](#seasonality)
 8. [The Cross-Section of Expected Returns](#8)
+   1. [Size and Value Factors](#size-and-value-factors)
+   2. [Profitability and Investment Factors](#profitability-and-investment-factors)
+   3. [Momentum](#equity-momentum)
+   4. [Low Beta](#low-beta)
 9. [Bonds, the Expectation Hypothesis and Bond Risk Premium](#9)
+   1. [Bond Prices, Yields and Returns](#9)
+   2. [Three Basic Questions when investing in Bonds](#bond-investing-questions)
+   3. [The Expectations Hypothesis](#expectations-hypothesis)
 10. [Bond Predictability and the Cross-Section of Bond Returns](#10)
+    1. [Testing the EH using forward rates](#testing-eh-forward-rates)
+    2. [Fama–Bliss Regressions](#fama-bliss-regressions)
+    3. [Testing the EH using yield spreads](#testing-eh-yield-spreads)
+    4. [The Cross-Section of Bond Returns: the single-factor model](#bond-cross-section)
 11. [FX Rates](#11)
+    1. [Covered Interest Rate Parity (CIP)](#covered-interest-rate-parity)
+    2. [Uncovered Interest Rate Parity](#uncovered-interest-rate-parity)
+    3. [Currency Risk Premia](#currency-risk-premia)
+    4. [Carry](#currency-carry)
+12. [Volatility](#12)
+    1. [Volatility and Option Prices](#volatility-and-option-prices)
+    2. [ARCH Model (Autoregressive Conditional Heteroskedasticity)](#arch-model)
+    3. [Model-free Implied Volatility](#model-free-implied-volatility)
+    4. [Variance Swaps](#variance-swaps)
 
 
-## <a id="1">Introduction to Asset Management: Asset Allocation, Hedging and Performance Measures</a>
+## <a id="1"><b>Introduction to Asset Management: Asset Allocation, Hedging and Performance Measures</b></a>
 
 Asset management is about investing in assets to achieve certain goals subject to restrictions.
 
@@ -88,7 +131,7 @@ $$
 
 ---
 
-## <a id="2">Strategy Development: Sources of Returns, Return Calculations, Performance Measurement and Timing Ability</a>
+## <a id="2"><b>Strategy Development: Sources of Returns, Return Calculations, Performance Measurement and Timing Ability</b></a>
 
 Finding ideas is the hard part of strategy development. Conceptually, one can see returns as coming from three sources:
 - <b>asset classes</b>
@@ -256,7 +299,7 @@ $$
 
 <b>Accounting for Dividends</b>
 
-Recall that the return of asset $n$ with price $P_{n,t}$ at time $t$ that pays dividend $D_{n,t}$ is:
+Recall that the [return](#returns) of asset $n$ with price $P_{n,t}$ at time $t$ that pays dividend $D_{n,t}$ is:
 
 $$
 R_{n,t} = \frac{P_{n,t} + D_{n,t}}{P_{n,t-1}} - 1
@@ -345,7 +388,7 @@ Therefore, the drag on returns from taxation is the sum of:
 - the product of the pre-tax return and the domestic tax rate $\tau_d$;
 - the product of the dividend yield on long positions and the part of the tax that is not refundable.
 
-<b>Portfolios with Futures Contracts</b>
+<a id="futures-contracts"><b>Portfolios with Futures Contracts</b></a>
 
 We now consider the presence of <b>futures contracts</b>. Since they are <b>unfunded positions</b> (i.e., they do not require paying the full asset value upfront), the change in the futures price is settled in cash at the end of each trading day, so the value of the asset is zero and we _cannot really compute a return_.
 
@@ -418,7 +461,7 @@ $$
 ---
 
 <br/>
-<b>Performance measurement</b>
+<a id="performance-measurement"><b>Performance measurement</b></a>
 
 The idea of performance measurement is to relate the portfolio's realized return to risk. Note that performance measures are usually based on <b>excess returns</b>, i.e., the return of the portfolio minus the return of the risk-free asset.
 
@@ -493,7 +536,7 @@ $$
 
 ---
 <br/>
-<b>Measuring timing ability</b>
+<a id="timing-ability"><b>Measuring timing ability</b></a>
 
 We usually say that _"time in the market beats timing the market..."_; however, we now discuss and measure the timing ability of a portfolio. We can do this in two ways:
 - by plotting $\beta$ against the market return;
@@ -547,7 +590,7 @@ $$
 ![Bias variance tradeoff](/images/notes/third-semester/timing-3.png)
 </div>
 
-## <a id="3">Principles of Strategy Development: Statistical Significance, Overfitting, Biases and Transaction Costs</a>
+## <a id="3"><b>Principles of Strategy Development: Statistical Significance, Overfitting, Biases and Transaction Costs</b></a>
 
 When developing a strategy, it is essential to keep the following in mind:
 - always worry about <b>statistical significance</b>
@@ -555,7 +598,7 @@ When developing a strategy, it is essential to keep the following in mind:
 - be aware of <b>biases!</b> _(backfilling bias, selection bias, look-ahead bias, etc., etc.)_
 - account for <b>transaction costs!</b>
 
-<b>Statistical significance</b>
+<a id="statistical-significance"><b>Statistical significance</b></a>
 
 _Generally speaking, unless a relation/effect is statistically significant, it should not be used as a starting point for an investment strategy._
 
@@ -569,9 +612,9 @@ Therefore, when running a regression, we have that:
     - the OLS is still unbiased but it is <b>inefficient</b>, and GLS _(Generalized Least Squares)_ is BLUE.
     - the OLS standard errors are incorrect, and we should instead use <b>robust standard errors</b>.
 
-<b>Overfitting and Biases</b>
+<a id="overfitting-and-biases"><b>Overfitting and Biases</b></a>
 
-We start by supposing we are looking for a strategy with a high Sharpe ratio. We can then say that the larger the number of trials made when developing the strategy, the longer the length of the backtest required for the <b>expected out-of-sample</b> Sharpe ratio to be positive.
+We start by supposing we are looking for a strategy with a high [Sharpe ratio](#performance-measurement). We can then say that the larger the number of trials made when developing the strategy, the longer the length of the backtest required for the <b>expected out-of-sample</b> Sharpe ratio to be positive.
 
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/third-semester/sharpe-ratio-trials.png)
@@ -599,7 +642,7 @@ _In general,_ survivorship bias can be avoided by using the population of all as
 
 <b>Backfilling / instant history bias</b> arises instead when historical data are backfilled into a database when an asset is added to it. _For example,_ this happens when a hedge fund database adds a fund and includes returns before the inclusion date _(it can be fixed by dropping data for assets before their inclusion date)_.
 
-<b>Transaction costs</b>
+<a id="transaction-costs"><b>Transaction costs</b></a>
 
 Assessing the impact of transaction costs requires a priori estimates of costs and, more difficult, estimates of the strategy's turnover. The case of <b>proportional transaction costs</b> is easiest to deal with. <br/>If we denote by $c$ the trading cost per currency unit _(including commissions, bid-ask spreads, and any other transaction taxes or costs)_, a quick estimate of the effect of transaction costs on the return per period is _just_ the product of $c$ and the strategy's average turnover _(assuming all assets have the same cost, but this can be viewed differently simply by taking individual costs and turnovers)_.
 
@@ -617,9 +660,9 @@ $$
 
 ---
 
-## <a id="4">Constant-Allocation, Timing and Selection Strategies: Risk Premium Estimation and Predictive Models</a>
+## <a id="4"><b>Constant-Allocation, Timing and Selection Strategies: Risk Premium Estimation and Predictive Models</b></a>
 
-<b>Risk Premium Estimation</b>
+<a id="risk-premium-estimation"><b>Risk Premium Estimation</b></a>
 
 We start by saying that the simplest strategies are the ones targeting a <b>constant allocation</b> to a number of asset classes, so the key decisions are:
 - which asset classes should we consider?
@@ -677,7 +720,7 @@ $$
 $$
 ---
 <br/>
-<b>Timing Models</b>
+<a id="timing-models"><b>Timing Models</b></a>
 
 The goal of timing models is to find indicators for which the <b>conditional return</b> distribution differs from the <b>unconditional return</b> distribution, relying on the predictability of assets.
 
@@ -703,7 +746,7 @@ $$
 R_{t+h}^2 = \alpha_h + \beta_h D_{\{x_t > \tilde{x}\}} + \epsilon_{t+h}
 $$
 
-_Note that_ if the critical values and the regression coefficients are estimated with rolling or expanding windows, then you are working out-of-sample. Of course, the forecast should be based on information available within the window used for the estimation to avoid look-ahead bias.
+_Note that_ if the critical values and the regression coefficients are estimated with rolling or expanding windows, then you are working out-of-sample. Of course, the forecast should be based on information available within the window used for the estimation to avoid [look-ahead bias](#overfitting-and-biases).
 
 Common predictors are:
 - <b>valuation ratios</b>
@@ -725,7 +768,7 @@ Common predictors are:
 
 <br/>
 
-<b>Selection models</b> try to generate returns by selecting assets from a <b>cross-section based on some criteria</b>, _usually from the same asset class. Some examples are below:_
+<a id="selection-models"><b>Selection models</b></a> try to generate returns by selecting assets from a <b>cross-section based on some criteria</b>, _usually from the same asset class. Some examples are below:_
 - <b>carry</b>: select currencies based on their interest rate
 - <b>value</b>: select stocks based on their _book-to-market ratio_
 - <b>momentum</b>: select stocks based on their past return
@@ -763,13 +806,13 @@ Once we have selected a selection method, the resulting portfolio can be impleme
     - the hedge ratio times the percentage price change of futures
 ---
 
-## <a id="5">Combining Strategies and Implementation: Portfolio Weights, Leverage, Short Selling and Levered ETFs</a>
+## <a id="5"><b>Combining Strategies and Implementation: Portfolio Weights, Leverage, Short Selling and Levered ETFs</b></a>
 
-<b>Combining strategies</b>
+<a id="combining-strategies"><b>Combining strategies</b></a>
 
 Individual strategies do not work all the time, so it can be useful to manage assets using multiple strategies. In this case, _instead of running portfolio optimization to allocate funds, it is often more useful to have heuristics since they are usually more robust._
 
-When combining strategies, alpha and the factor exposure for the overall portfolio are the weighted averages of the underlying strategies. However, for the Sharpe ratio, we cannot say the same.
+When combining strategies, [alpha](#performance-measurement) and the factor exposure for the overall portfolio are the weighted averages of the underlying strategies. However, for the [Sharpe ratio](#performance-measurement), we cannot say the same.
 
 Suppose _for example_ we want to run a <b>mean-variance portfolio optimization</b>; let $\mu$ be the vector of expected returns and $\Sigma$ the covariance matrix. Then the <b>tangency portfolio</b> is:
 
@@ -863,7 +906,7 @@ _(Note that we could also look at skewness and worst return, as the Sharpe ratio
 
 ---
 <br/>
-<b>Implementation Issues</b>
+<a id="implementation-issues"><b>Implementation Issues</b></a>
 
 Some common aspects to consider for implementation:
 - are the instruments <b>accessible</b>?
@@ -875,7 +918,7 @@ Some common aspects to consider for implementation:
 
 _In general,_ with strategies with lower turnover, the exact time of the transaction should not be critical. _On the other hand,_ for high-turnover strategies, it is important to know when you trade, _especially_ because many exchanges have special rules for trading at the open/close time, and prices at these times are usually more volatile.
 
-<b>Leverage Constraints and Problems with Short Positions</b>
+<a id="leverage-and-short-positions"><b>Leverage Constraints and Problems with Short Positions</b></a>
 
 If the strategy uses <b>leverage</b>, it is important to make sure that the strategy can obtain it and <b>account for its cost</b> _(there's no free lunch!)_
 
@@ -886,7 +929,7 @@ The amount of leverage is usually driven by regulation, standards, and the broke
 - for short option positions, margin requirements may exceed the contract's value _(especially for OTM options)_
 - for OTC derivatives, each bank/broker has its own rules
 
-Particular issues arise if the strategy uses <b>short positions</b> in securities, since in order to short a security and hold it overnight, we need to borrow it:
+Particular issues arise if the strategy uses <b>[short positions](#returns)</b> in securities, since in order to short a security and hold it overnight, we need to borrow it:
 - usually, banks/brokers have inventory that they lend for a fee, which is larger if many people want to short at the same time;
 - whenever you borrow a security, the lender can request it to be returned. In this case, the bank/broker has to borrow it from someone else, but if they cannot, they can also recall your security, and this will force you to close the position;
 - additional risk arises when regulators impose <b>short-selling bans</b> when a security drops sharply in value over a short period. _In this case,_ existing short positions are usually _grandfathered_, but you cannot open new ones.
@@ -910,11 +953,11 @@ _In particular,_ a well-functioning approach works as follows:
 - if the strategy using index futures is _significantly_ worse than the full long-only strategy, the full long-only strategy is then preferred, as long as it has a realistic implementation:
     - in this case, you may try to get a sense of whether you could encounter problems borrowing;
     - if this could be a problem, we can synthesize shorting in different ways:
-        - by using options (long put, short call), but be aware of liquidity and transaction costs;
+        - by using options (long put, short call), but be aware of liquidity and [transaction costs](#transaction-costs);
         - by selling futures and buying all the index members that we do not want to short;
         - by shorting ETFs or buying short ETFs in which the stocks we want to short have a large weight.
 
-<b>Use of Levered and Inverse ETFs</b>
+<a id="levered-and-inverse-etfs"><b>Use of Levered and Inverse ETFs</b></a>
 
 If you want to know a bit more about leveraged ETFs and focus on some technicalities... well, I have written something <a href="https://giacomomaggiore.com/blog/10-leveraged-etf" target="_blank">here on my blog</a>.
 
@@ -986,7 +1029,7 @@ _Hence,_ a levered or short ETF requires adjusting the size of the ETF positions
 
 <br/>
 
-## <a id="6">Equity Risk Premium and Return Predictability: Valuation Ratios, Dividend Yield and the Term Premium</a>
+## <a id="6"><b>Equity Risk Premium and Return Predictability: Valuation Ratios, Dividend Yield and the Term Premium</b></a>
 
 The <b>equity risk premium (ERP)</b> is the excess return of the equity market over that of a low-risk asset.
 It is usually measured against Treasury bill or Treasury bond returns.
@@ -1049,9 +1092,9 @@ We can then use this decomposition to get an estimate of the ERP by assessing ea
 
 ---
 <br/>
-<b>Equity Return Predictability</b>
+<a id="equity-return-predictability"><b>Equity Return Predictability</b></a>
 
-We first recall that [timing models](#4) are based on predictability, which studies patterns in the return distribution over time to identify sets of variables that forecast the future return distribution. We previously saw that predictability is about finding indicators for which an asset's conditional return distribution differs from its unconditional distribution.
+We first recall that [timing models](#timing-models) are based on predictability, which studies patterns in the return distribution over time to identify sets of variables that forecast the future return distribution. We previously saw that predictability is about finding indicators for which an asset's conditional return distribution differs from its unconditional distribution.
 
 We also saw that, in order to assess whether a variable $x_t$ has predictive ability, we have to:
 - <b>split the sample</b> based on the value of $x_t$, compute statistics of $R_{t+h}$ for the subsamples, and run a test for identical distributions
@@ -1078,7 +1121,7 @@ $$
 
 ---
 <br/>
-<b>Price/Dividend Ratio Predictor</b>
+<a id="price-dividend-ratio"><b>Price/Dividend Ratio Predictor</b></a>
 
 We've seen that dividend yield is a key component of long-term equity returns; its inverse is the price/dividend ratio. However, we can notice that the P/D ratio varies strongly over time.
 
@@ -1253,7 +1296,7 @@ This happens because cash flow news about single stocks is highly idiosyncratic 
 
 ---
 <br/>
-<b>Other Profitability Ratios</b>
+<a id="profitability-ratios"><b>Other Profitability Ratios</b></a>
 
 Beyond the traditional and well-known dividend-price ratio, we can now consider, for example, the <b>earnings/price ratio (E/P)</b> and the <b>cyclically adjusted P/E ratio</b> _(the ratio of the 10-year moving average to price, denoted by E10/P, CAPE, or the Shiller ratio)_, which have some predictive ability.
 
@@ -1275,7 +1318,7 @@ _However,_ note that there's a lot of criticism around it: firstly, the CAPE rat
 ---
 
 <br/>
-<b>D/P and the term premium</b>
+<a id="dividend-yield-and-term-premium"><b>D/P and the term premium</b></a>
 
 Fama and French, in their 1988 paper <a href="https://doi.org/10.1016/0304-405X(88)90020-7" target="_blank">"Dividend Yields and Expected Stock Returns,"</a> predict returns on stocks and long-term corporate bonds using the D/P and the <b>term premium</b> (TP), defined as:
 $$
@@ -1297,9 +1340,9 @@ _Furthermore,_ different variables capture different parts of the cycle: D/P and
 
 ---
 
-## <a id="7">Volatility, News Sentiment and Seasonality: Further Predictors of Equity Returns</a>
+## <a id="7"><b>Volatility, News Sentiment and Seasonality: Further Predictors of Equity Returns</b></a>
 
-<b>Volatility</b>
+<a id="equity-volatility"><b>Volatility</b></a>
 
 We recall that the optimal exposure to stocks depends on the risk-return trade-off, not just on the [ERP](#6); i.e., we have that:
 
@@ -1318,7 +1361,7 @@ _On the other hand,_ a <b>volatility-scaled</b> portfolio with exposure to stock
 
 ---
 <br/>
-<b>News Sentiment</b>
+<a id="news-sentiment"><b>News Sentiment</b></a>
 
 <b>Sentiment analysis</b> uses computer software to understand the tone of news stories and is then used to time exposure to the equity market.
 
@@ -1348,13 +1391,13 @@ The main findings, beyond the high Sharpe ratio, were:
 
 ---
 <br/>
-<b>Seasonality</b>
+<a id="seasonality"><b>Seasonality</b></a>
 
 On Wall Street, there's the popular myth "sell in May and go away," referring to wealthy British merchants and aristocrats leaving London for their country estates during the summer. More generally, it says to invest in the stock market from late October to May and stay in cash from May to late October.
 
 To investigate whether this pattern is present, we can easily use futures contracts since their percentage price change represents excess return. Take, _for example,_ the 1982–2019 period and compare the following:
 
-_(Recall that the return of [futures](#2) is $r^{\text{futures}}_{t+1} = \frac{F_{t+1} - F_t}{F_t}$, which is the return of the risky position over the risk-free rate. Also, note that futures indices provide clean data, take dividends and rolling into account, and are easy to short or leverage.)_
+_(Recall that the return of [futures](#futures-contracts) is $r^{\text{futures}}_{t+1} = \frac{F_{t+1} - F_t}{F_t}$, which is the return of the risky position over the risk-free rate. Also, note that futures indices provide clean data, take dividends and rolling into account, and are easy to short or leverage.)_
 
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/third-semester/sell-may.png)
@@ -1390,7 +1433,7 @@ _Furthermore,_ if we only include the first and last trading days of the month, 
 ---
 
 
-## <a id="8">The Cross-Section of Expected Returns</a>
+## <a id="8"><b>The Cross-Section of Expected Returns</b></a>
 
 The general idea of this section is to analyze the <b>cross-section</b> of expected returns to identify variables that help explain <b>differences in expected returns</b> across stocks.
 
@@ -1416,9 +1459,9 @@ _Graphically,_ we can see the null hypothesis as follows:
 
 Once an effect has been documented and we have tested the CAPM, we can ask ourselves if the differences we see in returns are caused by some other factor exposures (risk premia) or by mispricing, as a consequence of some investors' behaviors _(slow processing of information, institutional constraints or frictions, behavioral anomalies, etc.)_. In the following lines, we therefore spend some time considering and diving deeper into some factors that have been documented to affect expected returns.
 
-_However,_ before we dive in, note that in the financial literature there is a large number of documented factors, but the majority of them come from data mining (p-hacking) and are not explained by any economic rationale. For the systematic investor, it is then important to differentiate authentic and robust factors based on economic rationale, logic, and causation from redundant factors driven only by correlation. More on this topic can be found in the bestseller <a href="https://www.amazon.de/-/en/Navigating-Factor-Zoo-Quantitative-Investing/dp/103276841X" target="_blank">Navigating the Factor Zoo: The Science of Quantitative Investing by Michael Zhang, Tao Lu, and Chuan Shi</a>.
+_However,_ before we dive in, note that in the financial literature there is a large number of documented factors, but the majority of them come from [data mining](#overfitting-and-biases) (p-hacking) and are not explained by any economic rationale. For the systematic investor, it is then important to differentiate authentic and robust factors based on economic rationale, logic, and causation from redundant factors driven only by correlation. More on this topic can be found in the bestseller <a href="https://www.amazon.de/-/en/Navigating-Factor-Zoo-Quantitative-Investing/dp/103276841X" target="_blank">Navigating the Factor Zoo: The Science of Quantitative Investing by Michael Zhang, Tao Lu, and Chuan Shi</a>.
 
-<b>Size and Value Factors</b>
+<a id="size-and-value-factors"><b>Size and Value Factors</b></a>
 
 Banz, in his 1981 paper titled <a href="https://doi.org/10.1016/0304-405X(81)90018-0" target="_blank">"The Relationship Between Return and Market Value of Common Stocks"</a> _(Journal of Financial Economics)_, found differences in average returns between stocks with large and small market capitalization.
 
@@ -1468,7 +1511,7 @@ _Therefore_, factor returns are already <b>excess returns</b> and there's no nee
 
 _For practical applications:_ on French's web page there are historical data and detailed descriptions of many factors! <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html" target="_blank">Access everything here</a>.
 
-Based on these factors, the authors construct a 3-factor model:
+Based on these factors, the authors construct a [3-factor model](#performance-measurement):
 
 $$
 R^e_{i,t} = \alpha_i + b_i\,\mathrm{MKT}_t + s_i\,\mathrm{SMB}_t + h_i\,\mathrm{HML}_t + \epsilon_{i,t}.
@@ -1495,9 +1538,9 @@ _Empirically,_ returns of the HML factor forecast changes in the <a href="https:
 
 ---
 <br/>
-<b>Profitability and Investment Factors</b>
+<a id="profitability-and-investment-factors"><b>Profitability and Investment Factors</b></a>
 
-If we go a little bit further in history... in 2015, with their famous paper <a href="https://doi.org/10.1016/j.jfineco.2014.10.010" target="_blank">"A Five-Factor Asset Pricing Model"</a> _(Journal of Financial Economics)_, Fama and French extended their 3-factor model to a 5-factor model by adding <b>profitability</b> and <b>investment factors</b>, so the model is:
+If we go a little bit further in history... in 2015, with their famous paper <a href="https://doi.org/10.1016/j.jfineco.2014.10.010" target="_blank">"A Five-Factor Asset Pricing Model"</a> _(Journal of Financial Economics)_, Fama and French extended their [3-factor model](#size-and-value-factors) to a 5-factor model by adding <b>profitability</b> and <b>investment factors</b>, so the model is:
 
 $$
 R^e = \alpha + b\,\mathrm{MKT} + s\,\mathrm{SMB} + h\,\mathrm{HML} + r\,\mathrm{RMW} + c\,\mathrm{CMA} + \epsilon, \tag{37}
@@ -1538,7 +1581,7 @@ We could interpret a momentum strategy in two similar ways:
 
 Note that momentum is _NOT_ driven by differences in unconditional expected returns, but by under- and overreaction to firm-specific information that is processed slowly by investors _(i.e. trends take time to be born, live and end)_ and the subsequent overreaction of the investors once the trend is created and they want to ride this trend.
 
-Momentum can indeed achieve good performance but its returns are <b>negatively skewed</b>, i.e. it shows <b>infrequent but large crashes</b>; and its <b>turnover is high</b> $\implies$ large transaction costs.
+Momentum can indeed achieve good performance but its returns are <b>negatively skewed</b>, i.e. it shows <b>infrequent but large crashes</b>; and its <b>turnover is high</b> $\implies$ large [transaction costs](#transaction-costs).
 
 _Also,_
 Novy-Marx [2012], in the paper <a href="https://doi.org/10.1016/j.jfineco.2011.05.003" target="_blank">"Is Momentum Really Momentum?"</a> _(Journal of Financial Economics)_, shows that intermediate-horizon past performance _(measured over the period from 12 to seven months prior inclusive)_ predicts returns better than recent past performance _(measured over the period from six to two months prior inclusive)._
@@ -1574,7 +1617,7 @@ achieving a Sharpe ratio double that of the initial static momentum strategy _(w
 
 ---
 <br/>
-<b>Low Beta</b>
+<a id="low-beta"><b>Low Beta</b></a>
 
 We see that, _historically,_ the <b>security market line</b> is _flatter_ than predicted by the CAPM.
 
@@ -1641,7 +1684,7 @@ We can see in the following graph the required t-statistics over time for a fact
 
 ---
 
-## <a id="9">Bonds, the Expectation Hypothesis and Bond Risk Premium</a>
+## <a id="9"><b>Bonds, the Expectation Hypothesis and Bond Risk Premium</b></a>
 
 When working with <b>discount</b> or <b>zero-coupon</b> bonds, we can denote the price at time $t$ of an $n$-year bond by $P_t^{(n)}$ and the corresponding log bond price by $p_t^{(n)}$.
 
@@ -1730,7 +1773,7 @@ $$
 
 ---
 <br/>
-<b>Three Basic Questions when investing in Bonds</b>
+<a id="bond-investing-questions"><b>Three Basic Questions when investing in Bonds</b></a>
 
 _Note that_ yields are just a convenient way to describe zero-coupon bond prices, so if we can describe the evolution of yields, we can also model bond returns for portfolio construction and risk management.
 
@@ -1784,7 +1827,7 @@ Note also that yield curve inversions typically occur <b>right before a recessio
 
 ---
 <br/>
-<b>The Expectations Hypothesis</b>
+<a id="expectations-hypothesis"><b>The Expectations Hypothesis</b></a>
 
 The expectations hypothesis (EH) is the classic theory behind understanding the shape of the yield curve, and it can be stated mathematically in three equivalent ways:
 
@@ -1832,7 +1875,7 @@ $$
 
 ---
 
-## <a id="10">Bond Predictability and the Cross-Section of Bond Returns</a>
+## <a id="10"><b>Bond Predictability and the Cross-Section of Bond Returns</b></a>
 
 _Empirically,_ average holding period returns of bonds of different maturities are quite similar, despite the increasing variance of long-maturity bond returns.
 
@@ -1852,7 +1895,7 @@ But the reward for extending the duration is highest at short maturities and the
 ![Bias variance tradeoff](/images/notes/third-semester/bonds-1.png)
 </div>
 
-_Similarly,_ the Sharpe ratios obtained by extending the duration are greater than 1 at short maturities and then decline for longer portfolios.
+_Similarly,_ the [Sharpe ratios](#performance-measurement) obtained by extending the duration are greater than 1 at short maturities and then decline for longer portfolios.
 
 Indeed, for short maturities, a small increase in duration earns a premium for little extra risk, so the Sharpe ratio increases. _On the other hand,_ at long maturities each year introduces more and more volatility because long bonds are more sensitive to yield changes, so we have a smaller Sharpe ratio.
 
@@ -1863,13 +1906,13 @@ Indeed, for short maturities, a small increase in duration earns a premium for l
 <br/>
 <b>Predictability</b>
 
-Under the expectations hypothesis, <b>risk premia are constant and unpredictable</b>.
+Under the [expectations hypothesis](#expectations-hypothesis), <b>risk premia are constant and unpredictable</b>.
 
 So if we want to analyze predictability, we have to test the various forms of the expectations hypothesis.
 
-<b>Testing the EH using forward rates</b>
+<a id="testing-eh-forward-rates"><b>Testing the EH using forward rates</b></a>
 
-We can start by testing form 2 of the [expectations hypothesis](#9), which _recall_ states that forward rates should forecast future short rates, _i.e._
+We can start by testing form 2 of the [expectations hypothesis](#expectations-hypothesis), which _recall_ states that forward rates should forecast future short rates, _i.e._
 
 $$
 f_t^{(n)} = E_t\left[y_{t+n-1}^{(1)}\right] + rp_f^{(n)}
@@ -1907,7 +1950,7 @@ _Note that_ this must hold both ex post _(using realized values, i.e. the curren
 
 ---
 <br/>
-<b>Fama–Bliss Regressions</b>
+<a id="fama-bliss-regressions"><b>Fama–Bliss Regressions</b></a>
 
 The decomposition of the forward-spot spread for $n = 2$ suggests two complementary regressions, first run by Fama and Bliss in 1987 in <a href="https://econpapers.repec.org/RePEc:aea:aecrev:v:77:y:1987:i:4:p:680-92" target="_blank">"The Information in Long-Maturity Forward Rates"</a>. Indeed, from:
 
@@ -1992,9 +2035,9 @@ We can now try to exploit return predictability by considering the following sim
 <br/>
 ---
 <br/>
-<b>Testing the EH using yield spreads</b>
+<a id="testing-eh-yield-spreads"><b>Testing the EH using yield spreads</b></a>
 
-_We recall_ that the EH using yield spreads states that:
+_We recall_ that the [EH](#expectations-hypothesis) using yield spreads states that:
 
 $$
 y_t^{(n)} = \frac{1}{n}E_t\left[\sum_{i=0}^{n-1}y_{t+i}^{(1)}\right] + rp_y^{(n)}
@@ -2114,7 +2157,7 @@ To take advantage of this, we can consider the following strategy:
 <br/>
 ---
 <br/>
-<b>The Cross-Section of Bond Returns: the single-factor model</b>
+<a id="bond-cross-section"><b>The Cross-Section of Bond Returns: the single-factor model</b></a>
 
 We now investigate if there's a <b>common factor</b> that drives expected returns on bonds across different maturities.
 
@@ -2139,7 +2182,7 @@ rx_{t+1}^{(n)}
 $$
 
 With the following findings:
-- the model has higher $R^2$ than the Fama-Bliss and Campbell-Shiller regressions
+- the model has higher $R^2$ than the [Fama-Bliss](#fama-bliss-regressions) and Campbell-Shiller regressions
 - regression coefficients form a "tent shape" for bonds of all maturities
 - a <b>single factor</b> as a linear combination of the forward rates predicts returns across all maturities; _furthermore,_ this single factor is <b>countercyclical</b> and also forecasts stock returns.
 
@@ -2206,7 +2249,7 @@ Indeed, value stocks are more sensitive to shocks to these factors than growth s
 
 ---
 <br/>
-<b>Factor Model for Yields</b>
+<a id="factor-model-for-yields"><b>Factor Model for Yields</b></a>
 
 We now consider the possibility of <b>multiple factors extracted from the term structure</b> to predict bond returns. In particular, we consider that yields are subject to movements in the <b>level</b> and in the <b>slope</b> of the curve.
 
@@ -2338,7 +2381,7 @@ From 2002 to 2006, _considering Germany, France, Italy, the UK, Switzerland, Jap
 ---
 <br/>
 
-## <a id="11">FX Rates</a>
+## <a id="11"><b>FX Rates</b></a>
 
 The return in domestic currency of an investment in an asset in foreign currency has two components:
 - the return expressed in foreign currency
@@ -2375,7 +2418,7 @@ $$
 
 ---
 <br/>
-<b>Covered Interest Rate Parity (CIP)</b>
+<a id="covered-interest-rate-parity"><b>Covered Interest Rate Parity (CIP)</b></a>
 
 Assume we are a domestic investor considering investing in a foreign money or bond market. Let $I_{t,k}$ denote the $k$-period cumulative discrete interest earned on the <b>domestic</b> currency at time $t$ and $i_{t,k} = \ln(1 + I_{t,k})$ the equivalent continuously compounded interest.
 
@@ -2457,7 +2500,7 @@ _However,_ note that UIP is <b>not an arbitrage relation</b> since its condition
 <br/>
 ---
 <br/>
-<b>Currency Risk Premia</b>
+<a id="currency-risk-premia"><b>Currency Risk Premia</b></a>
 
 _Recall that_ the excess log return from an unhedged money market investment in the foreign currency consists of two components:
 - the forex return
@@ -2501,7 +2544,7 @@ Under a log-return approximation to UIP, we would have:
 - $\alpha = 0$ implies there's no currency risk premium;
 - $\beta = 1$ implies the exchange rates on average exactly offset the yield differential.
 
-_Equivalently,_ we can invoke the <b>covered interest rate parity</b> in the form $f_{t,k} - s_t = i_{t,k} - i^*_{t,k}$ and use the forward discount/premium as the explanatory variable:
+_Equivalently,_ we can invoke the <b>[covered interest rate parity](#covered-interest-rate-parity)</b> in the form $f_{t,k} - s_t = i_{t,k} - i^*_{t,k}$ and use the forward discount/premium as the explanatory variable:
 
 $$
 s_{t+k} - s_t = \alpha + \beta (f_{t,k} - s_t) + \epsilon_{t+k}
@@ -2535,7 +2578,7 @@ _Again,_ under a log-return approximation to UIP we would expect $\alpha = 0, \b
 
 _In the case_ $\beta \neq 0$, the expected currency excess returns are time-varying and predictable.
 
-_Again,_ as we've seen for the tests on the [expectations hypothesis of the term structure](#9) of interest rates, the two tests constitute <b>complementary regressions</b>:
+_Again,_ as we've seen for the tests on the [expectations hypothesis of the term structure](#fama-bliss-regressions) of interest rates, the two tests constitute <b>complementary regressions</b>:
 
 $$
 f_{t,k} - s_{t+k} = \alpha_1 + \beta_1(f_{t,k} - s_t) + \varepsilon_{1,t+k}
@@ -2571,9 +2614,9 @@ This means that there could be profitable opportunities _(i.e. we can capture a 
 
 ---
 <br/>
-<b>Carry</b>
+<a id="currency-carry"><b>Carry</b></a>
 
-The <a href="https://www.britannica.com/money/carry-trade" target="_blank">carry trade</a> is a popular trading strategy that exploits <b>deviations from the UIP</b>. The idea behind carry trade is that we <b>borrow in low interest rate</b> currencies and we <b>lend in high interest rate </b> currencies.
+The <a href="https://www.britannica.com/money/carry-trade" target="_blank">carry trade</a> is a popular trading strategy that exploits <b>deviations from the [UIP](#uncovered-interest-rate-parity)</b>. The idea behind carry trade is that we <b>borrow in low interest rate</b> currencies and we <b>lend in high interest rate </b> currencies.
 
 _Recall_ that the excess return from borrowing in a domestic currency and investing in foreign currency is:
 
@@ -2595,7 +2638,7 @@ But... what about its profitability? Burnside et al. in 2011 investigate the pro
 
 In this case, the <b>carry portfolio</b> is an <b>equally weighted portfolio</b> of up to 20 individual currency carry trades against the USD. _Then,_ for each currency, the carry return defined before is computed each month, so the portfolio return is the average of the returns across all currencies.
 
-_On the other hand,_ the <b>momentum strategy</b> involves selling/buying a currency forward if its return _(as defined above)_ during the previous months was negative/positive. _Formally,_ for each currency and each month, the momentum excess return is given by:
+_On the other hand,_ the <b>[momentum strategy](#equity-momentum)</b> involves selling/buying a currency forward if its return _(as defined above)_ during the previous months was negative/positive. _Formally,_ for each currency and each month, the momentum excess return is given by:
 
 $$
 R_{t,1}^{M} = \operatorname{sign}[R_{t-1,1}^{e}]R_{t,1}^{e}
@@ -2638,7 +2681,7 @@ _Furthermore,_ exchange rates are quoted in units of the foreign currency per US
 </div>
 
 
-A [principal component analysis](#10) on the same setting reveals that the <b>two principal components</b> that explain 80% of the variation in returns are the <b>level factor</b> _(all portfolios load approximately equally on it)_ and the <b>slope factor</b> _(portfolio loadings decrease across portfolios)_.
+A [principal component analysis](#factor-model-for-yields) on the same setting reveals that the <b>two principal components</b> that explain 80% of the variation in returns are the <b>level factor</b> _(all portfolios load approximately equally on it)_ and the <b>slope factor</b> _(portfolio loadings decrease across portfolios)_.
 
 _Based on this,_ the authors construct <b>two candidate currency risk factors</b>:
 - the <b>dollar factor</b>, _i.e._ the average currency excess return (denoted by RX) corresponding _approximately_ to the average portfolio return of a US investor that buys all available foreign currencies in the forward market.
@@ -2914,7 +2957,7 @@ _Note that_ currency momentum strategies are usually implemented using <b>long-s
 
 In their 2012b paper <a href="https://doi.org/10.1016/j.jfineco.2012.06.009" target="_blank">"Currency Momentum Strategies"</a>, Menkhoff et al. investigate currency momentum strategies for up to 48 currencies between 1976 and 2010. These portfolios earn sizable returns, which are largest for a holding period of one month. _Furthermore,_ the profitability of currency momentum is also visible in spot-rate changes themselves, so it is <b>not driven</b> by the interest-rate differential _(in contrast with carry)_.
 
-_However,_ if we take transaction costs into consideration, <b>returns become much lower</b>.
+_However,_ if we take [transaction costs](#transaction-costs) into consideration, <b>returns become much lower</b>.
 
 Also, _note that_ cumulative returns peak for a holding period of about 8–12 months and decline afterward _(similar to equities)_:
 
@@ -2932,7 +2975,7 @@ _Furthermore,_ long-short momentum portfolio returns have <b>low unconditional c
 
 _Also,_ even if carry and momentum returns have low unconditional correlation with each other, they are actually closely related.
 
-This happens because <b>carry trade returns show momentum</b>: high-interest-rate currencies tend to keep outperforming low-interest-rate currencies when they have done so in the past.
+This happens because <b>[carry trade](#currency-carry) returns show momentum</b>: high-interest-rate currencies tend to keep outperforming low-interest-rate currencies when they have done so in the past.
 
 Following a period when carry has done well, the momentum strategy will tend to buy high-interest-rate currencies and short low-interest-rate currencies. $\implies$ currency momentum takes similar positions to carry when past carry returns are positive and opposite positions when past carry returns are negative.
 
@@ -2951,7 +2994,7 @@ _As we have seen for [equities](#equity-momentum),_ value and momentum are negat
 ---
 <br/>
 
-## <a id="12">Volatility</a>
+## <a id="12"><b>Volatility</b></a>
 
 <a id="volatility-and-option-prices"><b>Volatility and Option Prices</b></a>
 
@@ -2984,11 +3027,11 @@ $$
 ---
 
 <br/>
-<b>ARCH Model (Autoregressive Conditional Heteroskedasticity)</b>
+<a id="arch-model"><b>ARCH Model (Autoregressive Conditional Heteroskedasticity)</b></a>
 
 _(If you want a deeper dive into the topic: <a href="/notes/18-times-series-analysis">here you can find my notes on Times Series Analysis</a>, enjoy!)_
 
-ARCH and GARCH models are used to estimate historical volatility and describe its evolution over time. Suppose indeed that the return in period $t$ is given by
+ARCH and GARCH models are used to estimate [historical volatility](#volatility-and-option-prices) and describe its evolution over time. Suppose indeed that the return in period $t$ is given by
 
 $$
 r_t = \mu + \epsilon_t
@@ -3022,7 +3065,7 @@ _Furthermore,_ to ensure <b>stationarity</b>, we can impose the constraint $\sum
 
 ---
 <br/>
-<b>GARCH Model (Generalized Autoregressive Conditional Heteroskedasticity)</b>
+<a id="garch-model"><b>GARCH Model (Generalized Autoregressive Conditional Heteroskedasticity)</b></a>
 
 A GARCH(1,1) models conditional variance $V_t$ as a combination of a constant, the size of the return shock in the previous period and the variance from the previous period, _that is:_
 
@@ -3061,7 +3104,7 @@ _Therefore_ we can use a GARCH(1,1) to approximate higher-order ARCH _(note that
 <br/>
 <b>Estimation via Maximum Likelihood of GARCH, ARCH</b>
 
-ARCH and GARCH models are estimated by a <b>maximum likelihood</b> function.
+[ARCH](#arch-model) and [GARCH](#garch-model) models are estimated by a <b>maximum likelihood</b> function.
 
 _Indeed,_ we start from the joint density of the observations, _i.e._ we write down, considering observations $\epsilon_1,\ldots,\epsilon_T$ and parameters to be estimated $\theta$:
 
@@ -3214,11 +3257,11 @@ _Note that_ the <a href="https://www.cboe.com/tradable-products/vix/" target="_b
 
 ---
 <br/>
-<b>VIX methodology</b>
+<a id="vix-methodology"><b>VIX methodology</b></a>
 
 _In particular,_ the VIX (methodology from <a href="https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf" target="_blank">Cboe</a>) summarizes the volatility implied by S&P 500 index options over the next 30 calendar days, expressed as an annualized percentage.
 
-_Starting from the previous notes_ on the risk-neutral expected quadratic variation of the forward price, Cboe selects eligible S&P 500 options with expiry around the 30-day target: one with near-term expiration and one with next-term expiration.
+_Starting from the previous notes_ on the [risk-neutral expected quadratic variation](#model-free-implied-volatility) of the forward price, Cboe selects eligible S&P 500 options with expiry around the 30-day target: one with near-term expiration and one with next-term expiration.
 
 _For each expiration,_ Cboe finds the strike $K^*$ such that the absolute difference between the call and put midpoint prices is smallest.
 
@@ -3326,7 +3369,7 @@ For equity index options, implied volatility is usually lowest for options that 
 
 ---
 <br/>
-<b>The Volatility Risk Premium</b>
+<a id="volatility-risk-premium"><b>The Volatility Risk Premium</b></a>
 
 The volatility risk premium arises from the fact that on average,<b> implied volatility (variance) exceeds realized volatility (variance)</b>.
 
@@ -3529,7 +3572,7 @@ The payoff at maturity of the individual options included in the replication por
 ![Bias variance tradeoff](/images/notes/third-semester/variance-swaps.png)
 </div>
 
-_Also,_ note that a realized estimate of the <b>variance risk premium</b> of the swap can be calculated as:
+_Also,_ note that a realized estimate of the <b>[variance risk premium](#volatility-risk-premium)</b> of the swap can be calculated as:
 
 $$
 VRP_{t,T} = RV_{t,T} - SW_{t,T}
@@ -3557,7 +3600,7 @@ We now understand if it is possible to improve returns by timing option and vola
 - Given the [mean-reverting nature of volatility](#volatility-mean-reversion), is buying options/volatility when volatility is low and selling them when volatility is high a good idea?
 - Do option returns depend on options’ time to expiration?
 
-[Ziegler and Ziemba](#option-returns-and-moneyness) in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider the profitability of option selling for different initial levels of volatility, proxied by the VIX index. They show that, for calls, option selling is more profitable at low volatility than at high volatility. _On the other hand,_ selling puts at high volatility levels is profitable but risky. _Also,_ at high volatility levels, option selling is quite attractive.
+[Ziegler and Ziemba](#option-returns-and-moneyness) in their 2015 paper <a href="https://doi.org/10.1142/9789814566926_0021" target="_blank">"Returns from Investing in S&amp;P500 Futures Options, 1985–2010"</a> consider the profitability of option selling for different initial levels of volatility, proxied by the [VIX index](#vix-methodology). They show that, for calls, option selling is more profitable at low volatility than at high volatility. _On the other hand,_ selling puts at high volatility levels is profitable but risky. _Also,_ at high volatility levels, option selling is quite attractive.
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/third-semester/option-timing-vol.png)
 </div>
@@ -3588,7 +3631,7 @@ _Finally,_ we spend some time investigating expected returns in the [cross-secti
 
 ---
 <br/>
-<b>Cross-sectional return: Historical vs Implied Volatility</b>
+<a id="historical-vs-implied-volatility"><b>Cross-sectional return: Historical vs Implied Volatility</b></a>
 
 Goyal and Saretto in their 2009 paper <a href="https://doi.org/10.1016/j.jfineco.2009.01.001" target="_blank">"Cross-section of Option Returns and Volatility"</a> sort stocks based on the difference between historical volatility _(standard deviation of daily realized stock returns during 12 months)_ and implied volatility _(average of the implied volatilities of calls and puts closest to ATM and one month to maturity)_.
 
@@ -3628,7 +3671,7 @@ But they have very similar dynamics:
 ![Bias variance tradeoff](/images/notes/third-semester/idio-var-2.png)
 </div>
 
-_Again,_ recall that a variance swap pays the difference between realized variance and a fixed agreed level, so going long on index variance swaps provides protection against the underlying volatility.
+_Again,_ recall that a [variance swap](#variance-swaps) pays the difference between realized variance and a fixed agreed level, so going long on index variance swaps provides protection against the underlying volatility.
 
 To understand this, consider a setting where stock returns are driven by <b>common factors</b> and an <b>idiosyncratic component</b>. Therefore, we have:
 - stock return = systematic factor returns + idiosyncratic return
@@ -3662,7 +3705,7 @@ So stock options become cheap if we account for their exposure to systematic var
 
 <b>Other sources of abnormal returns using sorted portfolios</b>
 
-_In addition_ to the results of Goyal and Saretto (2009) in <a href="https://doi.org/10.1016/j.jfineco.2009.01.001" target="_blank">"Cross-section of Option Returns and Volatility"</a>, which show that portfolios sorted on the difference between historical and implied volatility earn returns, several similar portfolio sorts earn similar returns.
+_In addition_ to the [results of Goyal and Saretto (2009)](#historical-vs-implied-volatility) in <a href="https://doi.org/10.1016/j.jfineco.2009.01.001" target="_blank">"Cross-section of Option Returns and Volatility"</a>, which show that portfolios sorted on the difference between historical and implied volatility earn returns, several similar portfolio sorts earn similar returns.
 
 The table below reports monthly returns on equally weighted long-short sort portfolios _(the universe is S&P 100 and Nasdaq 100 index members at the time of portfolio construction):_
 
@@ -3671,7 +3714,7 @@ The table below reports monthly returns on equally weighted long-short sort port
 </div>
 
 _However,_ notice that if we estimate time-series regressions of the long-short sort portfolios on:
-- market, size, value, and momentum factors (FF4)
+- market, size, value, and momentum factors ([FF4](#performance-measurement))
 - systematic variance risk factors (_i.e., S&P 500 and Nasdaq index variance swap returns, VRP)_
 - idiosyncratic variance risk factors _(S&P and Nasdaq CIVR factors)_
 
@@ -3707,15 +3750,11 @@ _So_ we can obtain the <b>equilibrium variance risk premia</b> by solving market
 - have larger idiosyncratic variance risk
 - have larger option supply from end users.
 
-_Note that_ all three of these predictors are in the data, so this can be seen by estimating Fama-MacBeth regressions _(see <a href="https://doi.org/10.1086/260061" target="_blank">"Risk, Return, and Equilibrium: Empirical Tests"</a>)_ of variance swap returns on the following risk factors:
+_Note that_ all three of these predictors are in the data, so this can be seen by estimating [Fama-MacBeth regressions](#fama-macbeth) _(see <a href="https://doi.org/10.1086/260061" target="_blank">"Risk, Return, and Equilibrium: Empirical Tests"</a>)_ of variance swap returns on the following risk factors:
 - market, size, value, momentum factors
 - variance risk factor
 - stock's truly idiosyncratic variance risk _(time-series variance of residuals from regression of variance swap returns on FF4 and variance risk factor)_
 - proxies for supply pressure
-
-<div align = "center">
-![Bias variance tradeoff](/images/notes/third-semester/option-supply.png)
-</div>
 
 ---
 <br/>
