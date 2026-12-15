@@ -6,7 +6,7 @@ export function characterCount(value: string) {
 }
 
 export function normalizeName(value: string) {
-  return value.normalize('NFKC').trim().toLowerCase()
+  return value.normalize('NFKC').trim()
 }
 
 export function nameError(value: string): string | null {

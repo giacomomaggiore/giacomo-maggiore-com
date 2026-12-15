@@ -80,7 +80,7 @@ function Composer({ pageKey, parentId, label, name, onNameChange, disabled, onPo
       <div className="flex items-center rounded border border-neutral-300 py-2 dark:border-neutral-700">
         <div className="flex min-w-0 flex-1 items-center">
           <input type="text" aria-label="Display name" placeholder="Name" value={name}
-            onChange={event => onNameChange(event.target.value.normalize('NFKC').toLowerCase())} disabled={disabled || posting}
+            onChange={event => onNameChange(event.target.value)} disabled={disabled || posting}
             className="w-1/4 min-w-0 border-0 border-r border-neutral-300 bg-transparent px-2 py-0 outline-offset-2 focus-visible:outline dark:border-neutral-700" />
           <textarea ref={bodyRef} aria-label={label || 'Add a comment'} placeholder="Add a comment…" rows={1} value={body}
             onChange={event => setBody(event.target.value)} disabled={disabled || posting}
@@ -98,7 +98,7 @@ function Composer({ pageKey, parentId, label, name, onNameChange, disabled, onPo
 
 function CommentView({ comment, onReply }: { comment: Comment; onReply?: () => void }) {
   return <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
-    <div className="min-w-0 grow basis-32 text-sm [overflow-wrap:anywhere]">
+    <div className="min-w-0 grow basis-32 [overflow-wrap:anywhere]">
       {comment.deletedAt
         ? <span className="text-neutral-500">Deleted comment</span>
         : <><strong className="font-bold">{comment.displayName}{comment.isVerified && <svg role="img" aria-label="Verified comment" viewBox="0 0 16 16" className="ml-1 inline h-3 w-3 align-[-0.125em]">
@@ -187,11 +187,11 @@ export function Comments({ pageKey }: { pageKey: string }) {
       {state === 'ready' && !thread.comments.length && 'No comments yet.'}
       {loadError}
     </div>
-    {state === 'ready' && <div className="mt-2">
-      {thread.comments.map(comment => <div key={comment.id}>
+    {state === 'ready' && <div className="mt-2 space-y-4">
+      {thread.comments.map(comment => <div key={comment.id} className="flex flex-col gap-3">
         <CommentView comment={comment} onReply={submitting ? undefined : () => setActiveReply(activeReply === comment.id ? null : comment.id)} />
         {activeReply === comment.id && <div className="ml-4"><Composer pageKey={pageKey} parentId={comment.id} label={`Replying to ${comment.deletedAt ? 'a deleted comment' : comment.displayName}`} name={name} onNameChange={setName} disabled={submitting} onPosted={posted} onBusyChange={setSubmitting} /></div>}
-        <div className="ml-4">
+        <div className="ml-4 space-y-3 empty:hidden">
           {thread.replies[comment.id]?.comments.map(reply => <CommentView key={reply.id} comment={reply} />)}
           {thread.replies[comment.id]?.nextCursor && <button type="button" className={buttonStyle} disabled={loadingMore} onClick={() => more(comment.id)}>Load more replies</button>}
         </div>

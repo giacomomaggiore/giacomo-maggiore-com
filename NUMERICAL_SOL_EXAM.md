@@ -316,49 +316,227 @@ Use the exact $I$ in every squared error. The empirical calculation is $\widehat
 
 #### W3.4 — Test radial integrability and calculate a reference integral (HS24 Q2a)
 
-Write $f_s(x,y)=(x^2+y^2)^{s/2}=r^s$. Outside a quarter disk near the origin the integrand is bounded. Within it, the $p$th-power integral is a positive constant times $\int_0^\delta r^{sp+1}dr$, finite iff $sp>-2$, or $s>-2/p$. At $sp=-2$ it diverges logarithmically. A reference value for quadrature follows by splitting the unit square at its diagonal, setting $y=xt$ on the half $0\le y\le x\le1$, and integrating $x$ first:
+**Exercise task.** On the unit square $D=[0,1]^2$, consider
+
+$$
+f_s(x,y)=(x^2+y^2)^{s/2},\qquad I_s=\int_D f_s(x,y)\,dx\,dy.
+$$
+
+Determine for which $s$ the function belongs to $L^p(D)$, where $p\ge1$, and obtain a one-dimensional expression for $I_s$ that can serve as a numerical reference. The only possible singularity is at the origin; its value at that single point does not change the integral.
+
+1. **Isolate the origin.** Put $r=\sqrt{x^2+y^2}$, so $|f_s|^p=r^{sp}$. Outside a quarter disk of radius $\delta\le1$, $r$ is bounded away from zero and the integrand is bounded.
+2. **Use polar coordinates near zero.** Since $dx\,dy=r\,dr\,d\theta$, the contribution of that quarter disk is
+
+   $$
+   \int_0^{\pi/2}\int_0^\delta r^{sp}\,r\,dr\,d\theta
+   =\frac{\pi}{2}\int_0^\delta r^{sp+1}\,dr.
+   $$
+
+   The integral $\int_0^\delta r^a\,dr$ is finite exactly when $a>-1$. Therefore
+
+   $$
+   f_s\in L^p(D)\quad\Longleftrightarrow\quad sp>-2
+   \quad\Longleftrightarrow\quad s>-\frac2p.
+   $$
+
+   At $sp=-2$ the integrand is $r^{-1}$ and the divergence is logarithmic; below that threshold it diverges as a power. In particular, $I_s<\infty$ exactly when $s>-2$, while $f_s\in L^2(D)$ exactly when $s>-1$.
+3. **Reduce the integral on the square.** For $s>-2$, symmetry across $x=y$ gives twice the integral over $0\le y\le x\le1$. Set $y=xt$, where $0\le t\le1$ and $dy=x\,dt$. Thus
 
 $$
 I_s=2\int_0^1\int_0^1 x^{s+1}(1+t^2)^{s/2}\,dt\,dx
 =\frac{2}{s+2}\int_0^1(1+t^2)^{s/2}dt.
 $$
 
-The polar area element supplies the extra factor $r$: for a quarter disk, the angle integral gives $\pi/2$. This is why the power threshold is $sp>-2$, not $sp>-1$. Use polar coordinates only near zero for the integrability test; the square is **not** a quarter disk and its outer radial bound depends on the angle. For the exact-reference reduction above, $dy=x\,dt$ supplies a different Jacobian; forgetting it changes $2/(s+2)$ to the wrong factor. In both derivations, changing the integrand at the single point $(0,0)$ leaves the integral unchanged; do not evaluate a negative power at that point in the rectangle rule.
+Here $\int_0^1x^{s+1}dx=1/(s+2)$; the remaining smooth integral can be evaluated accurately with one-dimensional quadrature. The extra factor $r$ in polar coordinates and the factor $x$ in $dy=x\,dt$ are different Jacobians and both are essential. The whole square is **not** a quarter disk: its outer polar radius depends on the angle.
 
 #### W3.5 — Implement radial right rectangles and derive their rates (HS24 Q2b)
 
-Let $h=1/n$. Sample the upper-right point $(ih,jh)$ of every cell, sum the values, and multiply by $h^2$. Because the grid is uniform this is the mean of the $n^2$ values. For a hand check at $n=2$, the four radii are $1/\sqrt2,\sqrt5/2,\sqrt5/2,\sqrt2$, so the quadrature gives $[(1/\sqrt2)^s+2(\sqrt5/2)^s+(\sqrt2)^s]/4$. This tests both the endpoint convention and the area factor. The two negative powers decrease in each coordinate, so the right rule underestimates cell by cell.
+**Exercise task.** Approximate $I_s$ for $s=-1/2$ and $s=-3/2$ using the two-dimensional right rectangle rule. Plot the errors for increasing grid sizes and explain the observed convergence rates.
 
-**Show the split explicitly.** On the first cell, substituting $(x,y)=h(u,v)$ makes the error $h^{s+2}[I_s-(\sqrt2)^s]$, strictly positive for $-2<s<0$. Farther out, $|\nabla r^s|=|s|r^{s-1}$, so the mean-value bound gives cell oscillation at most $C h r^{s-1}$. Multiply by area $h^2$, sum where radii are comparable within each cell, then use polar area to obtain $Ch\int_{ch}^{\sqrt2}r^sdr$. The integral is bounded for $s=-1/2$ and grows like $h^{-1/2}$ for $s=-3/2$. For the first-order lower bound, choose cells in an interior square such as $[1/4,3/4]^2$: there $-\partial_x f_s$ is bounded below by a positive constant, so each cell contributes at least a constant times $\int_{\rm cell}(x_{\rm right}-x)\,dx\,dy=h^3/2$. There are order $h^{-2}$ such cells. Monotonicity ensures the errors do not cancel. This step distinguishes an upper bound from a matching order.
+1. **Construct the rule.** Divide each side into $n$ intervals of length $h=1/n$. For each cell $[(i-1)h,ih]\times[(j-1)h,jh]$, evaluate at its upper-right corner $(ih,jh)$ and multiply by its area $h^2$:
 
-For the exam, run $n=64,128,256,512$, with a separate log–log plot for each $s$. Report the positive exponents $\rho_{-1/2}\approx1$ and $\rho_{-3/2}\approx1/2$ from the **negative** slopes against $n$. The theoretical difference is that the gradient singularity is integrable in the first case, whereas the first few cells already contribute order $h^{1/2}$ in the second. At the transition $s=-1$ the upper bound has a logarithm; neither exam asks you to fit that case.
+   $$
+   R_n(s)=h^2\sum_{i=1}^n\sum_{j=1}^n f_s(ih,jh)
+   =\frac1{n^2}\sum_{i=1}^n\sum_{j=1}^n f_s(i/n,j/n).
+   $$
+
+   This is the mean of the $n^2$ values. No sample is at the origin, so no negative power is evaluated there. At $n=2$, the four radii are $1/\sqrt2,\sqrt5/2,\sqrt5/2,\sqrt2$, giving
+
+   $$
+   R_2(s)=\frac{(1/\sqrt2)^s+2(\sqrt5/2)^s+(\sqrt2)^s}{4}.
+   $$
+
+2. **Determine the sign of the error.** For $s<0$, $f_s$ decreases as either coordinate increases. Hence its upper-right value is at most its value elsewhere in the cell, so $R_n(s)\le I_s$ and cell errors cannot cancel.
+3. **Separate the singular cell.** On $[0,h]^2$, substitute $(x,y)=h(u,v)$. The cell integral is $h^{s+2}I_s$, while its rectangle contribution is $h^{s+2}(\sqrt2)^s$. Its error is therefore
+
+   $$
+   E_{\mathrm{first}}=h^{s+2}\left[I_s-(\sqrt2)^s\right]>0
+   \qquad(-2<s<0).
+   $$
+
+   The coefficient is positive because the integrand is strictly larger than its corner value on the cell interior. For $s=-3/2$, this single cell already gives a lower bound proportional to $h^{1/2}$.
+4. **Bound the remaining cells.** Away from the first cell, $|\nabla f_s|=|s|r^{s-1}$. Radii within each remaining cell are comparable, so its oscillation is at most $Ch r^{s-1}$. Multiplying by the cell area and summing gives, for constants independent of $h$,
+
+   $$
+   0\le I_s-R_n(s)\le C h^{s+2}+Ch\int_{ch}^{\sqrt2}r^s\,dr.
+   $$
+
+   The second term uses the polar area factor $r$. For $s=-1/2$, the integral stays bounded, giving an $O(h)$ total error. For $s=-3/2$, it is $O(h^{-1/2})$, giving an $O(h^{1/2})$ total error.
+5. **Match the upper bounds.** For $s=-1/2$, take the cells wholly inside $[1/4,3/4]^2$. There $-\partial_x f_s$ is bounded below by a positive constant. Each cell contributes at least a constant times $\int_{\rm cell}(x_{\rm right}-x)\,dx\,dy=h^3/2$, and there are order $h^{-2}$ such cells. Thus the error is also at least a constant times $h$. For $s=-3/2$, the first-cell lower bound already matches the upper bound. Consequently,
+
+   $$
+   I_{-1/2}-R_n(-1/2)=\Theta(n^{-1}),\qquad
+   I_{-3/2}-R_n(-3/2)=\Theta(n^{-1/2}).
+   $$
+
+6. **Measure the rates.** Use $n=64,128,256,512$, compute $|I_s-R_n(s)|$ using the reference from W3.4, and make a separate log–log plot for each $s$. If the slope against $n$ is $m$, report the positive exponent $\rho=-m$: the expected values are approximately $1$ and $1/2$, respectively. The weaker singularity has an integrable gradient; the stronger one is dominated in order by cells near the origin. At $s=-1$ the upper bound contains a logarithm; neither exam asks for a fit there.
 
 #### W3.6 — Radial Monte Carlo: prove MSE and check the weaker condition (HS24 Q2c–d)
 
-1. **(c) Connect samples to the integral.** For independent uniforms $U,V$, the joint density equals one on the square, so $\mathbb E[f_s(U,V)]=I_s$. Because $f_s^2=f_{2s}$, the second moment is $I_{2s}$ when $s>-1$. W3.1 then gives MSE $(I_{2s}-I_s^2)/n$, and dividing that by $\varepsilon^2$ gives the Chebyshev bound.
-2. **(d) Explain why $s>-1$ is not necessary.** The strong law needs $s>-2$ for a finite absolute mean, not $s>-1$. At $s=-3/2$ the MSE is infinite for every finite sample size by the same positivity argument as W3.3, yet the estimator converges almost surely and in probability. For $s\le-2$, there is no finite integral $I_s$ to estimate with this argument.
+**Exercise task.** Approximate $I_s$ with independent uniform points in the square. For part (c), prove the MSE formula and convergence in probability when the second moment is finite. For part (d), decide whether that second-moment condition is necessary for convergence in probability.
+
+1. **Define the estimator.** Let $(U_k,V_k)$ be independent uniform points on $D$ and set
+
+   $$
+   Y_k=f_s(U_k,V_k),\qquad \widehat I_n=\frac1n\sum_{k=1}^nY_k.
+   $$
+
+   Their joint density is one on the unit square. If $s>-2$, W3.4 gives a finite mean and $\mathbb E[Y_k]=I_s$, so $\widehat I_n$ is unbiased.
+2. **(c) Compute the MSE.** Since $Y_k^2=f_{2s}(U_k,V_k)$, its second moment is $I_{2s}$, finite exactly when $2s>-2$, or $s>-1$. Independence then makes the cross terms vanish as in W3.1:
+
+   $$
+   \mathbb E[(\widehat I_n-I_s)^2]
+   =\frac{\operatorname{Var}(Y_1)}n
+   =\frac{I_{2s}-I_s^2}{n}.
+   $$
+
+   For every $\varepsilon>0$, Chebyshev's inequality therefore gives
+
+   $$
+   \mathbb P(|\widehat I_n-I_s|>\varepsilon)
+   \le\frac{I_{2s}-I_s^2}{n\varepsilon^2}\longrightarrow0.
+   $$
+
+3. **(d) Weaken the assumption.** A finite second moment is sufficient for this MSE proof, but not necessary for convergence in probability. When $s>-2$, the nonnegative $Y_k$ have finite mean, so the strong law gives $\widehat I_n\to I_s$ almost surely and hence in probability, even when $-2<s\le-1$.
+4. **Check the stronger singularity.** At $s=-3/2$, the mean is finite but $\mathbb E[Y_1^2]=I_{-3}=\infty$. Because $\widehat I_n\ge Y_1/n$, its second moment is infinite for every finite $n$, and so is its MSE about the finite $I_s$. This does not contradict convergence in probability: rare large errors can make the MSE infinite. For $s\le-2$, $I_s$ itself is infinite, so there is no finite target for this argument.
 
 #### W3.7 — Run and compare the radial Monte Carlo experiments (HS24 Q2e)
 
-For $s=-1/2$ the second moment is $I_{-1}$; for $s=-3/2$ the second moment would be $I_{-3}=\infty$. Since the observations are nonnegative, the argument from the 1D example also gives infinite MSE at every finite sample size in the latter case. Plot each repetition's estimate against the sample-size exponent and draw a horizontal line at $I_s$; do not average the five traces if the exercise asks to show repetition-to-repetition variability. Use independent rows of draws for the five repetitions; reusing prefixes *within* each row is fine unless the template explicitly asks for independent samples at each size.
+**Exercise task.** Use Monte Carlo to approximate the radial integrals $I_s$ from W3.4 for $s=-1/2$ and $s=-3/2$. For each exponent, compare five independent repetitions at increasing sample sizes and explain how the singularity affects the results.
 
-**Explain the simulated behavior.** For small $\delta$ the chance of drawing within distance $\delta$ of the origin is $\pi\delta^2/4$. At distance $r=0.01$, the stronger singularity contributes $r^{-3/2}=1000$, while the weaker one contributes only $r^{-1/2}=10$. This is why the stronger case is usually more erratic. Report what the five runs show; five traces do not establish an exact stochastic rate.
+1. **Generate one estimate.** Draw independent points $(U_k,V_k)$ uniformly from $[0,1]^2$ and average the function values:
+
+   $$
+   \widehat I_n^{(s)}=\frac1n\sum_{k=1}^n(U_k^2+V_k^2)^{s/2}.
+   $$
+
+   The square has area one, so no additional volume factor is needed. The target $I_s$ is finite for both exponents, and the one-dimensional formula in W3.4 provides its reference value.
+2. **Repeat and plot.** For each required sample size, calculate five estimates from independent repetitions. Plot the five estimates separately against the sample-size exponent $i=\log_{10}n$ and add a horizontal line at $I_s$. Use a separate plot for each $s$. Within a repetition, cumulative sums may reuse earlier samples at larger $n$ unless the template requires independent samples at every size; the five repetitions themselves must remain independent. Do not average the five traces when the aim is to display their variability.
+3. **Compare the moments.** By W3.4, the second moment of one observation is $I_{2s}$. Thus
+
+   $$
+   s=-\tfrac12:\quad \mathbb E[Y^2]=I_{-1}<\infty,
+   \qquad
+   s=-\tfrac32:\quad \mathbb E[Y^2]=I_{-3}=\infty.
+   $$
+
+   For $s=-1/2$, the MSE formula in W3.6 gives an RMSE proportional to $n^{-1/2}$. For $s=-3/2$, the MSE is infinite for every finite $n$: the nonnegative sample mean is at least $Y_1/n$. Nevertheless, both estimators converge almost surely because both means are finite.
+4. **Interpret large excursions.** For $0<\delta\le1$, the probability that a uniform point lies within distance $\delta$ of the origin is the area of a quarter disk, $\pi\delta^2/4$. Such a draw is rare, but at $r=0.01$ its contribution is $r^{-1/2}=10$ in the first experiment and $r^{-3/2}=1000$ in the second. A single large value can visibly move the second sample mean; its contribution to an $n$-point average is $1000/n$. This explains why the stronger singularity is often more erratic, even though both sample means converge. Describe the observed traces rather than claiming an exact stochastic rate from only five runs.
 
 #### W3.8 — Find the exact union area (25/26 Q2a)
 
-**Geometry recipe.** Write both inequalities inside the unit square: $(x-1/2)^2+y^2\le1/4$ and $x^2+(y-1/2)^2\le1/4$. On both circles the equalities reduce to $x^2+y^2=x=y$, giving the chord endpoints. From either center, the two endpoint radius vectors are perpendicular. Use sector minus triangle, $r^2(\theta-\sin\theta)/2$, for **one** segment, then double to get the overlap. Since the first disk has $x\ge0$ and the second has $y\ge0$, their full lens lives in the first quadrant and neither upper edge of the square clips it. The union must be bigger than one half disk and smaller than the sum of two half disks; $\pi/8+1/4\approx0.6427$ passes that check.
+**Exercise task.** Let $A$ and $B$ be the portions inside $D=[0,1]^2$ of the disks
 
-Numerically, one segment is $\pi/16-1/8$, the lens is $\pi/8-1/4$, and each clipped half disk has area $\pi/8$. Inclusion–exclusion subtracts the lens once: $I=2(\pi/8)-(\pi/8-1/4)=\pi/8+1/4$.
+$$
+(x-\tfrac12)^2+y^2\le\tfrac14,
+\qquad
+x^2+(y-\tfrac12)^2\le\tfrac14,
+$$
+
+respectively. Find the exact integral of $\mathbf1_{A\cup B}$ over $D$, which is the area of the union.
+
+1. **Identify each shape.** Both disks have radius $r=1/2$; their centers are $(1/2,0)$ and $(0,1/2)$. The square contains the upper half of the first disk and the right half of the second. Each clipped disk therefore has area
+
+   $$
+   |A|=|B|=\tfrac12\pi r^2=\frac\pi8.
+   $$
+
+2. **Find the overlap endpoints.** Expanding the circle boundaries gives $x^2+y^2=x$ and $x^2+y^2=y$. Their intersections satisfy $x=y$ and $2x^2=x$, so the endpoints are $(0,0)$ and $(1/2,1/2)$. The whole overlap lies in the square: the first disk has $0\le x\le1$, the second has $0\le y\le1$, and both require nonnegative coordinates in their intersection.
+3. **Calculate the overlap.** From the center $(1/2,0)$, the endpoint vectors are $(-1/2,0)$ and $(0,1/2)$, which are perpendicular. The corresponding sector has angle $\pi/2$ and area $\pi r^2/4=\pi/16$. Subtract the right triangle of area $r^2/2=1/8$: one circular segment has area $\pi/16-1/8$. The overlap consists of two such segments, so
+
+   $$
+   |A\cap B|=2\left(\frac\pi{16}-\frac18\right)=\frac\pi8-\frac14.
+   $$
+
+4. **Apply inclusion–exclusion.** Adding $|A|$ and $|B|$ counts the overlap twice, so subtract it once:
+
+   $$
+   I=\int_D\mathbf1_{A\cup B}\,dx\,dy
+   =|A|+|B|-|A\cap B|
+   =\frac\pi8+\frac14\approx0.6427.
+   $$
+
+   As a check, this is greater than either half-disk area $\pi/8$ and less than their sum $\pi/4$.
 
 #### W3.9 — Approximate the union with rectangles (25/26 Q2b)
 
-Count right-endpoint grid points satisfying either disk inequality, then divide by $n^2$. As a hand check, at $n=2$ only $(1/2,1/2)$ is a hit, giving $R_2=1/4$; it belongs to both disks but is counted once. Cells that never meet the boundary have a constant indicator, so their contribution is exact. To bound the remaining count, divide each arc into pieces of length at most $h$; each piece has diameter at most $h$ and meets only a bounded number of cells. Thus $O(1/h)$ cells can each contribute at most $h^2$, giving error $O(h)$. Actual slopes from four grids can fluctuate due to alignment and cancellation. With $K=n^2$ evaluations, $O(n^{-1})$ is $O(K^{-1/2})$, not $O(K^{-1})$.
+**Exercise task.** Approximate the union area $I$ from W3.8 with the two-dimensional right rectangle rule, and explain how the error depends on the grid size.
+
+1. **Turn geometry into function values.** Define $g(x,y)=\mathbf1_{A\cup B}(x,y)$: it is $1$ if either disk inequality holds and $0$ otherwise. A point in both disks is still a single hit, not two hits.
+2. **Apply the rule.** Split the unit square into $n^2$ cells of side $h=1/n$. Evaluate $g$ at each upper-right corner and multiply by cell area:
+
+   $$
+   R_n=\frac1{n^2}\sum_{i=1}^n\sum_{j=1}^n g(i/n,j/n)
+   =\frac{\text{number of grid-point hits}}{n^2}.
+   $$
+
+   For $n=2$, the four sample points are $(1/2,1/2)$, $(1/2,1)$, $(1,1/2)$ and $(1,1)$. Only the first is a hit; it lies in both disks, but is counted once. Thus $R_2=1/4$.
+3. **Identify cells with error.** A cell on which $g$ is constant is integrated exactly: both its integral and its rectangle contribution are either $0$ or $h^2$. Only cells meeting the union boundary can have a nonzero error, and each such cell contributes at most $h^2$ in absolute error.
+4. **Count the boundary cells.** The boundary consists of finitely many circle arcs of finite total length. Divide the arcs into pieces of length at most $h$: there are $O(1/h)$ pieces. Each piece has diameter at most $h$ and can meet only a bounded number of grid cells. Therefore at most $O(1/h)$ cells can contribute, giving
+
+   $$
+   |I-R_n|\le O(1/h)\cdot h^2=O(h)=O(n^{-1}).
+   $$
+
+   This is an upper bound, not a guarantee that every finite-grid slope is exactly $-1$: boundary alignment and cancellation can change the observed error. The indicator jumps at the boundary, so the global Hölder error bound does not apply directly.
+5. **Distinguish grid size from cost.** The rule uses $K=n^2$ function evaluations. In terms of $K$, the same bound is $O(K^{-1/2})$, not $O(K^{-1})$.
 
 #### W3.10 — Approximate the union with Bernoulli Monte Carlo (25/26 Q2c–e)
 
-1. **(c) Prove unbiasedness.** For one uniform square draw the hit variable $Y$ is one with probability $I$ (area divided by one) and zero otherwise. Thus $\mathbb E Y=I$ and $\mathbb E\hat I_n=I$.
-2. **(d) Compute MSE and prove consistency.** Since $Y^2=Y$, $\operatorname{Var}(Y)=I-I^2$. The total $H$ of independent hits is binomial with parameters $n,I$; equivalently, the sample mean has MSE $I(1-I)/n$ and Chebyshev gives convergence in probability. Here $I(1-I)=3/16+\pi/16-\pi^2/64\approx0.2296$, so an approximate sampling RMSE at $n=10^4$ is $0.00479$.
-3. **(e) Implement and plot.** Use `A | B` and count each overlapping point once. For $i=2,\ldots,7$, take $n=10^i$ and plot five estimates against $i$ with a horizontal reference line at $I$. Keep the estimate itself on the vertical axis, not its logarithm or its error.
+**Exercise task.** Estimate the union area $I$ by sampling uniformly in the unit square. Prove that the estimator is unbiased and converges in probability, calculate its MSE, and compare five simulated repetitions at increasing sample sizes.
+
+1. **(c) Define a hit and its distribution.** Draw independent uniform points $(U_k,V_k)$ in $D$ and let
+
+   $$
+   Y_k=\mathbf1_{A\cup B}(U_k,V_k),\qquad
+   \widehat I_n=\frac1n\sum_{k=1}^nY_k.
+   $$
+
+   Since $D$ has area one, $\mathbb P(Y_k=1)=|A\cup B|=I$ and $\mathbb P(Y_k=0)=1-I$. Thus $Y_k$ is Bernoulli with parameter $I$, and $\widehat I_n$ is the fraction of points that hit the union.
+2. **(c) Prove unbiasedness.** A hit contributes $1$ and a miss contributes $0$, so $\mathbb E[Y_k]=1\cdot I+0\cdot(1-I)=I$. Linearity then gives
+
+   $$
+   \mathbb E[\widehat I_n]=\frac1n\sum_{k=1}^n\mathbb E[Y_k]=I.
+   $$
+
+3. **(d) Calculate the MSE.** Because $Y_k$ is either $0$ or $1$, $Y_k^2=Y_k$ and $\operatorname{Var}(Y_k)=I-I^2=I(1-I)$. Independence makes the variance of the sum equal to the sum of the variances. Since the estimator is unbiased,
+
+   $$
+   \mathbb E[(\widehat I_n-I)^2]
+   =\operatorname{Var}(\widehat I_n)
+   =\frac{I(1-I)}{n}.
+   $$
+
+   Equivalently, the total number of hits is binomial with parameters $n$ and $I$. With $I=\pi/8+1/4$, the variance of one hit variable is $3/16+\pi/16-\pi^2/64\approx0.2296$. At $n=10^4$, the sampling RMSE is $\sqrt{0.2296/10^4}\approx0.00479$.
+4. **(d) Prove convergence.** For every $\varepsilon>0$, Chebyshev's inequality gives
+
+   $$
+   \mathbb P(|\widehat I_n-I|>\varepsilon)
+   \le\frac{I(1-I)}{n\varepsilon^2}\longrightarrow0.
+   $$
+
+   Hence $\widehat I_n$ converges to $I$ in probability. The independent, bounded observations also satisfy the strong law, giving almost-sure convergence.
+5. **(e) Implement and plot.** For each point evaluate the two disk inequalities and combine them with logical OR (`A | B`), so an overlap point is counted once. For $i=2,\ldots,7$, use $n=10^i$ points and plot five independent repetitions against $i$, together with a horizontal line at $I$. The vertical axis shows the estimates themselves, not their logarithms or absolute errors. Larger $n$ reduces the theoretical RMSE, but individual random estimates need not improve monotonically.
 
 #### W3.11 — Python implementations for the integration exercises
 
@@ -429,13 +607,64 @@ In a specific exam template, use `rec2d(n,s) = rect2d(n, lambda x,y: radial(x,y,
 2. **State the meaning of uniqueness.** Two solutions on the same stochastic basis, with the same initial condition and Brownian motion, coincide at **all** times on one probability-one event. This is not just equality in law at individual times.
 3. **Get the pathwise exponent.** Start from $\|X_t-X_s\|_p\le C|t-s|^{1/2}$. Raise to the $p$th power to obtain an increment bound with time exponent $p/2=1+(p/2-1)$. Kolmogorov divides the excess exponent $p/2-1$ by $p$; for example, $p=8$ gives every $\gamma<3/8$. To obtain all $\gamma<1/2$ even when the original initial condition has only the course-required moment, localize it as in T4. The endpoint $\gamma=1/2$ is not guaranteed: take $X=W$.
 
+**What the theorem says.** For the scalar equation
+
+$$
+X_t=X_0+\int_0^t\mu(s,X_s)\,ds+\int_0^t\sigma(s,X_s)\,dW_s,
+$$
+
+work on a filtered probability space carrying a Brownian motion $W$. Assume $\mu,\sigma:[0,T]\times\mathbb R\to\mathbb R$ are jointly measurable and, for constants $L,K$ independent of $t,x,y$,
+
+$$
+\begin{aligned}
+|\mu(t,x)-\mu(t,y)|+|\sigma(t,x)-\sigma(t,y)|&\le L|x-y|,\\
+|\mu(t,x)|+|\sigma(t,x)|&\le K(1+|x|).
+\end{aligned}
+$$
+
+If $X_0$ is $\mathcal F_0$-measurable and $\mathbb E|X_0|^p<\infty$ for the required $p\ge2$, there is a continuous adapted solution on $[0,T]$, and it is pathwise unique. Joint measurability makes the coefficient processes measurable; adaptedness ensures the diffusion is non-anticipating. Uniformity in time matters: a different bound at each fixed time need not control the entire interval. If $|\mu(t,0)|+|\sigma(t,0)|\le B$, the first inequality gives the second with $K$ large enough, so a separate growth calculation may be unnecessary.
+
+**From moments to one random path.** For $p>2$ the increment estimate becomes
+
+$$
+\mathbb E|X_t-X_s|^p\le C^p|t-s|^{1+(p/2-1)}.
+$$
+
+Kolmogorov's criterion therefore gives a modification whose paths are $\gamma$-Hölder for every $\gamma<\frac{p/2-1}{p}=\frac12-\frac1p$. Thus $p=8$ yields $\gamma<3/8$, not $\gamma<1/2$. A modification agrees with the continuous solution simultaneously in time almost surely, so this regularity transfers to the solution. The moment estimate controls an average over outcomes; the criterion turns that control into a finite, outcome-dependent Hölder constant on almost every path.
+
+If only a lower moment of $X_0$ is available, set $X_0^{(R)}=\max(-R,\min(X_0,R))$. Each clipped initial value has moments of every order. On $\{|X_0|\le R\}$, pathwise uniqueness identifies its solution with the original one for all times. Taking a countable sequence $R\uparrow\infty$ and moment orders $p\uparrow\infty$ gives every $\gamma<1/2$ almost surely. This localization does not assert higher moments for the original $X_0$. Brownian paths show why the endpoint cannot be added.
+
 #### W4.2 — Distinguish local uniqueness from global existence (HS23 Q3b; 25/26 Q3a)
+
+**Question (paraphrased).** For each choice of coefficients below, what can be concluded about uniqueness of a solution? Explain which hypotheses justify the conclusion and whether they also establish global existence.
+
+**Starting equations.** On $[0,T]$, with $X_0=\xi$ and the same Brownian motion $W$ throughout, the two examples are
+
+$$
+\begin{aligned}
+\text{HS23:}\qquad dX_t&=(1+X_t^2+|t|)\,dt+(X_t+t-1)\,dW_t,\\
+\text{25/26:}\qquad dX_t&=(1+X_t^3+e^{|t|})\,dt+e^{X_t+t}\,dW_t.
+\end{aligned}
+$$
 
 1. **HS23:** on $|x|\le R$, the derivative of the drift is $2x$, giving Lipschitz constant $2R$. The derivative of $x+t-1$ is $1$, so the diffusion is globally spatially Lipschitz and has uniform linear growth on $[0,T]$. The drift does not: at $t=0$, the ratio $(1+x^2)/(1+|x|)$ diverges.
 2. **25/26:** the derivatives are $3x^2$ and $e^{x+t}$, giving compact bounds $3R^2$ and $e^{R+T}$. Both derivatives are unbounded globally, and both coefficients fail the linear growth test as $x\to+\infty$ at fixed $t$.
 3. **Conclude exactly what was proved.** Local spatial Lipschitzness gives pathwise uniqueness while the solutions exist. A way to see why is to stop two solutions on exit from the same bounded interval and use the Lipschitz bound there to identify them up to that exit; then increase the interval. This gives at most one global solution, not a proof of global existence. Do not argue that the failure of a sufficient theorem proves either explosion or nonuniqueness.
 
+**Why derivative bounds work.** By the mean value theorem, if $|f'(x)|\le L_R$ on $[-R,R]$, then $|f(x)-f(y)|\le L_R|x-y|$ for all $x,y$ in that interval. The constant may depend on $R$ for a local theorem; a global Lipschitz constant must work for every $R$. For HS23 the diffusion also obeys $|x+t-1|\le |x|+T+1$, but a quadratic drift cannot be bounded by a constant times $1+|x|$ for all $x$. For 25/26, the cubic and exponential terms outgrow $1+|x|$ as $x\to+\infty$.
+
+**Why stopping is enough for uniqueness.** For two solutions driven by the same Brownian motion, let $\tau_R$ be the first time either leaves $[-R,R]$. Until $\tau_R$ both coefficients have the same finite Lipschitz bound, so the standard uniqueness estimate applied to the stopped processes gives equality up to $\tau_R$ almost surely. Increasing $R$ identifies the solutions up to their lifetimes. This controls disagreement, not the size of a solution: a local bound can deteriorate as $R$ grows, so it does not rule out a finite lifetime.
+
 #### W4.3 — Derive and verify Black–Scholes/GBM (HS23 Q3c)
+
+**Question (paraphrased).** Verify that the proposed exponential process solves the Black–Scholes SDE, and explain why it is the unique solution.
+
+**Starting equation and candidate.** For constants $\mu,\sigma$ and initial value $s_0$,
+
+$$
+dS_t=\mu S_t\,dt+\sigma S_t\,dW_t,\quad S_0=s_0;
+\qquad S_t=s_0\exp\!\left((\mu-\tfrac12\sigma^2)t+\sigma W_t\right).
+$$
 
 **Black–Scholes.** Drift and diffusion are linear. To verify $S_t=s_0\exp((\mu-\sigma^2/2)t+\sigma W_t)$ directly, apply Itô to $G(t,w)=s_0\exp((\mu-\sigma^2/2)t+\sigma w)$. The time derivative and half of the second $w$-derivative sum to $\mu G$; the first $w$-derivative is $\sigma G$. Also $G(0,0)=s_0$. Alternatively, for $s_0>0$, apply Itô to $\log S_t$ on its positive region and use the explicit candidate and uniqueness to justify positivity globally.
 
@@ -443,11 +672,47 @@ When verifying a candidate $G(t,W_t)$, list $G_t,G_w,G_{ww}$, then identify the 
 
 To **find** the exponential, you can start from $S_t=s_0e^{ct+\sigma W_t}$ with an unknown deterministic coefficient $c$. Itô produces drift $(c+\sigma^2/2)S_t$, so the equation forces $c=\mu-\sigma^2/2$. The resulting candidate is positive for $s_0>0$, avoiding any circular appeal to positivity before verifying a solution.
 
+**Write the full verification.** The equation is $dS_t=\mu S_t\,dt+\sigma S_t\,dW_t$, $S_0=s_0$. Since multiplication by a constant is globally Lipschitz and has linear growth, the global theorem applies for deterministic $s_0$. For the proposed $G$, calculate
+
+$$
+G_t=(\mu-\tfrac12\sigma^2)G,\qquad G_w=\sigma G,\qquad G_{ww}=\sigma^2G.
+$$
+
+Itô's formula uses the quadratic variation $d[W]_t=dt$, yielding
+
+$$
+dG(t,W_t)=\left(G_t+\tfrac12G_{ww}\right)dt+G_w\,dW_t
+=\mu G(t,W_t)\,dt+\sigma G(t,W_t)\,dW_t.
+$$
+
+Together with $G(0,0)=s_0$, this verifies the integral equation; pathwise uniqueness identifies the candidate with the solution. The correction $-\sigma^2/2$ offsets the positive second-derivative contribution. It is the difference between ordinary chain-rule intuition and Itô calculus, not an additional drift in the original SDE.
+
 #### W4.4 — Prove global well-posedness for the sinh SDE (HS24 Q3a; 25/26 Q3b)
+
+**Question (paraphrased).** Does the following SDE have a unique solution on $[0,T]$? Prove the conclusion using an appropriate existence and uniqueness theorem.
+
+**Starting equation.** For fixed $\alpha\in\mathbb R$ and deterministic $x_0\in\mathbb R$,
+
+$$
+dX_t=\frac{\alpha^2}{2}X_t\,dt+\alpha\sqrt{1+X_t^2}\,dW_t,\qquad X_0=x_0.
+$$
+
+The 25/26 problem takes $x_0=0$; HS24 allows any deterministic $x_0$.
 
 Check $\mu'(x)=\alpha^2/2$ and $\sigma'(x)=\alpha x/\sqrt{1+x^2}$. Since $|x|\le\sqrt{1+x^2}$, the diffusion derivative is bounded by $|\alpha|$. Both Lipschitz bounds are global, and $\mu(0)=0$, $\sigma(0)=\alpha$ give linear growth. The coefficients are continuous and time independent, and the deterministic initial condition has all moments, so the global theorem applies. When $\alpha=0$ the equation simply gives $X_t=X_0$; the theorem does not require nonzero noise.
 
+The mean value theorem gives $|\mu(x)-\mu(y)|\le\frac{\alpha^2}{2}|x-y|$ and $|\sigma(x)-\sigma(y)|\le|\alpha||x-y|$. In particular, the square root is not an obstacle: its derivative is bounded even though the coefficient itself is unbounded when $\alpha\ne0$. Using the values at zero gives $|\mu(x)|\le\frac{\alpha^2}{2}|x|$ and $|\sigma(x)|\le|\alpha|(1+|x|)$. These estimates verify global existence and pathwise uniqueness without first knowing a formula for $X$.
+
 #### W4.5 — Verify and discover the sinh solution (HS24 Q3b; 25/26 Q3c)
+
+**Question (paraphrased).** For the sinh SDE with $X_0=0$, verify that $X_t=\sinh(\alpha W_t)$ is a solution. How might this formula be discovered if it were not given?
+
+**Starting equation and candidate.**
+
+$$
+dX_t=\frac{\alpha^2}{2}X_t\,dt+\alpha\sqrt{1+X_t^2}\,dW_t,\quad X_0=0;
+\qquad X_t=\sinh(\alpha W_t).
+$$
 
 For $G(w)=\sinh(\alpha w)$, calculate $G'(w)=\alpha\cosh(\alpha w)$ and $G''(w)=\alpha^2\sinh(\alpha w)$. There is no explicit time dependence. Itô gives
 
@@ -465,7 +730,22 @@ $$
 
 Thus $F(X_t)=F(x_0)+\alpha W_t$, and applying $\sinh$ recovers the candidate. This is a way to find it when the question does not provide the formula.
 
+**Match each term.** Set $X_t=\sinh(\alpha W_t)$. The first term in the Itô formula above is $\frac12\alpha^2 X_t\,dt$. Because $\cosh(\alpha W_t)>0$, the identity $1+\sinh^2 z=\cosh^2 z$ gives $\cosh(\alpha W_t)=\sqrt{1+X_t^2}$, including when $\alpha<0$. Hence the stochastic term is exactly $\alpha\sqrt{1+X_t^2}\,dW_t$, with the sign of $\alpha$ retained. Finally $X_0=\sinh(0)=0$, and W4.4 supplies uniqueness.
+
+**Why the inverse transform was natural.** To make the diffusion constant, solve $F'(x)\sigma(x)=\alpha$: for $\alpha\ne0$ this gives $F'(x)=1/\sqrt{1+x^2}$, whose integral is $\operatorname{arsinh}x$. The same choice also works when $\alpha=0$. Itô then produces both $F'(X_t)\mu(X_t)$ and the curvature correction $\tfrac12F''(X_t)\sigma(X_t)^2$ in the drift. Their cancellation is a special feature of this model, not an automatic consequence of making the diffusion constant. The transformed equation is $dF(X_t)=\alpha\,dW_t$, so integrating and applying the inverse $\sinh$ explains the formula for any deterministic $x_0$.
+
 #### W4.6 — Run the coupled strong error experiment (HS23 Q3d; HS24 Q3c; 25/26 Q3d)
+
+**Question (paraphrased).** For each model below, approximate the solution with Euler–Maruyama at several step sizes, estimate its mean absolute terminal error using coupled Brownian paths, and compare the observed convergence rate with the theoretical strong rate.
+
+**Starting equations.** Use $T=1$ and the exact solutions from W4.3 and W4.5 as pathwise comparators:
+
+$$
+\begin{aligned}
+\text{HS23:}\qquad dS_t&=0.5S_t\,dt+0.75S_t\,dW_t, &S_0&=1,\\
+\text{HS24 and 25/26:}\qquad dX_t&=\frac{0.5^2}{2}X_t\,dt+0.5\sqrt{1+X_t^2}\,dW_t, &X_0&=0.
+\end{aligned}
+$$
 
 1. **Set model and grids.** Use $T=1$, $M=10^5$, and $N=10,20,40,80,160$. For HS23 set $(s_0,\mu,\sigma)=(1,0.5,0.75)$; for HS24 and 25/26 set $(x_0,\alpha)=(0,0.5)$.
 2. **Generate and couple the increments.** Draw $160$ independent increments per path with standard deviation $\sqrt{1/160}$. For step count $N$, aggregate blocks of size $160/N$ before stepping. Different paths are independent, but the five approximations of each path reuse the same increments.
@@ -482,80 +762,279 @@ Both coefficients use the **old** state. For GBM this update can be written $Y_{
 
 **Toy coupling check.** With four fine increments $(0.10,-0.04,0.03,-0.02)$ on $[0,1]$, the two coarse increments are $(0.06,0.01)$ and $W_T=0.07$ on both grids. In the GBM example, the first coarse update is $1[1+0.5(0.5)+0.75(0.06)]=1.295$. The second is $1.295[1+0.5(0.5)+0.75(0.01)]$, and the comparator is $\exp(0.5-0.75^2/2+0.75(0.07))$. Take the difference in absolute value *before* adding it to the running sum for the two-step grid.
 
+**What is being estimated.** For a fixed step size $h=1/N$, the target is
+
+$$
+e(h)=\mathbb E\bigl[|Y_N-X_T|\bigr],\qquad
+\widehat e_M(h)=\frac1M\sum_{i=1}^M|Y_N^{(i)}-X_T^{(i)}|.
+$$
+
+The expectation averages a *pathwise* difference: $Y_N^{(i)}$ and $X_T^{(i)}$ must use the same Brownian path. The sample average approximates this expectation; it is random and has Monte Carlo sampling error. Taking $|\frac1M\sum_i(Y_N^{(i)}-X_T^{(i)})|$ instead would allow positive and negative errors to cancel and estimates a different quantity.
+
+**Why the aggregation is correct.** Generate independent $Z_j^{(i)}\sim N(0,1)$ and set $\Delta W_j^{(160,i)}=Z_j^{(i)}/\sqrt{160}$. A sum of $q=160/N$ independent increments is Gaussian with mean zero and variance $q/160=h$. Disjoint sums within a level are independent, exactly as Brownian increments should be. Reusing those sums across levels couples the approximations; it does not make the independent paths $i$ dependent on one another. The sum of all $160$ fine increments supplies the same $W_T^{(i)}$ for the exact terminal value on every level.
+
+**How to read the slope.** If $e(h)\approx Ch^r$, then $\log e(h)\approx\log C+r\log h$. A straight-line fit with $x=\log h$ and $y=\log\widehat e_M(h)$ estimates $r$; halving $h$ would approximately multiply the error by $2^{-r}$. For these globally Lipschitz, time-independent models, the applicable Euler theorem gives $\|Y_N-X_T\|_2\le C h^{1/2}$, and Cauchy–Schwarz gives $e(h)\le\|Y_N-X_T\|_2$. This is an upper bound, not a proof that every fitted slope equals exactly $1/2$: special coefficients, finite grids and Monte Carlo noise can change the observed slope. Fitting against $\log N$ instead reverses the slope's sign because $h=1/N$.
+
+For the toy path, the second update is $Y_2=1.295(1.2575)=1.6284625$, while the exact value is $e^{0.27125}\approx1.3116$; this one path contributes approximately $0.3169$ to the two-step absolute-error sum. A single path or a two-step toy grid cannot establish a convergence rate; the full experiment averages independently generated paths at each prescribed level.
+
 #### W4.7 — Python implementations for the strong error experiments
 
+The following functions implement the two experiments in W4.6. They use the shared NumPy generator `rng` initialized in W1.
+
+1. **Generate the Brownian paths.** Draw `paths` independent paths on the finest grid with `160` increments of standard deviation $\sqrt{1/160}$.
+2. **Couple the grids.** For each `N`, sum consecutive fine increments in blocks of size `160/N`. Summing all fine increments also gives the terminal Brownian value `WT` for the exact solution.
+3. **Apply Euler–Maruyama.** Start every grid at `x0` and update all paths together. Both the drift and diffusion use the old value of `Y`.
+4. **Calculate the errors.** Average the absolute terminal differences over the paths for each grid.
+
 ```python
-def em_strong(drift, diffusion, x0, exact_terminal, paths=100_000, batch=4_000):
-    counts = 10 * 2**np.arange(5)
-    steps = 1 / counts
-    finest = counts[-1]
-    errors = np.zeros(len(counts))
-    for start in range(0, paths, batch):
-        m = min(batch, paths - start)
-        fine = rng.normal(scale=np.sqrt(1 / finest), size=(m, finest))
-        exact = exact_terminal(fine.sum(axis=1))
-        for j, (n, h) in enumerate(zip(counts, steps)):
-            increments = fine.reshape(m, n, finest // n).sum(axis=2)
-            y = np.full(m, x0, dtype=float)
-            for dw in increments.T:
-                y += h*drift(y) + diffusion(y)*dw
-            errors[j] += np.abs(y - exact).sum()
-    return steps, errors / paths
-
-
 def gbm_error(paths=100_000):
+    T = 1.0
+    x0 = 1.0
     mu, sigma = 0.5, 0.75
-    return em_strong(lambda x: mu*x, lambda x: sigma*x, 1,
-                     lambda w: np.exp(mu - sigma*sigma/2 + sigma*w), paths)
+    Ns = np.array([10, 20, 40, 80, 160])
+    hs = T / Ns
+    N_fine = Ns[-1]
+    errors = []
 
+    dW_fine = np.sqrt(T / N_fine)*rng.standard_normal((paths, N_fine))
 
-def sinh_error(paths=100_000):
-    alpha = 0.5
-    return em_strong(lambda x: alpha*alpha*x/2,
-                     lambda x: alpha*np.sqrt(1 + x*x), 0,
-                     lambda w: np.sinh(alpha*w), paths)
+    # exact solution using the same Brownian paths
+    WT = np.sum(dW_fine, axis=1)
+    X_exact = x0*np.exp((mu - 0.5*sigma**2)*T + sigma*WT)
+
+    for N, h in zip(Ns, hs):
+        # aggregate fine increments for this grid
+        dW = dW_fine.reshape(paths, N, N_fine // N).sum(axis=2)
+        Y = np.full(paths, x0, dtype=float)
+
+        # Euler-Maruyama
+        for n in range(N):
+            Y = Y*(1.0 + mu*h + sigma*dW[:, n])
+
+        errors.append(np.mean(np.abs(Y - X_exact)))
+
+    return hs, np.array(errors)
 ```
+
+For the sinh SDE, the drift and diffusion are different, but the coupling and error calculation are the same:
+
+```python
+def sinh_error(paths=100_000):
+    T = 1.0
+    x0 = 0.0
+    alpha = 0.5
+    Ns = np.array([10, 20, 40, 80, 160])
+    hs = T / Ns
+    N_fine = Ns[-1]
+    errors = []
+
+    dW_fine = np.sqrt(T / N_fine)*rng.standard_normal((paths, N_fine))
+
+    # exact solution using the same Brownian paths
+    WT = np.sum(dW_fine, axis=1)
+    X_exact = np.sinh(alpha*WT)
+
+    for N, h in zip(Ns, hs):
+        # aggregate fine increments for this grid
+        dW = dW_fine.reshape(paths, N, N_fine // N).sum(axis=2)
+        Y = np.full(paths, x0, dtype=float)
+
+        # Euler-Maruyama
+        for n in range(N):
+            Y = Y + 0.5*alpha**2*Y*h + alpha*np.sqrt(1 + Y**2)*dW[:, n]
+
+        errors.append(np.mean(np.abs(Y - X_exact)))
+
+    return hs, np.array(errors)
+```
+
+Each function returns the five step sizes and corresponding mean absolute terminal errors. Call `gbm_error()` for HS23 and `sinh_error()` for HS24 or 25/26; W9 calls both, plots the errors against $h$, and fits the slopes. The fine-increment array alone uses about 128 MB at the default path count; additional arrays also require memory.
 
 ### W5. When explicit Euler fails: the cubic drift
 
-**Recognize the task.** This exercise tests three logically separate claims: whether the exact SDE explodes, whether explicit Euler's moments converge, and how to change the numerical scheme. Failure of global Lipschitzness alone proves none of these. The cubic drift points inward for large $|x|$, which stabilizes the continuous solution, but an explicit step can overshoot to a larger magnitude on the other side.
+**What is the question asking?** Consider the scalar SDE on a fixed interval $[0,T]$, with $T>0$, deterministic $X_0=x_0$, and $\alpha\ne0$:
+
+$$
+dX_t=(X_t-X_t^3)\,dt+\alpha\sqrt{1+X_t^2}\,dW_t.
+$$
+
+The exam asks what happens to Euler's approximation when the drift is replaced by this cubic drift, and how the scheme can be modified. A complete explanation separates three questions:
+
+1. Does the **exact SDE** have a non-explosive solution with finite moments?
+2. Do the **Euler approximations** converge in moments, even though the exact solution is well behaved?
+3. What update could replace Euler's explicit drift step?
+
+The drift $\mu(x)=x-x^3$ points toward the origin when $|x|>1$, but is not globally Lipschitz: $\mu'(x)=1-3x^2$ is unbounded. The diffusion $\sigma(x)=\alpha\sqrt{1+x^2}$ is globally Lipschitz and nonzero everywhere. Failure of the global Lipschitz hypothesis means that the standard global Euler theorem cannot be applied; **it does not, by itself, prove explosion or divergence**. The extra arguments below resolve those separate claims.
+
+**Course connections:** [§6.1 local existence and uniqueness](wiki/public/notes/20-numerical-solution-sde.mdx#6.1), [§5.2 Itô's formula](wiki/public/notes/20-numerical-solution-sde.mdx#5.2), [§9 Gronwall and local almost-sure convergence](wiki/public/notes/20-numerical-solution-sde.mdx#9), [§9.2 moment divergence](wiki/public/notes/20-numerical-solution-sde.mdx#9.2), [§9.3 drift-implicit Euler](wiki/public/notes/20-numerical-solution-sde.mdx#9.3), and [§9.4 increment taming](wiki/public/notes/20-numerical-solution-sde.mdx#9.4).
 
 #### W5.1 — Check the exact solution before diagnosing Euler (HS24 Q3d; 25/26 Q3e)
 
-For $dX_t=(X_t-X_t^3)dt+\alpha\sqrt{1+X_t^2}dW_t$, $\alpha\ne0$, the exact solution is not the problem. Its coefficients are locally Lipschitz, and for $V(x)=1+x^2$,
+**Step 1: identify the theorem that applies.** Both coefficients are locally Lipschitz, so the local theory gives a unique maximal solution up to its possible explosion time. It does not yet guarantee a solution on all of $[0,T]$. To prove that, use a Lyapunov function that grows to infinity with $|x|$.
+
+**Step 2: compute its generator.** Set $V(x)=1+x^2$. With $L=\mu\partial_x+\tfrac12\sigma^2\partial_{xx}$, $V'(x)=2x$, and $V''(x)=2$,
 
 $$
-LV(x)=2x^2-2x^4+\alpha^2(1+x^2)\le C V(x).
+\begin{aligned}
+LV(x)
+&=2x(x-x^3)+\alpha^2(1+x^2)\\
+&=2x^2-2x^4+\alpha^2(1+x^2)
+\le (2+\alpha^2)V(x).
+\end{aligned}
 $$
 
-Apply Itô to $V$ stopped at the first exit of $[-R,R]$, then Gronwall. The exit probability by $T$ is at most $C_T/(1+R^2)$ for a fixed initial value, so the exact solution does not explode. The analogous calculation with $V_p(x)=(1+x^2)^{p/2}$ gives finite moments: the highest-order drift contribution is negative and the diffusion contributions have at most the growth of $V_p$.
+The negative quartic term is helpful, so dropping it gives an upper bound. This is how the inward drift stabilizes the continuous solution in the estimate.
 
-**Lyapunov recipe.** For $L=\mu\partial_x+\tfrac12\sigma^2\partial_{xx}$, compute $V'=2x$ and $V''=2$. The negative $-2x^4$ can be dropped in an upper bound, giving $LV\le(2+\alpha^2)V$. With $\tau_R=\inf\{t:|X_t|\ge R\}$, the stopped stochastic integral has mean zero and
+**Step 3: stop, apply Itô, and use Gronwall.** For $R>|x_0|$, let $\tau_R=\inf\{t\ge0:|X_t|\ge R\}$. Stopping makes the coefficients bounded on the relevant interval, so the stochastic integral in Itô's formula has expectation zero. Writing $C=2+\alpha^2$ gives
 
 $$
-\mathbb E V(X_{t\wedge\tau_R})\le V(x_0)+(2+\alpha^2)\int_0^t\mathbb E V(X_{s\wedge\tau_R})\,ds.
+\mathbb E V(X_{t\wedge\tau_R})
+\le V(x_0)+C\int_0^t\mathbb E V(X_{s\wedge\tau_R})\,ds.
 $$
 
-Gronwall bounds the left side independently of $R$; on $\{\tau_R\le T\}$ the stopped value at $T$ has $V=1+R^2$, giving the exit bound. Let $R\to\infty$ to rule out finite-time explosion. This is the extra argument that the standard local theorem does not supply.
+Gronwall then gives $\mathbb E V(X_{t\wedge\tau_R})\le V(x_0)e^{Ct}$, independently of $R$.
 
-For $p\ge2$, $V_p'\mu=p(1+x^2)^{p/2-1}(x^2-x^4)\le pV_p$. For the diffusion term, $V_p''=p(1+x^2)^{p/2-1}+p(p-2)x^2(1+x^2)^{p/2-2}$; multiplying by $\sigma^2/2=\alpha^2(1+x^2)/2$ gives at most $\alpha^2p(p-1)V_p/2$. Thus the stopped Gronwall argument also bounds $\mathbb E V_p(X_T)$ after taking the limit by Fatou. For smaller positive moments use the second-moment bound. On the exam this is supporting reasoning, not a substitute for stating what fails for Euler.
+On $\{\tau_R\le T\}$, continuity gives $V(X_{T\wedge\tau_R})=1+R^2$. Therefore
+
+$$
+\mathbb P(\tau_R\le T)\le\frac{(1+x_0^2)e^{(2+\alpha^2)T}}{1+R^2}\longrightarrow0.
+$$
+
+The maximal solution cannot explode before $T$: an exploding continuous path must exit every bounded interval. Since $T$ was arbitrary, local uniqueness and non-explosion give a unique global solution.
+
+**Step 4: check the moments needed below.** For $p\ge2$, use $V_p(x)=(1+x^2)^{p/2}$. Its derivatives and the drift contribution are
+
+$$
+\begin{aligned}
+V_p'(x)&=px(1+x^2)^{p/2-1},\\
+V_p''(x)&=p(1+x^2)^{p/2-1}
+ +p(p-2)x^2(1+x^2)^{p/2-2},\\
+V_p'(x)\mu(x)&=p(1+x^2)^{p/2-1}(x^2-x^4)\le pV_p(x).
+\end{aligned}
+$$
+
+The diffusion contribution satisfies $\tfrac12\sigma(x)^2V_p''(x)\le\tfrac12\alpha^2p(p-1)V_p(x)$. Hence $LV_p\le C_pV_p$, where $C_p=p+\tfrac12\alpha^2p(p-1)$. The same stopped Itô and Gronwall argument, followed by Fatou's lemma as $R\to\infty$, yields
+
+$$
+\mathbb E|X_T|^p\le\mathbb E V_p(X_T)\le V_p(x_0)e^{C_pT}<\infty.
+$$
+
+For $0<p<2$, the second-moment bound also gives a finite $p$th moment. Thus the exact solution has finite moments of every positive order. This is a separate claim from the behavior of its numerical approximations.
 
 #### W5.2 — Show why explicit Euler's moments fail (HS24 Q3d; 25/26 Q3e)
 
-But the explicit update is $Y_{k+1}=Y_k+h(Y_k-Y_k^3)+\alpha\sqrt{1+Y_k^2}\Delta W_k$. If a rare large increment makes $hY_k^2$ sufficiently large, the $-hY_k^3$ term can jump past zero and make the next magnitude even larger. The diffusion is nonzero everywhere and the drift meets the superlinear growth condition in the [course's Euler-moment divergence theorem](wiki/public/notes/20-numerical-solution-sde.mdx#9.2). Rare paths can dominate moments even if individual coupled paths converge almost surely as the mesh is refined.
+**Step 1: write the method being tested.** On $t_k=kh$, $h=T/N$, set $Y_0=x_0$ and $\Delta W_k=W_{t_{k+1}}-W_{t_k}\sim N(0,h)$. Explicit Euler evaluates both coefficients at the **old** value:
 
-**Apply the divergence theorem, not just the intuition.** For $|x|\ge\sqrt2$, $|x-x^3|\ge |x|^3/2$, so the theorem's lower bound $|\mu(x)|+|\sigma(x)|\ge\varepsilon |x|^{1+\varepsilon}$ holds with $\varepsilon=1/2$ for $|x|\ge2$. Also $\sigma(x_0)\ne0$ for deterministic $x_0$, and the bounded exact moments were proved separately. The overshoot is already visible without the noise term: the drift-only update multiplies $y$ by $1+h-hy^2$, which is less than $-1$ when $hy^2>2+h$. For a moment-divergence question, cite the theorem; the overshoot calculation alone does not quantify how often these paths occur. If $\mathbb E|Y_N|^p\to\infty$ for $p\ge1$ but $\|X_T\|_p<\infty$, then $\|Y_N-X_T\|_p\ge\|Y_N\|_p-\|X_T\|_p\to\infty$. A simulation with only typical paths can miss the rare events driving this divergence.
+$$
+Y_{k+1}=Y_k+h(Y_k-Y_k^3)+\alpha\sqrt{1+Y_k^2}\,\Delta W_k.
+$$
+
+**Step 2: understand the instability.** Ignore noise for one step and write the current value as $y$. The update is
+
+$$
+y+h(y-y^3)=y(1+h-hy^2).
+$$
+
+If $hy^2>2+h$, the multiplier is less than $-1$: the step crosses zero and ends at a larger magnitude. A rare Brownian increment can send $Y_k$ into this region; subsequent explicit cubic steps can then amplify it dramatically. The threshold moves outward as $h$ decreases, but that alone does not rule out rare, increasingly large values.
+
+**Step 3: understand the course's divergence theorem.** In the notation of [§9.2](wiki/public/notes/20-numerical-solution-sde.mdx#9.2), start with a scalar SDE with $X_0=\xi$ and its explicit Euler approximation $\bar Y^N$ on a grid with $N$ steps. The notes state the following conditions:
+
+1. $\mathbb P(\sigma(\xi)\ne0)>0$.
+2. $\mathbb E|X_T|^p<\infty$ for some $p>0$.
+3. There is an $\varepsilon>0$ such that, for every $|x|\ge1/\varepsilon$,
+
+   $$
+   |\mu(x)|+|\sigma(x)|\ge\varepsilon|x|^{1+\varepsilon}.
+   $$
+
+The conclusion is that **both** the $q$th moment of $\bar Y_T^N$ and the $q$th moment of its error diverge as $N\to\infty$, for every $0<q\le p$. The theorem concerns explicit Euler on successively finer grids, not explosion of the exact solution or divergence of every numerical path. The exponent $p$ belongs to the exact-moment assumption, $q$ is the moment being tested, and $\varepsilon$ is a constant chosen to verify the growth condition; none is the noise parameter $\alpha$.
+
+**Step 4: check each hypothesis for this SDE.** Here $\xi=x_0$, $\bar Y_T^N=Y_N$, $\mu(x)=x-x^3$, and $\sigma(x)=\alpha\sqrt{1+x^2}$.
+
+1. **Nonzero initial diffusion.** Because $1+x_0^2\ge1$ and $\alpha\ne0$,
+
+   $$
+   |\sigma(x_0)|=|\alpha|\sqrt{1+x_0^2}\ge|\alpha|>0,
+   \qquad \mathbb P(\sigma(x_0)\ne0)=1>0.
+   $$
+
+   The theorem asks only for *positive probability*, but the deterministic initial value makes this event certain here. In the first Euler step, the random term has variance $\sigma(x_0)^2h>0$, so a sufficiently large increment can move the numerical solution far from $x_0$. Nonzero diffusion alone is not enough to prove divergence; the other hypotheses are also needed. If $\sigma(\xi)=0$ almost surely, this theorem does not apply, even though another argument might still establish divergence.
+
+2. **Finite exact moment.** W5.1 proves $\mathbb E|X_T|^p<\infty$ for every $p>0$. For example, choosing $p=2$ lets the theorem address both $q=1$ and $q=2$. This condition concerns $X_T$, not $Y_N$: it makes clear that the divergent numerical moments are not caused by an infinite exact moment.
+
+3. **Superlinear growth.** Choose $\varepsilon=1/2$, so the theorem requires the inequality for $|x|\ge1/\varepsilon=2$. On this region,
+
+   $$
+   \begin{aligned}
+   |\mu(x)|+|\sigma(x)|&\ge|x-x^3|
+   =|x|^3-|x|\\
+   &\ge\tfrac12|x|^3
+   \ge\tfrac12|x|^{3/2}
+   =\varepsilon|x|^{1+\varepsilon}.
+   \end{aligned}
+   $$
+
+   The first inequality drops the nonnegative diffusion magnitude; the drift alone is enough. The required bound is on **absolute values**: the fact that the cubic drift points inward does not prevent its magnitude from growing superlinearly. We only need one suitable $\varepsilon$, and the bound is required only outside the specified interval.
+
+**Step 5: state the conclusion for this example.** For any $q>0$, choose an exact-moment order $p\ge q$, available by W5.1. As $N\to\infty$ with $h=T/N$, the theorem gives
+
+$$
+\mathbb E|Y_N|^q\longrightarrow\infty,
+\qquad
+\mathbb E|Y_N-X_T|^q\longrightarrow\infty.
+$$
+
+For example, $q=2$ says the mean-square terminal error tends to infinity, rather than tending to zero. The theorem supplies the probability estimates that the one-step overshoot alone does not. For $q\ge1$, the error divergence can also be seen from $\|Y_N-X_T\|_q\ge\|Y_N\|_q-\|X_T\|_q$.
+
+**Why this does not contradict pathwise convergence.** The [local almost-sure theorem in §9](wiki/public/notes/20-numerical-solution-sde.mdx#9) applies to this non-explosive, locally Lipschitz SDE: when grids use the same Brownian path, Euler can converge almost surely as $N\to\infty$. Almost-sure convergence says what happens eventually on each path; moment convergence also depends on the sizes and probabilities of exceptional values at each $N$. Those exceptional values can dominate expectations even as their probability decreases. A finite simulation of mostly typical paths can miss them.
 
 #### W5.3 — Write a stable replacement update (HS24 Q3d; 25/26 Q3e)
 
-Two remedies to write in an exam:
+**Goal.** Change the update so that the cubic drift does not act as an unrestricted explicit cubic step. The following are different schemes; write the actual update and do not infer a convergence rate merely from its form.
 
-1. **Drift-implicit Euler:** solve $(1-h)y+h y^3=Y_k+\alpha\sqrt{1+Y_k^2}\Delta W_k$ for $y=Y_{k+1}$. For $0<h<1$ the left side is strictly increasing, onto $\mathbb R$, and has a unique root. Check $h<1$ here because the drift is $x-x^3$, not just $-x^3$.
-2. **Tamed Euler:** for example, damp the drift step to $h\mu(Y_k)/(1+h|\mu(Y_k)|)$ and leave diffusion explicit. Alternatively, name the course's **increment-tamed** variant, which forms the whole explicit increment $D=h\mu(Y_k)+\sigma(Y_k)\Delta W_k$ and uses $D/\max(1,h|D|)$. Both formulas are explicit as written. Cite the theorem appropriate to the chosen scheme if asked to claim a convergence rate.
+**Remedy 1: drift-implicit Euler.** Following [§9.3](wiki/public/notes/20-numerical-solution-sde.mdx#9.3), evaluate the drift at the unknown new value and the diffusion at the known old value:
 
-For the implicit version, write the scalar equation before explaining how to solve it; $(1-h)+3hy^2>0$ for $0<h<1$, so a bracket and bisection suffice. For drift taming, the modified drift increment has magnitude at most one, and for fixed $Y_k$ it differs from the ordinary drift increment by $O(h^2)$ as $h\to0$. Taming the whole increment is not the same formula as taming the drift alone. State which coefficients use $Y_k$ and which use $Y_{k+1}$; that is what distinguishes explicit from implicit here.
+$$
+Y_{k+1}=Y_k+h(Y_{k+1}-Y_{k+1}^3)
+ +\alpha\sqrt{1+Y_k^2}\,\Delta W_k.
+$$
 
-**Compare one drift step.** With $h=0.1$, $Y_k=10$, and a noise increment set to zero for illustration, ordinary Euler gives $10+0.1(10-1000)=-89$. Drift taming instead gives $10-99/(1+99)=9.01$. The implicit step solves $0.9y+0.1y^3=10$; the left side at $y=4$ is $10$, so $Y_{k+1}=4$. This check illustrates the overshoot and the meaning of the two update formulas; it does not prove a convergence rate.
+To compute the step, first form the known right-hand side $b=Y_k+\alpha\sqrt{1+Y_k^2}\,\Delta W_k$, then solve the scalar equation
+
+$$
+(1-h)y+hy^3=b,\qquad y=Y_{k+1}.
+$$
+
+For $0<h<1$, the left side has derivative $1-h+3hy^2>0$ and tends to $\pm\infty$ as $y\to\pm\infty$. It is therefore onto and strictly increasing, so there is exactly one root; bracket it and use bisection. Equivalently, $\mu'(x)\le1$ gives the one-sided Lipschitz constant $L=1$, and the course's sufficient condition $Lh<1$ gives the same restriction. Unlike the course example $\mu(x)=-x^3$, the positive linear term matters here.
+
+**Remedy 2: tame the drift explicitly.** One common drift-tamed update is
+
+$$
+Y_{k+1}=Y_k+\frac{h(Y_k-Y_k^3)}{1+h|Y_k-Y_k^3|}
+ +\alpha\sqrt{1+Y_k^2}\,\Delta W_k.
+$$
+
+Everything on the right is known at time $t_k$. The drift increment has magnitude at most $1$, preventing the unbounded cubic drift-only step. For a fixed current value, its difference from the ordinary drift increment is $O(h^2)$ as $h\to0$. This bound concerns the drift increment, not the Gaussian diffusion increment.
+
+**The course's alternative: tame the whole increment.** In [§9.4](wiki/public/notes/20-numerical-solution-sde.mdx#9.4), first compute
+
+$$
+D_k=h(Y_k-Y_k^3)+\alpha\sqrt{1+Y_k^2}\,\Delta W_k,
+\qquad
+Y_{k+1}=Y_k+\frac{D_k}{\max\{1,h|D_k|\}}.
+$$
+
+This is **increment taming**, not the drift-only formula above: its denominator depends on the noise as well as the drift. Both $D_k$ and the denominator use known quantities, so the displayed formula is explicit; the sentence in §9.4 calling it implicit conflicts with that formula. To claim a convergence rate for either tamed scheme or the implicit scheme, cite a theorem for that particular method and verify its hypotheses.
+
+**Compare one drift step.** Let $h=0.1$, $Y_k=10$, and set $\Delta W_k=0$ for illustration. Since $\mu(10)=10-1000=-990$:
+
+| Method | Calculation | Next value |
+| --- | --- | --- |
+| Explicit Euler | $10+0.1(-990)$ | $-89$ |
+| Drift-tamed | $10-99/(1+99)$ | $9.01$ |
+| Drift-implicit | Solve $0.9y+0.1y^3=10$ | $4$ |
+
+For the implicit step, substitute $y=4$: $0.9(4)+0.1(4^3)=10$. This comparison illustrates the mechanism and the update formulas; it is not a proof of moment convergence or a convergence rate.
 
 ### W6. Ornstein–Uhlenbeck: verify the solution, identify its equilibrium, prove convergence
 
@@ -601,32 +1080,145 @@ As a check, for deterministic $Z=z$, $X_t\sim N(e^{-at}z,v(1-e^{-2at}))$ for $t>
 
 ### W7. European call: separate weak bias and sampling noise
 
-**Recognize the task.** A payoff question asks for an expectation, not closeness of paired trajectories. There are two knobs: $h$ controls discretization, and $M$ controls Monte Carlo noise. Sending $M\to\infty$ with $h$ fixed estimates the discretized expectation $I_h$ more accurately; it does not remove $I_h-I$.
+**Question (paraphrased; HS23 Q3e).** For the Black–Scholes model from W4.3, approximate the expected payoff of a European call with strike $K>0$ by averaging $M$ independent Euler–Maruyama terminal values. Explain:
+
+1. How the root mean squared error (RMSE) depends on the step size $h$ and sample size $M$.
+2. How to choose $M$ relative to $h$ so the two error contributions are balanced.
+3. What sample-size scale to use when $h=2^{-10}$.
+4. Whether another sampling algorithm can reach comparable accuracy at lower cost.
+
+**What is being estimated?** The underlying process and payoff are
+
+$$
+dS_t=\mu S_t\,dt+\sigma S_t\,dW_t,\quad S_0=s_0,
+\qquad \phi(x)=(x-K)^+=\max\{x-K,0\},\quad I=\mathbb E[\phi(S_T)].
+$$
+
+The payoff is zero when the terminal value is below the strike and $S_T-K$ otherwise. This is the **undiscounted expected payoff** requested here, not automatically the time-zero option price. The estimator below averages payoffs, not stock values.
+
+**Recognize the task.** A payoff question asks for an expectation, not closeness of paired trajectories. There are two knobs: $h$ controls discretization, and $M$ controls Monte Carlo noise. Sending $M\to\infty$ with $h$ fixed estimates the discretized expectation $I_h$ more accurately; it does not remove $I_h-I$. See the [course's one-level bias–variance identity](wiki/public/notes/20-numerical-solution-sde.mdx#13.3) and [work balancing](wiki/public/notes/20-numerical-solution-sde.mdx#13.4), summarized in T6.
 
 #### W7.1 — Derive the two terms in the error (HS23 Q3e, first prompt)
 
-Let $\phi(x)=(x-K)^+$, $I=\mathbb E[\phi(S_T)]$, and run independent approximations $Y_T^{h,j}$. The estimator is unbiased for $I_h=\mathbb E\phi(Y_T^h)$, **not** generally for $I$. The exact MSE is the T6 identity. Uniformly bounded second moments follow here directly: for the GBM Euler factor $1+\mu h+\sigma\sqrt h Z$, its second moment is $(1+\mu h)^2+\sigma^2h=1+O(h)$. The product of $T/h$ factors therefore has bounded second moment on refinement. The call payoff grows at most linearly.
+**Step 1: define one simulated payoff and the estimator.** Let $N=T/h$ be an integer. For each independent path $j=1,\ldots,M$, start at $Y_0^{h,j}=s_0$ and compute
 
-**Derive and balance.** Write $\hat I-I=(\hat I-I_h)+(I_h-I)$, square, and take expectations. The cross term vanishes because $\mathbb E[\hat I-I_h]=0$. The sampling term is the variance of one payoff divided by $M$ since paths are independent. For the variance bound, for small $h$ choose $C$ with $\mathbb E[(1+\mu h+\sigma\sqrt h Z)^2]\le1+Ch$. Then $\mathbb E[(Y_T^h)^2]\le s_0^2(1+Ch)^{T/h}\le s_0^2e^{CT}$, and $\phi(x)\le|x|+|K|$. If $|I_h-I|=O(h^r)$, match $h^{2r}$ to $1/M$ in the **MSE**, or $h^r$ to $1/\sqrt M$ in the **RMSE**. Both give $M\asymp h^{-2r}$ for the usual nondegenerate variance scale. For an RMSE target $\varepsilon$, the corresponding scales are $h\asymp\varepsilon^{1/r}$, $M\asymp\varepsilon^{-2}$ and total Euler work $M T/h\asymp\varepsilon^{-2-1/r}$ for fixed $T$.
+$$
+Y_{k+1}^{h,j}=Y_k^{h,j}\bigl(1+\mu h+\sigma\sqrt h\,Z_{k,j}\bigr),
+\quad k=0,\ldots,N-1,
+$$
+
+using independent $Z_{k,j}\sim N(0,1)$. Write $Y_T^{h,j}=Y_N^{h,j}$, put $Z_h^{(j)}=\phi(Y_T^{h,j})$, and average:
+
+$$
+\hat I_{h,M}=\frac1M\sum_{j=1}^M Z_h^{(j)},
+\qquad I_h=\mathbb E[Z_h^{(1)}].
+$$
+
+Here $I$ is the exact expected payoff, $I_h$ is the expected **Euler** payoff, and $\hat I_{h,M}$ is the random sample average. Independence is needed across the $M$ payoff samples; each path itself contains $N$ successive updates.
+
+**Step 2: separate the errors.** Since $\mathbb E\hat I_{h,M}=I_h$, add and subtract $I_h$:
+
+$$
+\hat I_{h,M}-I=(\hat I_{h,M}-I_h)+(I_h-I).
+$$
+
+The first term is random **sampling error**; the second is deterministic **discretization bias**. Squaring and taking expectations makes the cross term vanish because $\mathbb E(\hat I_{h,M}-I_h)=0$. Independence then gives $\operatorname{Var}(\hat I_{h,M})=\operatorname{Var}(Z_h^{(1)})/M$. Thus the exact identity is
+
+$$
+\operatorname{MSE}=\mathbb E|\hat I_{h,M}-I|^2
+=\underbrace{|I_h-I|^2}_{\text{squared bias}}
+ +\underbrace{\frac{\operatorname{Var}(Z_h^{(1)})}{M}}_{\text{sampling variance}}.
+$$
+
+Taking the square root gives the RMSE. At fixed $h$, increasing $M$ reduces only the second term; refining $h$ addresses the bias but costs more steps per path.
+
+**Step 3: bound the sampling variance.** For a single Euler factor $A=1+\mu h+\sigma\sqrt h\,Z$ with $Z\sim N(0,1)$,
+
+$$
+\mathbb E[A^2]=(1+\mu h)^2+\sigma^2h\le1+Ch
+$$
+
+for a constant $C$ and all sufficiently small $h$. The independent factors along a path then give
+
+$$
+\mathbb E[(Y_N^h)^2]=s_0^2\bigl(\mathbb E[A^2]\bigr)^N
+\le s_0^2(1+Ch)^{T/h}\le s_0^2e^{CT}.
+$$
+
+Since $\phi(x)\le|x|+|K|$, the payoff's second moment, and hence its variance, is bounded independently of $h$. Therefore the sampling contribution to RMSE is $O(M^{-1/2})$.
+
+**Step 4: combine with a bias bound.** If a theorem appropriate to this payoff supplies $|I_h-I|\le C_bh^r$, then, with $\operatorname{Var}(Z_h^{(1)})\le C_v$,
+
+$$
+\operatorname{RMSE}\le\sqrt{C_b^2h^{2r}+C_v/M}
+\le C_bh^r+\sqrt{C_v}\,M^{-1/2}.
+$$
+
+The exponent $r$ must be justified; it is not determined by the MSE identity itself. W7.2 explains which bound is available for this nonsmooth payoff.
 
 #### W7.2 — Choose $M$ for a given mesh and state the rate assumption (HS23 Q3e, second and third prompts)
+
+**Step 1: balance like with like.** Match squared bias to sampling variance in the MSE, or match their square roots in the RMSE:
+
+$$
+h^{2r}\asymp\frac1M
+\quad\Longleftrightarrow\quad
+h^r\asymp M^{-1/2}
+\quad\Longleftrightarrow\quad
+M\asymp h^{-2r}.
+$$
+
+For example, if the bias bound is first order, $h^2$ is the **squared** bias scale and $M^{-1}$ is the variance scale. This is an order-of-magnitude allocation, assuming a nondegenerate sampling variance and ignoring problem-dependent constants. Balancing upper bounds does not guarantee the actual bias is of that order.
+
+**Step 2: identify a rate that is justified.** The call payoff is 1-Lipschitz: for any $x,y$, $|\phi(x)-\phi(y)|\le|x-y|$. It is flat below $K$, has slope one above $K$, and the same inequality holds when the two values straddle $K$. Coupling $S_T$ and $Y_T^h$ with the same Brownian path, the strong Euler rate for this globally Lipschitz SDE gives
+
+$$
+\begin{aligned}
+|I-I_h|
+&=\left|\mathbb E\bigl[\phi(S_T)-\phi(Y_T^h)\bigr]\right|\\
+&\le\mathbb E|\phi(S_T)-\phi(Y_T^h)|
+\le\mathbb E|S_T-Y_T^h|=O(h^{1/2}).
+\end{aligned}
+$$
+
+This is a rigorous **upper bound** on the weak bias, not a claim that the actual bias is exactly of order $1/2$. The course's first-order Monte Carlo Euler theorem in [§13.3](wiki/public/notes/20-numerical-solution-sde.mdx#13.3) assumes a sufficiently smooth payoff, whereas the call has a kink at $K$. A first-order weak bound can be used if a separate result covering this payoff is justified; do not infer it from the smooth-payoff theorem alone.
+
+**Step 3: substitute $h=2^{-10}$.** The two possible calculations are:
 
 | Bias bound used | RMSE upper bound | Balanced $M$ | Scale at $h=2^{-10}$ |
 | --- | --- | --- | --- |
 | First-order weak bound, when justified for the payoff (the usual one-level Euler balance) | $O(h+M^{-1/2})$ | $h^{-2}$ | $2^{20}=1{,}048{,}576$ |
 | Bound directly justified by the course strong rate and this payoff | $O(h^{1/2}+M^{-1/2})$ | $h^{-1}$ | $2^{10}=1{,}024$ |
 
-**How to present the answer.** Start with the exact identity, then state the weak-rate assumption behind the first line. The smooth-payoff Monte Carlo Euler theorem in §13.3 does not directly apply at the strike. Without invoking a separate weak-error result that covers the call, the second line is a rigorous bound: the call is 1-Lipschitz, so $|I-I_h|\le\mathbb E|S_T-Y_T^h|=O(h^{1/2})$. This is a guaranteed bound, **not** a claim that the actual bias has order exactly $1/2$. The constants and the strike affect the exact allocation, so the numbers in the table are scales, not prescribed minima.
+Without a separate first-order result, present $M$ of order $2^{10}$ as balancing the **available upper bounds**, not as proof that the actual contributions are equal. With a justified first-order bound, the usual scale is $2^{20}$. The constants and strike affect the actual allocation, so neither number is a prescribed minimum. For $T=1$, this mesh has $N=2^{10}$ Euler steps per sample.
 
-For the Lipschitz proof, the map $x\mapsto(x-K)^+$ is constant below $K$ and has slope one above $K$; between points straddling $K$, the payoff difference is no larger than their distance. Taking the absolute value **outside** the expectation of the payoff difference gives the weak bias; moving it inside just bounds that bias. In the table the weak order $r=1$ gives $h^2=2^{-20}$ for squared bias, whereas the strong-rate-derived bound with $r=1/2$ gives $h=2^{-10}$ for squared bias. Balancing either with $1/M$ produces the corresponding sample size.
+**Step 4: relate accuracy to work.** At fixed $T$, one Euler path costs $O(T/h)$ steps. Under the bias and variance bounds, a sufficient order-scale choice for target RMSE $\varepsilon$ is
 
-To adjust a balanced allocation when you refine: halving $h$ requires roughly four times as many draws if $r=1$, or twice as many draws for the $r=1/2$ bound. Halving $h$ also doubles the cost per Euler path, so the work increases by about eight or four, respectively. This is why reducing the mesh bias and the sampling error at the same time is expensive.
+$$
+h\asymp\varepsilon^{1/r},\qquad M\asymp\varepsilon^{-2},
+\qquad \text{work}\asymp M T/h\asymp\varepsilon^{-2-1/r}.
+$$
+
+Constants must be chosen to meet a specified tolerance. Halving $h$ multiplies balanced $M$ by about four for $r=1$, or two for the $r=1/2$ bound; including the doubled path cost multiplies work by about eight or four, respectively.
 
 #### W7.3 — Propose a cheaper estimator (HS23 Q3e, fourth prompt)
 
-**Lower-cost alternatives.** For a model without a closed-form terminal law, suggest MLMC and explain the coupling of adjacent levels (T6). For this specific GBM model, exact terminal sampling is simpler still: draw one $Z\sim N(0,1)$ per path, set $S_T=s_0\exp((\mu-\sigma^2/2)T+\sigma\sqrt T Z)$, and average the payoffs. This removes time-discretization bias and reduces the cost per draw to a constant. The expectation is undiscounted as asked; discount only if the question explicitly asks for a time-zero price under the pricing measure.
+**Alternative 1: sample the terminal GBM exactly.** W4.3 gives the explicit solution. Instead of simulating $N$ Euler steps, draw independent $Z_j\sim N(0,1)$ and calculate
 
-To describe MLMC, write $P_0+\sum_{\ell=1}^L(P_\ell-P_{\ell-1})$ at the expectation level, where $P_\ell$ is the payoff on level $\ell$. Within a pair, construct the coarse increments by summing fine increments as in W4 so that the payoffs are close and the variance of their difference is small. Use independent pairs across repetitions and, in the standard estimator, independent sample sets across levels. Explain what is and is not removed: the telescope still targets $\mathbb E P_L$, while exact terminal sampling targets $I$ directly.
+$$
+S_T^{(j)}=s_0\exp\!\left((\mu-\tfrac12\sigma^2)T+\sigma\sqrt T\,Z_j\right),
+\qquad \hat I_M^{\mathrm{exact}}=\frac1M\sum_{j=1}^M\phi(S_T^{(j)}).
+$$
+
+These are exact terminal samples, so $\mathbb E\hat I_M^{\mathrm{exact}}=I$: there is **no time-discretization bias**. Sampling error remains, with RMSE $\sqrt{\operatorname{Var}(\phi(S_T))/M}$. Each sample needs one normal draw and constant work rather than $T/h$ Euler steps. Discount only if a different question asks for a time-zero price under the pricing measure.
+
+**Alternative 2: use MLMC when exact terminal sampling is unavailable.** Let $P_\ell$ be the payoff computed on level $\ell$, with successively finer meshes. The expectation telescopes:
+
+$$
+\mathbb E P_L=\mathbb E P_0+\sum_{\ell=1}^L\mathbb E(P_\ell-P_{\ell-1}).
+$$
+
+Estimate each expectation by an independent sample average. Within each fine/coarse pair, construct each coarse Brownian increment by summing the corresponding fine increments, as in W4. This coupling makes the two payoffs close and can make their difference cheap to estimate accurately, allowing many samples on cheap coarse levels and fewer on expensive fine levels. The telescope targets $\mathbb E P_L$, so the finest-level discretization bias remains; the cost improvement depends on the applicable MLMC variance and work bounds. For the present GBM, exact terminal sampling is the simpler remedy.
 
 ### W8. Short theory answers: precision matters
 

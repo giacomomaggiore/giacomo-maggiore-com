@@ -9,7 +9,7 @@ import { bodyError, characterCount, nameError, normalizeName } from '../lib/comm
 import { isPublicPageKey } from '../lib/comments/pages'
 
 test('comment normalization and character limits', () => {
-  assert.equal(normalizeName('  ＡLICE  '), 'alice')
+  assert.equal(normalizeName('  ＡLICE  '), 'ALICE')
   for (const name of ['Giacomo', 'g maggiore', 'gi.a-co_mo', 'Ｇｉａｃｏｍｏ', 'jack maggiore', 'gmag']) assert.equal(nameError(name), null, name)
   assert.equal(nameError('Alice'), null)
   assert.ok(nameError(''))
@@ -32,6 +32,8 @@ test('API and migration work against isolated PostgreSQL', async () => {
   await db.query('INSERT INTO comments (page_key, display_name, body) VALUES ($1, $2, $3)', ['/blog/old', 'old', 'existing'])
   await db.exec(await readFile('migrations/002_comments_is_verified.sql', 'utf8'))
   assert.equal((await db.query<{ is_verified: boolean }>('SELECT is_verified FROM comments WHERE page_key = $1', ['/blog/old'])).rows[0].is_verified, false)
+  await db.exec(await readFile('migrations/003_comments_display_name_case.sql', 'utf8'))
+  assert.deepEqual((await db.query('SELECT display_name FROM comments WHERE page_key = $1', ['/blog/old'])).rows, [{ display_name: 'old' }])
   const previousUrl = process.env.DATABASE_URL
   const previousFetch = neonConfig.fetchFunction
   process.env.DATABASE_URL = 'postgresql://test:test@local.invalid/test'
@@ -59,7 +61,7 @@ test('API and migration work against isolated PostgreSQL', async () => {
     const first = await post({ pageKey, displayName: ' Giacomo ', body: '  Hello\nhttps://example.com <b>literal</b>  ' })
     assert.equal(first.status, 201)
     const parent = await first.json()
-    assert.equal(parent.displayName, 'giacomo')
+    assert.equal(parent.displayName, 'Giacomo')
     assert.equal(parent.isVerified, false)
     assert.equal(parent.body, 'Hello\nhttps://example.com <b>literal</b>')
     await assert.rejects(db.query('INSERT INTO comments (page_key, display_name, body) VALUES ($1, $2, $3)', [pageKey, 'alice', '\t\n\u00a0']))
@@ -69,6 +71,7 @@ test('API and migration work against isolated PostgreSQL', async () => {
     assert.equal(child.isVerified, false)
     await db.query('UPDATE comments SET is_verified = true WHERE id IN ($1, $2)', [parent.id, child.id])
     const verifiedThread = await (await get({ pageKey })).json()
+    assert.equal(verifiedThread.comments[0].displayName, 'Giacomo')
     assert.equal(verifiedThread.comments[0].isVerified, true)
     assert.equal(verifiedThread.replies[parent.id].comments[0].isVerified, true)
     await db.query('UPDATE comments SET is_verified = false WHERE id = $1', [child.id])
@@ -107,7 +110,7 @@ test('API and migration work against isolated PostgreSQL', async () => {
     for (let i = 0; i < 10; i++) assert.notEqual((await post({ pageKey, displayName: 'alice', body: 'hello' }, 'rate-test')).status, 429)
     assert.equal((await post({ pageKey, displayName: 'alice', body: 'hello' }, 'rate-test')).status, 429)
     await db.exec('CREATE ROLE comment_runtime; GRANT SELECT, INSERT (page_key, parent_id, display_name, body) ON comments TO comment_runtime; SET ROLE comment_runtime')
-    await db.query('INSERT INTO comments (page_key, parent_id, display_name, body) VALUES ($1, $2, $3, $4)', [pageKey, parent.id, 'runtime', 'allowed'])
+    await db.query('INSERT INTO comments (page_key, parent_id, display_name, body) VALUES ($1, $2, $3, $4)', [pageKey, parent.id, 'Runtime', 'allowed'])
     await assert.rejects(db.query('INSERT INTO comments (page_key, display_name, body, is_verified) VALUES ($1, $2, $3, true)', [pageKey, 'runtime', 'not allowed']))
     await assert.rejects(db.query('UPDATE comments SET deleted_at = now(), display_name = NULL, body = NULL WHERE id = $1', [child.id]))
     await db.exec('RESET ROLE')

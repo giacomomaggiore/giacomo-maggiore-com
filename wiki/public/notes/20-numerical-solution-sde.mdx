@@ -1805,6 +1805,8 @@ $$
 
 Thus, $\mathcal{F}_t^W$ contains the history of the Brownian motion up to time $t$, but not its future.
 
+---
+<br/>
 <b>Natural Filtration and Adaptedness</b>
 
 The natural filtration $(\mathcal{F}_t^X)$ of a stochastic process $(X_t)$ is defined by:
@@ -1825,6 +1827,8 @@ Therefore, adaptedness means that $X_t$ can be determined using only information
 
 For example, if $\mathcal{F}_t$ contains the history of a Brownian motion up to time $t$, then $W_t$ is <b>adapted</b>. However, $W_{t+1}$ is generally not $\mathcal{F}_t$-measurable because it depends on <b>future randomness</b>.
 
+---
+<br/>
 <b>Usual Conditions for a Filtration</b>
 
 Consider $\mathcal{T}=[0,T]$ or $\mathcal{T}=[0,\infty)$. A continuous-time filtration $(\mathcal{F}_t)_{t\in\mathcal{T}}$ satisfies the <b>usual conditions</b> if it is:
@@ -1897,12 +1901,16 @@ The <b>conditional expectation</b> $\mathbb{E}[X\mid\mathcal{G}]$ is any random 
   \mathbb{E}[\mathbf{1}_C Y]=\mathbb{E}[\mathbf{1}_C X].
   $$
 
+---
+<br/>
 <b>Existence Theorem</b>
 
 Let $X\in L^1(\mathbb{P})$ and let $\mathcal{G}\subseteq\mathcal{F}$ be a $\sigma$-algebra. Then $\mathbb{E}[X\mid\mathcal{G}]$ exists and is unique up to almost-sure equality.
 
 _Furthermore_, conditional expectation defines a positive, continuous, linear operator.
 
+---
+<br/>
 <b>Properties of Conditional Expectations</b>
 
 Assume that all random variables are integrable and that $\mathcal{G}$ and $\mathcal{H}$ are $\sigma$-algebras.
@@ -2439,6 +2447,8 @@ $$
 
 Recall also that, for a Brownian motion, $[W]_t=t$, usually written as $(dW_t)^2=dt$.
 
+---
+<br/>
 <b>Itô's Formula</b>
 
 Given a $C^{1,2}$ function $f(t,x)$ and an Itô process
@@ -4502,6 +4512,8 @@ We can say that there is <b>strong $L^p$ convergence</b> if, for $p > 0$ we have
 
 _Intuition:_ for $p = 1$, the absolute average error tends to zero, for $p = 2$ the root mean square error tends to zero and larger $p$ penalizes large errors more heavily.
 
+Equivalently, $(E[e_N^p])^{1/p}\to 0$. This is the $L^p$ norm of the error for $p\ge 1$; for $0<p<1$ it is a quasi-norm. In particular, $E[e_N^2]$ is the mean squared error, while its square root is the $L^2$ error.
+
 _Furthermore,_ we say that convergence has a <b>strong order </b> $\alpha > 0$ if there is $C < \infty$ such that:
 
 $$
@@ -4542,6 +4554,10 @@ _Intuition:_ up to approximation, the chance of making an error larger than $\ep
 
 _Note also_ that both almost sure convergence and strong $L^p$ convergence imply convergence in probability _(but the reverse does not hold)_.
 
+_However,_ neither almost sure convergence nor strong $L^p$ convergence implies the other in general. For example:
+- If $D_N$ are independent Bernoulli random variables with $P(D_N=1)=1/N$, then $E[|D_N|^p]=1/N\to 0$, but $D_N=1$ infinitely often almost surely.
+- If $U$ is uniform on $(0,1)$ and $D_N=N^{1/p}\mathbf{1}_{\{U<1/N\}}$, then $D_N\to 0$ almost surely, but $E[|D_N|^p]=1$.
+
 ---
 <br/>
 <b>Numerically weak convergence</b>
@@ -4553,6 +4569,8 @@ E[\phi(Y_T^N)]\longrightarrow E[\phi(Y_T^0)],
 $$
 
 _Intuition:_ while strong convergence tests if the paths are close, weak convergence tests if the statistics of the path _(for example expected value)_ are similar.
+
+At a fixed $N$, zero strong error means $Y_T^N=Y_T^0$ almost surely, so the weak error is zero for every test function with finite expectations; independence is not needed. The converse is false: independent, non-degenerate random variables can have the same distribution and hence zero weak error while having positive strong error. For convergence, $L^1$ convergence implies weak convergence for Lipschitz test functions; more general test functions require additional integrability assumptions.
 
 _Similarly_ we have <b>weak convergence </b> of order $\alpha$ if for every admissible $\phi$ there is a $C_\phi$ such that:
 
@@ -4924,7 +4942,6 @@ $$
 _Note that_ for small increments both agree. _However, for large increments,_ the denominator reduces the magnitude _(also note that the increment-tamed method is still implicit)_.
 
 ```python
-
 def implicit_cubic_step(y_old, dW, h, n_newton=25):
     # Solve z + h z^3 = y_old(1+dW).
     target = y_old*(1.0 + dW)
@@ -5390,6 +5407,8 @@ _Suppose also_ that at a final time $T$, we consider a function $f$ of the state
 
 _However,_ even if the SDE is easy to write down, its solution's distribution may be difficult to calculate, therefore we look for a computable approximation.
 
+---
+<br/>
 <a id="11.1"><b>The generator operator</b></a>
 
 The generator $L$ is an operator that describes the instantaneous effect of the SDE on a smooth function $f$. _In one dimension,_ we have:
@@ -5501,8 +5520,8 @@ $$
 so since there are $T - t$ units of time remaining, this is the expected final value.
 
 ---
-
- <b>Strong approximation vs Weak Approximation</b>
+<br/>
+<b>Strong approximation vs Weak Approximation</b>
 
  Suppose $Y_T$ approximates $X_T$.
 
