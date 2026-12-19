@@ -28,7 +28,6 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
 1. [Linear Regression with housing price data](#p1)
 1. [Credit Analytics](#p2)
 1. [Deep Hedging](#p3)
-1. [Project name](#p4)
 
 <br/>
 ---
@@ -3656,7 +3655,7 @@ _To sum up...._ here a nice comparison about each architecture:
 | TCN | Causal, long memory via dilation | Return and volume forecasting |
 | Embeddings | Similar contexts, similar meanings | Text features, similar firms |
 | Transformer | Content-based pairwise interactions | Time series, cross-sections, text |
-
+<br/>
 ---
 
 ## <a id="8"><b>8 Generative AI</b></a>
@@ -3700,6 +3699,7 @@ _For example,_ in finance they can be used for:
 
 <br/>
 ---
+<br/>
 <b>Latent-Variable Models</b>
 
 A latent-variable model generates complex data from a small set of hidden factors. _For example,_ as we have seen before, a yield curve may contain interest rates for many maturities, but much of its shape can be described by three factors: level, slope, and curvature.
@@ -3856,9 +3856,13 @@ _Note also_ that with $\bar\alpha_t = \sum_{s=1}^t (1 -\eta_s)$ the sums of inde
 
 The weight of the data shrinks and the weight of the noise grows (right), so $x_T \approx \mathcal{N}(0,I)$, whatever $x_0$ was. In each coordinate $i$, since $x_0$ and $\epsilon$ are independent, $\operatorname{Var}(x_{t,i}) = \bar\alpha_t \operatorname{Var}(x_{0,i}) + (1 - \bar\alpha_t) \cdot 1$, which tends to 1 as $\bar\alpha_t \to 0$, and equals 1 for all $t$ if $\operatorname{Var}(x_{0,i}) = 1$.
 
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/forward-process.png)
+</div>
+
 _On the other hand,_ to predict the noise, we can consider the following algorithm (<b>training a diffusion model</b>):
 - draw a training sample $x_0$ at time $t \sim \operatorname{Uniform}\{1,\ldots,T\}$ and noise $\epsilon \sim \mathcal{N}(0,1)$
-- set `x_\ <- \dqrt(\bar \alpha) x_0 + \sqrt(1 - \bar alpha_t) epsilon`
+- set $x_t \leftarrow \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$
 - take a gradient step on $\|\epsilon-\epsilon_\theta(t,x_t)\|_2$ _(using mini batches and Adam in practice)_
 - repeat until converged
 
@@ -3872,12 +3876,364 @@ _On the other hand,_ to denoise step by step we can consider the following algor
 - draw $x_T \sim \mathcal{N}(0,1)$
 - for $t = T,\ldots,1$ do:
     - draw $\epsilon \sim \mathcal{N}(0,1)$ if $t > 1$, else $\epsilon = 0$
-    - assign `x<← √ 1 (︂xt − √ βt εθ(t,xt))︂+√βt ξ`;
+    - assign $x_{t-1} \leftarrow \frac{1}{\sqrt{1-\beta_t}}
+\left(x_t - \frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}
+\varepsilon_\theta(t,x_t)\right) + \sqrt{\beta_t}\,\xi$
 - return $x_0$
 
 In this case, the update  reverses one forward step: it removes the part of the predicted noise that this step added, and undoes the shrinking of the data. The fresh noise accounts for what the network cannot know: which of the many possible earlier points led to the current one.
 
-## <a id="9"><b>9 Gradient Boosted Trees</b></a>
+
+<br/>
+<b>Score-Based Models: the Score</b>
+
+The score of a density $p$ on $\mathbb{R}^d$ is the vector field that points towards higher density _(a compass towards the data!)_:
+
+$$
+s(x) = \nabla_x \log p(x) = \frac{\nabla_x p(x)}{p(x)}
+$$
+
+Since the score determines $p$, we just need this for sampling. _Indeed,_ given only the score $s = \nabla_x \log(p)$ we can generate samples from $p$ by starting from any fixed point $x_0$ or a random one and then iterating.
+
+In particular, <b>Langevin dynamics</b> give:
+
+$$
+x_{k+1} = x_k + \eta \nabla_x \log p(x_k) + \sqrt{2\eta}\,\epsilon_k, \quad \epsilon_k \sim \mathcal{N}(0,1)
+$$
+
+where the term $\eta s(x_k)$ moves toward likely data and the last one adds some randomness.
+
+_Note that_ this is the <b>Euler-Maruyama</b> scheme for $\Delta t = \eta$ of the <b>Langevin diffusion stochastic differential equation</b> $dX_t = \nabla_x \log p(X_t)\,dt + \sqrt{2}\,dW_t$ where $W_t$ is the Brownian motion. _Well..._ if you want to deep dive into the topics, I've already written extensive  <a href="https://giacomomaggiore.com/notes/20-numerical-solution-sde" target="_blank">notes on numerical solutions for stochastic differential equations</a>.
+
+_But now..._ the problem is that Langevin dynamics needs the score to move toward likely data, however we usually have only some samples from $p_{\mathrm{data}}$, not its density or gradient.
+
+Therefore, we take a clean sample and we add known Gaussian noise, so we obtain $\bar x = x + \sigma\epsilon$.
+
+Since we now know both $x$ and $\bar x$, we know the direction from the noisy point relative to the original $x$, indeed we know that:
+
+$$
+\frac{x - \bar x}{\sigma^2} = \frac{-\epsilon}{\sigma}
+$$
+
+therefore we can train $s_0(\bar x)$ to predict the direction _(i.e. such that from a noisy point the network learns how to get the direction of the original clean point)_.
+
+$$
+s_\theta(\bar x) \approx \mathbb{E}\left[-\frac{\epsilon}{\sigma}\,\middle|\,\bar x\right] = \nabla_{\bar x}\log q_\sigma(\bar x)
+$$
+
+Using <a href="" target="_blank">Tweedie's formula</a> the best estimate of the clean data is:
+
+$$
+\mathbb{E}[x\mid\bar x] = \bar x + \sigma^2\nabla_{\bar x}\log q_\sigma(\bar x)
+$$
+
+_Note that_ we previously had, from the <a href="">DDPM notes</a>, to train a network to predict $\epsilon$ rather than the score directly:
+
+$$
+\nabla_{x_t}\log p_t(x_t) \approx -\frac{\epsilon_\theta(t,x_t)}{\sqrt{1-\bar\alpha_t}}
+$$
+
+so _note that_ predicting the noise and learning a score are closely related: the predicted noise tells us which direction to move to denoise.
+
+But now... <b>why denoising gives the score?</b>
+
+To see this, suppose a network sees $Z$ and predicts $Y$, so the prediction that minimizes MSE is:
+
+$$
+s^*(z)=\mathbb{E}[Y\mid Z=z]
+$$
+
+_In our case,_ we have $Z = \bar x$ and the target is $Y = -\epsilon/\sigma$, so we have:
+
+$$
+s^*(\bar x)=\mathbb{E}\left[-\frac{\epsilon}{\sigma}\,\middle|\,\bar x\right].
+$$
+
+ Averaging these directions over the plausible origins of $\bar x$ gives:
+
+$$
+\mathbb{E}\left[-\frac{\epsilon}{\sigma}\,\middle|\,\bar x\right] = \nabla_{\bar x}\log q_\sigma(\bar x).
+$$
+
+$$
+\mathbb{E}\left[-\frac{\epsilon}{\sigma}\,\middle|\,\bar x\right] = \nabla_{\bar x}\log q_\sigma(\bar x)
+$$
+
+If we combine the two facts, we conclude why denoising score matching learns this score.
+
+We now go back to the <a href="" target="_blank">forward process</a>, we can connect the denoising score matching to the DDPM training.
+
+Indeed, the forward process produces:
+
+$$
+x_t = \underbrace{\sqrt{\bar\alpha_t}\,x_0}_{\text{scaled clean data}} + \underbrace{\sqrt{1-\bar\alpha_t}}_{\sigma_t}\,\epsilon
+$$
+
+that has the same form as $\bar x = x + \sigma\epsilon$ except for the fact that the clean/original point is scaled.  _Therefore,_ predicting the noise also estimates the score of the noisy data distribution $p_t$:
+
+$$
+s_\theta(t,x_t) = -\frac{\epsilon_\theta(t,x_t)}{\sqrt{1-\bar\alpha_t}} \approx \nabla_{x_t}\log p_t(x_t)
+$$
+
+If we substitute the score estimates into the score matching loss, we obtain:
+
+$$
+\left\|s_\theta(t,x_t) + \frac{\epsilon}{\sqrt{1-\bar\alpha_t}}\right\|^2
+= \frac{1}{1-\bar\alpha_t}\|\epsilon-\epsilon_\theta(t,x_t)\|^2
+$$
+
+so _note that_ this is the DDPM-noise prediction loss with a <b>weight depending on t</b>. _So_ the two losses share the same ideal target at each fixed noise level, though their different weighting can matter when training one network across all levels.
+
+_However,_ note that with little noise, the score is learned badly where there are few training points, but with much noise, the density fills the space and the data are blurred.
+
+To solve this, we usually train a score network for several noise levels and we sample by gradually reducing the noise level:
+- at high noise, we begin from a simple broad distribution and we use the score to explore the overall shape
+- at low noise, we refine the sample using the detailed score around the data.
+
+_Intuition:_ the high noise stages help with the global structure, the low-noise stages give the local details.
+
+---
+<br/>
+<b>Flow matching</b>
+
+Flow matching is another way to implement a generative model by starting with simple noise and transforming it into a sample similar to the data. _However,_ instead of predicting noise or learning a score, flow matching learns a <b>velocity field</b>, a function that says which direction and how fast a point should move at each time.
+
+In particular, during training, we draw a noise point $\epsilon \sim \mathcal{N}(0,1)$ and a data point $x_1 \sim p_{\mathrm{data}}$.
+
+Then, we connect them with a straight line:
+
+$$
+x_t=(1-t)\epsilon+tx_1
+$$
+
+and we consider the velocity as:
+
+
+$$
+\frac{dx_t}{dt}=x_1-\epsilon
+$$
+
+Then we choose random pairs and times and train $v_\theta(t,x_t)$ to predict the corresponding <b>line velocity</b>:
+
+$$
+\min_\theta \mathbb{E}\left[\|v_\theta(t,x_t)-(x_1-\epsilon)\|_2^2\right]
+$$
+
+_Note that_ this is an OLS regression, and so, _unlike sampling,_ training <b>does not need to solve an ODE</b> with Euler steps.
+
+After this step however, we can have many lines passing through a data point $x$ at time $t$ in different directions, so we must understand which one to get.
+
+The solution is the <b>marginal velocity</b>, given by the average of all the possible velocities weighted by their plausibility:
+
+$$
+u_t(x)=\mathbb{E}[x_1-\epsilon\mid x_t=x]
+$$
+
+The idea is that moving particles according to $\frac{dx}{dt} = u_t(x)$ reproduces the same sequence of distributions so, _starting with the noise,_ the ideal flow ends with the data distribution such that $x(0) \sim \mathcal{N}(0,1) \to x(1) \sim p_{\mathrm{data}}$.
+
+_Note that_ the claim is about the distribution of all the particles, not about individual pairing.
+
+Now consider how flow matching learns the marginal velocity. _Again,_ remember that we want to predict the line velocity $x_1 - \epsilon$, with $x_1 \sim p_{\mathrm{data}}$ and $x_t = (1-t)\epsilon + tx_1$ a point between $\epsilon$ and $x_1$.
+
+We regress the direction of each line and we get:
+
+$$
+L_{\mathrm{CFM}}(\theta)=\mathbb{E}\left[\|v_\theta(t,x_t)-(x_1-\epsilon)\|^2\right]
+$$
+
+The best least-square prediction of $x_1 - \epsilon$ from $(t,x_t)$ is then:
+
+$$
+v_\theta(t,x) \approx \mathbb{E}[x_1-\epsilon\mid t,x_t=x]=u_t(x)
+$$
+
+_Note that_ only the samples are needed: NO density, NO score, NO ODE to be solved during training.
+
+_Note also_ that the minimum loss is usually <b>nonzero</b>. Consider $Y = x_1 - \epsilon$ and the optimum $v_\theta = u_t = \mathbb{E}[Y \mid t, x_t]$ then if we use the <b>tower property</b> we have:
+
+$$
+L_{\mathrm{CFM}} =
+\underbrace{\mathbb{E}\|v_\theta(t,x_t)-u_t(x_t)\|^2}_{\text{error in learned velocity}}
++ \underbrace{\mathbb{E}\|Y-u_t(x_t)\|^2}_{\text{irreducible spread}} > 0
+$$
+
+---
+<br/>
+_To sum up..._
+
+| | DDPM  | Score SDE  | Flow matching  |
+|---|---|---|---|
+| Path | $x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\,\epsilon$ | $dX_t=f\,dt+g\,dW_t$ | $x_t=(1-t)\epsilon+tx_1$ |
+| Time | $t=0$ data, $t=T$ noise | $t=0$ data, $t=1$ noise | $t=0$ noise, $t=1$ data |
+| Network learns | Noise $\epsilon_\theta(t,x)$ | Score $s_\theta(t,x)$ | Velocity $v_\theta(t,x)$ |
+| Regression target | $\epsilon$ | $-\epsilon/\sqrt{1-\bar\alpha(t)}$ | $x_1-\epsilon$ |
+| Sampling | Markov chain (stochastic) | Reverse SDE or ODE | ODE (deterministic) |
+| Evaluations per sample | $\sim 1000$ | 10–1000 | 1–50 |
+
+_Note that_ all three networks carry the same information, _i.e._ each one is a simple function of the expected noise.
+
+---
+<br/>
+<b>Inverse problems</b>
+
+Major applications of DDPM, Score SDEs and flow matching generally include the idea of reconstructing $x \in \mathbb{R}^d$ from indirect and incomplete measurements $y = Ax + \text{noise}$, where noise is usually $\sim \mathcal{N}(0, \sigma^y I)$. _For example,_ in finance this can be a yield curve or a volatility surface from a few data points.
+
+We can therefore generalize the problem as <b>conditional generation</b> (given $y$ recover $x$).
+
+We firstly consider the <b>classical approach (one best reconstruction)</b>.
+
+The Bayes rule combines two sources of information:
+
+$$
+p(x\mid y) \propto \underbrace{p(y\mid x)}_{\text{fits the measurements}}\,\underbrace{p(x)}_{\text{looks plausible before seeing }y}
+$$
+
+so the <b>MAP (maximum a posteriori)</b> estimate selects the reconstruction with the <b>highest posterior density</b>:
+
+$$
+\hat x_{\mathrm{MAP}}=\operatorname*{argmin}_x\left\{
+\underbrace{\frac{\|Ax-y\|_2^2}{2\sigma_y^2}}_{\text{data consistency}}
++ \underbrace{R(x)}_{\text{prior / regularization}}
+\right\}
+$$
+_In contrast,_ we can consider the <b>generative approach</b> where we use a <b>distribution of reconstructions</b>.
+
+_Indeed,_ instead of manually specifying the prior $R(x)$, we train a generative model on examples of the complete objects, so it learns which curves or images are plausible.
+
+Indeed, given our observations/measurements $y$, the goal is to sample $x^{(1)},x^{(2)},\ldots\sim p(x\mid y)$.
+
+To do that, we can connect it to the <a href="" > score-based model selection</a> where the score $\nabla_x \log(p_x)$ is a compass toward higher density regions. _Again,_ Bayes' rule gives the posterior compass:
+
+$$
+\underbrace{\nabla_x\log p(x\mid y)}_{\text{posterior score}} =
+\underbrace{\nabla_x\log p(x)}_{\text{prior: plausible objects}} +
+\underbrace{\nabla_x\log p(y\mid x)}_{\text{likelihood: fit observations}}
+$$
+where the denominator $p(y)$ disappears because it doesn't depend on $x$.
+
+_In particular,_ for a Gaussian measurement model we have:
+
+$$
+\nabla_x\log p(y\mid x)=\frac{A^\top(y-Ax)}{\sigma_y^2}
+$$
+
+
+---
+
+## <a id="9"><b>9 Classification and Regression Trees </b></a>
+
+<b>Decision trees</b> are functions that transform an input $x$ into an output $y$ via a finite sequence of simple decisions. In this section, we will focus on yes/no decisions, also called <b>binary trees</b>, using CART algorithms (Classification and Regression Trees, by the homonymous book by Breiman, Friedman, Olshen and Stone from 1984).
+
+Even if single decision/regression trees are not the most powerful methods, they have several advantages, including:
+- binary trees are easy to interpret and explain $\implies$ attractive if the model needs to be trusted _(finance, medicine)_ or has to follow rules _(insurance pricing)_
+- combined with model aggregation or ensemble learning techniques, tree-based models can be very powerful.
+
+_However,_ the main problem with tree-based methods is the optimization, _i.e._ how to fit a tree to data.
+
+
+<b>Example: binary classification</b>
+
+Consider for example points $x_1, x_2,\ldots,x_m$ in $\mathbb{R}^d$ with labels $y_1, y_2,\ldots,y_m$ in $\{-1,1\}$ _(orange or blue)_ and $m = 100$. We want to find a tree classifier to separate blue and orange points.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/trees-1.png)
+</div>
+
+We can firstly fit a tree with the Python package sklearn. _In our case,_ X[0] is the X axis and X[1] the vertical one.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/trees-2.png)
+</div>
+
+Iteratively, we can split the data considering different cuts:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/trees-3.png)
+</div>
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/trees-4.png)
+</div>
+
+until we get to a <b>decision surface</b>
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/trees-surface.png)
+</div>
+
+that can then become even more complex by iterating _more and more_:
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/trees-surface-2.png)
+</div>
+
+---
+<b>Binary Trees</b>
+
+_Before starting..._ a bit of notation.
+
+We label the <b>nodes</b> of a tree with $t \in \{0,1\}^l$, with $l \in \mathbb{N}_0$ the length of the path. $l = 0$ corresponds to the empty sequence, which is the <b>root node </b> of the tree.
+
+We now define the <b>flip operator</b>. For a non-root node, $t^{\mathrm{flip}}$ keeps every bit except the last one and changes the last one _(switching 0 to 1 or vice versa since it is binary)_:
+
+$$
+t_i^{\mathrm{flip}} = t_i \quad \text{for } i < l, \qquad t_l^{\mathrm{flip}} = 1-t_l.
+$$
+
+_In this case,_ the two paths make the same decisions until the last split where they take opposite branches _(the two paths are siblings since they share the same parent)_.
+
+_On the other hand,_ we also define the <b>cut operator</b> that removes the last bit of $t$:
+
+$$
+(t_1,t_2,\ldots,t_l)^{\mathrm{cut}} = (t_1,t_2,\ldots,t_{l-1}).
+$$
+
+_The idea is that_ by removing the last decision we go one step back to the node's parent.
+
+_Furthermore,_ for $t^1$ and $t^2$, we say that:
+
+$$
+t^1 \prec t^2 \iff l_1 < l_2 \quad \text{and} \quad t_i^1 = t_i^2 \text{ for every } i \leq l_1
+$$
+
+_meaning that_ $t^1$ is a <b>strict prefix</b> of $t^2$ _(the sequence $t^2$ starts with all the bits of $t^1$ and has at least one additional bit)_.
+
+_Also,_ if they are in the same tree, $t^1$ is an <b>ancestor </b> of $t^2$ and $t^2$ is a <b>descendant</b> of $t^1$.
+
+---
+<br/>
+<b>Formal definition of Binary Trees</b>
+
+A binary tree over a feature space $\mathcal{X}$, with prediction space $\mathcal{Y}$, is given by a <b>triplet</b> $(T, P, V)$:
+
+- $T$ is a non-empty set of <b>nodes</b> contained in $\bigcup_{l=0}^{\infty}\{0,1\}^l$. For every non-root node $t \in T$, both $t^{\mathrm{cut}}$ and $t^{\mathrm{flip}}$ belong to $T$.
+- The <b>leaves</b> are $\mathcal{L} = \{t \in T : t \nprec t' \text{ for all } t' \in T\}$.
+- $P = (P_t)_{t \in T}$ assigns a region $P_t \subseteq \mathcal{X}$ to each node. The root region is $P_{()} = \mathcal{X}$. For every non-root node $t \in T$, its region and its sibling's region partition their parent region:
+
+$$
+P_t \cup P_{t^{\mathrm{flip}}} = P_{t^{\mathrm{cut}}},
+\qquad
+P_t \cap P_{t^{\mathrm{flip}}} = \emptyset.
+$$
+
+- $V = (\hat y_t)_{t \in \mathcal{L}}$ assigns a prediction $\hat y_t \in \mathcal{Y}$ to each leaf.
+
+Repeatedly taking the parent of any node shows that $() \in T$. A node that is not a leaf has both children in $T$. If $T$ is infinite, we also require every $x \in \mathcal{X}$ to belong to a leaf region, so every input reaches a prediction. For a finite tree, this follows from the partition conditions.
+
+The leaf regions therefore form a partition of $\mathcal{X}$, and the tree encodes the function $f : \mathcal{X} \to \mathcal{Y}$ given by $f(x) = \hat y_t$ for the unique leaf $t$ such that $x \in P_t$. When $\mathcal{Y} \subseteq \mathbb{R}^k$, this can also be written as:
+
+$$
+f(x) = \sum_{t \in \mathcal{L}} \hat y_t\,\mathbf{1}_{P_t}(x).
+$$
+
+_Intuition:_ $T$ describes the tree's structure, $P_t$ contains the inputs that reach node $t$, and $\hat y_t$ is the prediction at leaf $t$. The sum is over leaves, not all nodes, because an input also belongs to the regions of its leaf's ancestors.
+
+_For example,_ suppose $\mathcal{X} \subseteq \mathbb{R}^d$ and $T = \{(),0,1\}$. For a threshold $a$, let $P_0 = \{x \in \mathcal{X}: x_1 \leq a\}$ and $P_1 = \{x \in \mathcal{X}: x_1 > a\}$. The leaves are $0$ and $1$: the tree predicts $\hat y_0$ for inputs in $P_0$ and $\hat y_1$ for inputs in $P_1$.
+
+SLIDE 18 WIP
+
+---
+
 
 ## <a id="10"><b>10 Dimensionality Reduction and Autoencoders</b></a>
 
@@ -3927,17 +4283,17 @@ In this case, the update  reverses one forward step: it removes the part of the 
 
 
 ---
+<br/>
+<b>Additional Related Resources</b>
 
-<b>Additional Relaed Rersouces</b> 
-
--<a href="https://karpathy.github.io/2026/02/12/microgpt/" TARGET="_blank">Microgpt, Andrei Jarpathy</a>
-
-
-
+- <a href="https://karpathy.github.io/2026/02/12/microgpt/" TARGET="_blank">Microgpt, Andrej Karpathy</a>
+- <a href="https://karpathy.ai/zero-to-hero.html" target="_blank">Neural Networks: Zero to Hero, Andrej Karpathy</a>
 
 
+
+<br/>
 ---
-
+<br/>
 ## <b>Projects </b>
 
 All the projects were assigned during the course and self-made in groups. The code is fully available and reproducible on <a href="https://github.com/giacomomaggiore/ml-finance-insurance" target="_blank">GitHub here.</a>
