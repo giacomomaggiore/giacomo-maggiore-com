@@ -1,0 +1,252 @@
+---
+image: '/images/blog/ombrello-wall-street.png'
+title: 'Hedging: formulas, networks and paths'
+publishedAt: '2026-12-23'
+summary: ''
+---
+
+## <b>Premiums, umbrellas and Black-Scholes</b>
+
+I've always liked <b>the idea behind hedging</b>: sell a bet, collect a sum and invest it so that, _once the outcome is known and regardless of what it is,_ the value of the investment exactly matches the amount owed to the bettor.
+
+_If we look at hedging this way..._ the same concept can be applied to many aspects of life, <b>well beyond the stock market</b>, betting or insurance: the idea is still to estimate future outcomes and act accordingly, so as to be "covered" _(hedged)_ in any possible scenario.
+
+_Conversely,_ we can view the "premium" paid by the bettor as the <b>cost of protection</b>, where... _in the absence of arbitrage and in efficient markets,_ after accounting for any risk premium, both parties have zero expected value.
+
+Following this reasoning and these assumptions, any form of protection, _whether partial or complete,_ can be viewed as hedging: the price of an umbrella reflects the seller's cost of "building" the protection, following the same logic by which a company accepts a cost today to hedge the currency risk of a future sale.
+
+However, _at least_ two problems arise:
+- we don't live in <b>fully efficient, arbitrage-free markets</b>
+- for the seller, figuring out what/when/how to act to protect themselves is <b>anything but simple</b>, whether dealing with bets, European calls or insurance products.
+
+_In financial markets,_ both problems were <s>almost</s> elegantly solved by <a href="https://www.nobelprize.org/prizes/economic-sciences/1997/summary/" target="_blank" rel="noopener noreferrer">Black and Scholes</a>, who in 1973, with the paper <a href="https://doi.org/10.1086/260062" target="_blank" rel="noopener noreferrer">"The Pricing of Options and Corporate Liabilities"</a> _(despite its initial rejection by numerous journals)_, cut straight to the chase by proposing a pricing model with fairly rigid and unrealistic assumptions that nevertheless <b>works surprisingly well</b>.
+
+_<s>Un</s>fortunately..._ the literature has evolved: <a href="https://doi.org/10.1093/rfs/6.2.327" target="_blank" rel="noopener noreferrer">Heston</a>, _for example,_ proposes a model in which the underlying's volatility is not constant and includes stochastic components and, _although it remains incomplete and limited,_ this formulation gives rise to the comparison proposed here.
+
+_So, given the same underlying mathematical theory,_ how do Heston's <b>theoretical delta hedging</b>, <b>deep hedging</b> and a <b>linear signature-based strategy </b>perform, and where do they differ, when hedging a European call simulated using both purely synthetic data and historical SPY prices?
+
+---
+
+### <b>Covid crash</b>
+
+To find out, let's start with a short story.
+
+On March 4, 2020, a trader<b> writes a call </b> _(synthetic, 21-day ATM)_ on <a href="https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy" target="_blank" rel="noopener noreferrer">SPY</a> and collects a model premium of 3.63 per 100 of the initial adjusted price. 
+On April 2, the price, initially normalized to 100, closes at 80.9, the call expires worthless and the trader owes the buyer nothing. _Nevertheless,_ the trader incurs a loss relative to the initial value of the underlying: 2% with the signature, 5% with Heston and 6% with the network.
+
+![SPY contract from March 4 to April 2, 2020: price, positions and hedge values](/images/blog/article-spy-march-2020-en.png)
+
+While the payoff paid depends only on the final price, the result of the hedge is <b>path dependent</b>, _i.e._ it depends on the holdings $h_t$ of the underlying for each trading day $t$.
+
+For the unfortunate <a href="https://en.wikipedia.org/wiki/Option_style" target="_blank" rel="noopener noreferrer">European call</a>: initially, all three strategies buy SPY by borrowing cash but, as the price falls further, these positions lose more value than the premium collected, resulting in a <b>loss</b> even though the call ends out of the money.
+
+---
+
+## <b>Mr. Steven L. Heston</b>
+
+
+_Covid aside,_ a brief, not too technical but necessary intro: the entire comparison relies on the <b>Heston model</b> to model a stock's price and variance as <b>stochastic processes</b>, given $S_0$ as the initial price, $\mu$ as the long-term drift, $v_t$ as the variance, $\theta$ as the expected long-term variance and $\kappa$ as the "strength" with which variance returns to its expected level.
+
+$$
+\begin{aligned}
+\frac{dS_t}{S_t} &= \mu\,dt + \sqrt{v_t}\,dW_t^S, \\
+dv_t &= \kappa(\theta-v_t)\,dt + \xi\sqrt{v_t}\,dW_t^v, \\
+dW_t^S\,dW_t^v &= \rho\,dt.
+\end{aligned}
+$$
+
+
+![Heston paths and variance estimates](/images/blog/article-heston-paths.png)
+<small><i>25 simulated paths. Variance estimated from the previous 21 returns $\neq$ the model's latent instantaneous variance </i></small>
+
+A <b>European call option</b>, on the other hand, is defined as the right _(but not the obligation)_ to buy an underlying _(in this case, the stock!)_ at maturity $T$ for a fixed price $K$. _As a result,_ the option's payoff at maturity is:
+
+$$
+H = \max(S_T-K, 0).
+$$
+
+
+Now consider the perspective of someone who sells _(writes)_ a call, receiving a sum of money <b>(premium)</b> from the buyer and committing to pay them the difference $S_T - K$ at maturity $T$ when it is positive.<br/>
+With the sum received, however, the seller must hedge: that is, invest the money in the underlying so as to have, _in expected value,_ the funds needed to pay the price difference.
+
+_Again,_ the hard part is still estimating <b>how much and when to buy</b> to hedge, _i.e._ calculating, _on each trading day $t$ between issuance and maturity,_ the number of shares _(shares/holdings)_ of the underlying such that the hedging error at maturity $E_T$ is zero:
+
+$$
+E_T=p+\sum_{t=0}^{T-1}h_t(S_{t+1}-S_t)-\max(S_T-K,0),
+\qquad e_T=\frac{E_T}{S_0}.
+$$
+
+Where $p$ is the initial premium, $h_t$ is the position held from $t$ to $t+1$ and $e_T$ is the normalized error, assuming zero interest rate and costs.
+
+_Going into a little more detail..._ each strategy was used to hedge an initially <b>at-the-money</b> European call with a 21-day maturity, in the following scenarios:
+- simulating stock prices purely synthetically using the Heston model
+- applying the rules learned from simulations calibrated through 2019 to SPY prices from 2020 onward.
+
+Technical details and implementation are available in the <a href="https://github.com/giacomomaggiore/financial-analyses/tree/main/08_HEDGING" target="_blank" rel="noopener noreferrer">project's GitHub repo</a>.
+
+---
+
+## <b>Delta hedging</b>
+
+From a theoretical point of view, Heston delta hedging simply calculates the <b>price sensitivity</b> of the call to a change in the price of the underlying, _i.e._ $\Delta_t = \partial V_t / \partial S_t$ while holding the estimated variance constant.
+
+_Without an analytical formula, however,_ this sensitivity can be well approximated using Monte Carlo simulations:
+
+
+$$
+\widehat\Delta_t = \frac{1}{M}\sum_{j=1}^{M}
+\mathbf{1}_{\{S_T^{(j)}>K\}}\frac{S_T^{(j)}}{S_t}.
+$$
+
+Where $S_T^{(j)}$ is the price at maturity in simulation $j$.
+
+Note, however, that assuming stochastic volatility <b>does not guarantee perfect hedging</b>: _unlike Black-Scholes,_ stocks and cash are not enough to eliminate risk entirely.
+
+_Note also_ that there are numerous formulas, including semi-analytical ones, for estimating $\widehat\Delta_t$. Starting from the <b>characteristic function</b> of the log-price, for example, one can _"easily"_ derive the call price and its sensitivity as:
+
+$$
+C=S_t e^{-q\tau}P_1-Ke^{-r\tau}P_2,\qquad \Delta=e^{-q(T-t)}P_1.
+$$
+
+where $P_1 = \mathbb{P}[S_T > K]$, $P_2 = \mathbb{Q}[S_T > K]$ _(risk neutral)_ are calculated using <b>numerical integrals</b>. 
+
+_In our case,_ with $r = q = 0$, the formula simplifies to $C = S_t P_1 - KP_2$ and $\Delta = P_1$ but, for the analysis below, we still prefer a Monte Carlo approach _(despite sampling and discretization errors!)_.
+
+---
+
+## <b>Deep Hedging</b>
+
+The deep hedging strategy makes things slightly more complicated: the model is "trained" on synthetic prices calibrated to historical data so as to return, _for each trading day,_ the number of shares.
+
+$$
+h_n=f_\theta(n/21,S_n/S_0-1,\widehat v_n/0{,}04)
+$$
+
+A "small" <a href="https://github.com/karpathy/nn-zero-to-hero" target="_blank" rel="noopener noreferrer">feed-forward neural network</a> learns <b>nonlinear</b> and state-dependent relationships through 3 layers: an input layer (3 inputs x $K$ neurons + $K$ biases $ =4K$ parameters), a nonlinear hidden layer ($K \times K + K$ parameters) and an output layer ($K \times 1 + 1 = K+1$ parameters).
+
+At each training step, using the <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener noreferrer">Adam optimizer</a>, the network produces a position for each day $t$ using the information available up to $t$, calculates the hedging error at $T$ and updates the $K^2+6K+1$ parameters based on the learning rate.
+
+_(For SPY: $K = 16$ neurons $\implies$ 353 parameters and a checkpoint selected at 4,950 steps; for Tesla: $K = 32$ $\implies$ 1,217 parameters and a checkpoint at 3,680 steps. Training involves 5,000 steps per candidate and a learning rate of $0{,}003$.)_
+
+---
+## <b>Linear regression on the Signature Transform</b>
+
+_Finally,_ the idea behind the <a href="https://arxiv.org/abs/2508.02759" target="_blank" rel="noopener noreferrer">signature transform</a> is, _given a process,_ to capture the <b>interactions between the states of the process</b> through iterated integrals.
+
+$$
+\operatorname{Sig}(X)_{0,t}
+= \left(1,\; \int_0^t dX_{u_1},\;
+\int_{0<u_1<u_2<t} dX_{u_1}\otimes dX_{u_2},\;\ldots\right).
+$$
+
+Where $X$ represents the observed path and $\otimes$ the <a href="https://it.wikipedia.org/wiki/Prodotto_tensoriale">tensor product</a>.
+
+The underlying mathematics and theorems aren't that complex but, _for the purposes of this project,_ the intuition that the signature takes into account the current price and <b>how</b> it got there is enough: for each trading day, the model calculates holdings through <b>regression</b>, as a linear combination of the current variance and the signature components of the observed path up to $t$ of time, normalized price and estimated variance.
+
+The regression is then fitted on a training set of simulated paths; a separate validation set selects the signature depth and the <b>ridge penalty.</b>
+
+---
+
+## <b>Welcome to Montecarlo!</b>
+
+In an initial synthetic test with prices simulated using Heston, the selected neural network achieves a lower RMSE than delta hedging and the signature.
+
+| Strategy | RMSE / initial price | Median absolute error / initial price |
+|---|---:|---:|
+| Heston delta | 0.927% | 0.533% |
+| Deep hedging | 0.817% | 0.384% |
+| Linear signature | 1.102% | 0.603% |
+
+
+_Unsurprisingly,_ the network's performance depends heavily on its <b>number of iterations</b>: on a logarithmic scale, the network makes its first progress after about 150–200 steps and then improves more slowly and with fluctuations, _without a discernible linear or logarithmic law,_ in both training and validation.
+
+
+![Neural network MSE during training](/images/blog/article-neural-learning.png)
+
+Looking instead at the <b>sensitivity </b>of the various models to the variance of the underlying, the performance "gap" between the strategies changes substantially depending on the regime.
+
+_In particular,_ the <b>signature's error increases</b> rapidly as the long-term variance of the underlying rises, partly because a few extremes produce large errors. _In this case,_ the strategies are not retrained and the variance "stress tests" check their ability to <b>extrapolate</b> beyond the training regime. At an annualized long-term variance of 1, _for example,_ the 5 worst paths account for 86% of the sum of squared errors: _excluding them,_ RMSE drops from 47% to 17%.
+
+The idea is that the signature, _being "trained" on a variance regime estimated from historical data,_ uses second-degree features that, _in "explosive" scenarios,_ can lead to <b>extreme positions</b> despite Ridge regularizing and penalizing the regression coefficients.
+
+![Error sensitivity to long-term variance](/images/blog/article-variance-sensitivity.png)
+
+---
+
+## <b>80 calls and a black swan</b>
+
+Looking instead at historical SPY prices and 80 contracts, the signature reports the lowest RMSE and the neural network the lowest median absolute error.
+
+| Strategy | RMSE / initial price | Median absolute error / initial price |
+|---|---:|---:|
+| Heston delta | 1.180% | 0.464% |
+| Deep hedging | 1.233% | 0.310% |
+| Linear signature | 1.053% | 0.600% |
+
+The story of <a href="https://www.theguardian.com/business/2020/mar/09/global-stock-markets-post-biggest-falls-since-2008-financial-crisis" target="_blank" rel="noopener noreferrer">March 2020 </a> nevertheless has a considerable impact on the comparison: _excluding it,_ the RMSE across the remaining 79 contracts becomes approximately 1.020% for Heston, 1.018% for the network and 1.034% for the signature, putting the network back ahead of the other two.
+
+The strategies also differ in the volumes they trade in the market: <b>average turnover</b> _($\approx$ total traded value normalized by $S_0$)_ varies considerably by strategy _(Heston: 1.97, network: 1.76, signature: 1.00)_ and, in the presence of non-zero transaction costs, _(or other market "frictions")_ could affect the hedging error and consequently change their relative performance.
+
+The signature in particular rebalances every day like all the other strategies, but trades <b>less value</b>: _on the one hand,_ this reduces potential transaction costs; _on the other,_ it means a less responsive and more "conservative" approach: in the SPY group with the highest initial variance, for example, the signature has the best RMSE (1.377%), but the <b>worst median absolute error</b> (0.935%).
+
+![Normalized price and daily positions for the first synthetic contract on historical SPY prices](/images/blog/article-spy-first-contract-holdings.png)
+
+---
+
+## <b>Elon against everyone</b>
+
+Considering a more volatile underlying _(pick one: <a href="https://www.tesla.com/" target="_blank" rel="noopener noreferrer">TESLA</a>),_ and recalibrating both the network and the regression, <b>the hedging error worsens for all strategies</b>.
+
+
+| Strategy (80 Tesla contracts) | RMSE / initial price | Median absolute error / initial price |
+|---|---:|---:|
+| Heston | 2.316% | 1.346% |
+| Tesla network | 2.419% | 1.223% |
+| Tesla signature | 3.371% | 2.376% |
+| Transferred SPY network | 3.749% | 1.735% |
+
+_Unsurprisingly,_ retraining the network changes the comparison: the SPY model transferred directly to Tesla comes last by RMSE, but after retraining, the Tesla network beats the signature across all variance clusters and comes close to Heston.
+
+The benefit comes mainly from the fact that retraining the network reduces some very large errors _(tail events)_, which are nevertheless "handled" better by Heston _(RMSE lower by 10 basis points)._ Compared with SPY, the contrast between network and signature is clearer for Tesla: while the signature had the best RMSE for SPY mainly thanks to a few extreme episodes, in the latter case the network has both a better RMSE and a better median absolute error.
+
+![RMSE of SPY and Tesla contracts by initial variance group](/images/blog/historical_variance_groups.png)
+
+![Median absolute error of SPY and Tesla contracts by initial variance group](/images/blog/historical_variance_median_absolute_error.png)
+
+
+---
+
+## <b>All models are wrong but some are useful</b>
+
+Starting with an umbrella and betting slips, passing through Covid and bringing up <a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer">Musk... </a>we still can't draw conclusions _(and why should we?)_.
+
+The idea is to present three different strategies, with different parameters and assumptions, rather than declare <b>Pareto-superiority</b>: different models perform differently depending on the market regime and behave differently in response to extreme movements in the underlying. 
+
+Each strategy could be refined further, especially the network and the signature, to model <b>loss functions closer to reality</b> _(i.e. by considering the median error, optimizing for VaR or introducing a turnover cost into the model)_, expanding the training data set and, above all, making it more granular: _due to clear limitations in the data,_ no model considers intraday movements of the underlying, resulting in an unrealistic oversimplification.
+
+Still:
+
+- the study is <b>as interesting as it is useless</b> _(but that applies to most research!)_ and I have some doubts that <b>over-complicating</b> the models can lead to more "realistic" and practical results
+- I have no idea how hedging is done on an actual trading desk
+- I've surely missed something, _being neither a mathematician, nor a quant, nor an ML expert._
+
+Cheers!
+
+![RMSE of SPY and Tesla contracts by initial variance group](/images/blog/ombrello-wall-street.png)
+
+
+---
+<br />
+
+
+
+<b>Some <s>not so</s> technical resources and references</b>:
+
+- <a href="https://github.com/giacomomaggiore/financial-analyses/tree/main/08_HEDGING" target="_blank" rel="noopener noreferrer">Project notebook and methodology on GitHub</a>
+- <a href="https://giacomomaggiore.com/notes/19-machine-learning-finance-insurance" target="_blank" rel="noopener noreferrer">Notes on machine learning, neural networks and deep hedging</a>
+- <a href="https://giacomomaggiore.com/notes/21-seminar-computational-finance" target="_blank" rel="noopener noreferrer">Notes on the signature transform in computational finance</a>
+- <a href="https://doi.org/10.1093/rfs/6.2.327" target="_blank" rel="noopener noreferrer">Heston (1993): option pricing with stochastic volatility</a>
+- <a href="https://arxiv.org/abs/1802.03042" target="_blank" rel="noopener noreferrer">Bühler et al.: Deep Hedging</a> - neural hedging with market frictions.
+- <a href="https://arxiv.org/abs/2004.08891" target="_blank" rel="noopener noreferrer">Ruf and Wang: Hedging with Linear Regressions and Neural Networks</a> - comparing neural and simpler hedging rules.
+- <a href="https://arxiv.org/abs/2508.02759" target="_blank" rel="noopener noreferrer">Abi Jaber and Gérard: Hedging with memory</a> - signatures for path-dependent hedging.
+

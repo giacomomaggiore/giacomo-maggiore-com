@@ -17,11 +17,11 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
 - [Logistic Regression](#4)
 - [Kernel Methods](#5)
 - [Neural Networks](#6)
-- [Classification and Regression Trees](#7)
-- [Bagging and Random Forests](#8)
-- [Gradient Boosted Trees](#9)
-- [Dimensionality Reduction and Autoencoders](#10)
-- [Generative Models](#11)
+- [Classification and Regression Trees](#9)
+- [Bagging and Random Forests](#10)
+- [Gradient Boosted Trees](#11)
+- [Dimensionality Reduction and Autoencoders](#8)
+- [Generative Models](#8)
 
 ## <b>Projects</b>
 
@@ -275,9 +275,9 @@ A hypothesis class is a family $\mathcal{H}$ of measurable functions $f: \mathca
 - all affine functions _(i.e. weighted sums of features $X_i$)_
 - second-order polynomials
 - <a href="https://en.wikipedia.org/wiki/Spline_(mathematics)" target="_blank">splines</a>  (local polynomial pieces joined together, producing a smooth flexible curve)
-- trees _(sequential if-then rules with piecewise constant regions)_
-- support vector machines _(separate classes with a maximum-margin boundary)_
-- neural networks _(several nonlinear transformations)_
+- <a href="#9">trees</a> _(sequential if-then rules with piecewise constant regions)_
+- <a href="#5">support vector machines</a> _(separate classes with a maximum-margin boundary)_
+- <a href="#6">neural networks</a> _(several nonlinear transformations)_
 
 Ideally, we would like to minimize $\mathbb{E}[\ell(f(X),Y)]$ over all measurable functions $f$.
 
@@ -1061,7 +1061,7 @@ $$
 \min_{0 \leq i_1,\ldots,i_d \leq n} h(i_1/n,\ldots,i_d/n) \leq h(\bar x) \leq h(x^*) + \frac{L\sqrt{d}}{2n}
 $$
 
-This tells us how much worse the grid solution can be than the optimum solution $x^*$.
+This tells us how much worse the grid solution can be than the optimal solution $x^*$.
 
 Note that, if we want an <b>accuracy</b> of $\epsilon > 0$, we need:
 
@@ -1677,7 +1677,7 @@ _We initially recall that_ in regression we want to find a function f(x) that pr
 
 In particular, the goal of SVR is to find a hyperplane $(w, b) \in \mathcal{H} \times \mathbb{R}$ that best approximates the relationship between the <b>lifted inputs $\Phi(x)$</b> in $\mathcal{H}$ _(the feature map)_ and the <b>continuous output</b> $y \in \mathbb{R}$.
 
-In this setting, we also notice that the model is not linear in the original space, but this becomes linear in the lifted space, as $f(x) + b = \langle w, \Psi(x)\rangle + b$.
+In this setting, we also notice that the model is not linear in the original space, but it becomes linear in the lifted space, as $f(x) + b = \langle w, \Psi(x)\rangle + b$.
 
 <b>Tube-SVR</b> looks for a hyperplane that keeps the predictions in an $\epsilon$-wide tube around the fitted function. Deviations inside the tube ($|y_i - \langle w, \Psi(x_i)\rangle - b| \leq \epsilon$) do not bring any penalty, but deviations outside the tube are penalized in proportion to their distance from the boundary.
 
@@ -2017,7 +2017,7 @@ $$
 where $W^\dagger$ is the <b>pseudoinverse</b> of $W$.
 
 
-_Secondly,_ we can opt for <b>preconditioning methods</b>. A popular method is called <b>FALKON</b> (see <a href="https://arxiv.org/abs/1705.10958" target="_Blank" rel="noopener noreferrer">FALKON: An Optimal Large Scale Kernel Method</a>, Rudi et al.). To illustrate preconditioning, let $A = K_m + \lambda m I_m$ and consider an ideal preconditioner $B$ and a vector $z$ such that:
+_Secondly,_ we can opt for <b>preconditioning methods</b>. A popular method is called <b>FALKON</b> (see <a href="https://arxiv.org/abs/1705.10958" target="_blank" rel="noopener noreferrer">FALKON: An Optimal Large Scale Kernel Method</a>, Rudi et al.). To illustrate preconditioning, let $A = K_m + \lambda m I_m$ and consider an ideal preconditioner $B$ and a vector $z$ such that:
 
 $$
 BB^T = A^{-1}, \qquad B^TABz = B^Ty.
@@ -3090,7 +3090,7 @@ _Furthermore,_ note that many RNN architectures are possible and input and outpu
 <br/>
 <b>GARCH: volatility clustering</b>
 
-We now spend some time to deep dive into the GARCH(1,1) model (<b>Generalized AutoRegressive Conditional Heteroskedasticity</b>).
+We now spend some time diving deep into the GARCH(1,1) model (<b>Generalized AutoRegressive Conditional Heteroskedasticity</b>).
 
 The motivation behind this is that stock returns are often nearly uncorrelated, while squared returns can be autocorrelated and their autocorrelation can decay slowly _(i.e. large moves follow large moves, so the sizes of tomorrow's returns and their variance given the past can be predictable)_. Therefore, we can model variance $\sigma_t^2$ as a function of past squared returns.
 
@@ -3364,7 +3364,7 @@ Then, with <b>embeddings</b>, we map each id to a learned vector $x \in \mathbb{
 ![Bias variance tradeoff](/images/notes/third-semester/token-2.png)
 </div>
 
-_Note that_ there are different options to tokenize a word, so often there's the need of a compromise.
+_Note that_ there are different options to tokenize a word, so often there's a need for a compromise.
 
 _Indeed,_ each token in $\mathcal{V}$ needs its own embedding vector, learned from the texts in which it occurs: a huge vocabulary has many rare tokens with few examples. And the cost of the network grows with the number of tokens per text: very short tokens make long sequences. Subwords lie in between and are used by modern language models.
 
@@ -3412,7 +3412,7 @@ $$
 $$
 
 
-_The idea is that_ we do <b>logistic regression</b> for "is $c$ a real neighbour of $w$": real pairs get large scores $u_c^T v_w$, so words with similar neighbours get similar vectors $v_w$. _Also note that_ this is <b>self-supervised</b> since the model gets raw text _without_ labels.
+_The idea is that_ we do <b><a href="#4">logistic regression</a></b> for "is $c$ a real neighbour of $w$": real pairs get large scores $u_c^T v_w$, so words with similar neighbours get similar vectors $v_w$. _Also note that_ this is <b>self-supervised</b> since the model gets raw text _without_ labels.
 
 <b>The Geometry of Word Embeddings</b>
 
@@ -3453,7 +3453,7 @@ In <a href="https://arxiv.org/abs/1409.0473" target="_blank">Neural Machine Tran
 
 In this case, we can consider the current state $h_t$ as the query $q$ (what is the output looking for?), and each $h_s$ as both key $k_s$ (what does it contain?) and value $v_s$ (what does it pass on?). Transformers drop the RNN and compute separate $q$, $k_s$, $v_s$ from the inputs $x_t$, $x_s$ with learned matrices.
 
-Then, from an intuition of Vaswani et al. in 2017, we can measure how well each key $k_s$ matches the query $q$ by a scaled dot product for $q \in \mathbb{R}^{d_k}$ and pairs $(k_s, v_s)_{s=1}^T$:
+Then, from an intuition of <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al. in 2017</a>, we can measure how well each key $k_s$ matches the query $q$ by a scaled dot product for $q \in \mathbb{R}^{d_k}$ and pairs $(k_s, v_s)_{s=1}^T$:
 
 $$
 \operatorname{Att}(q, (k_s, v_s)_s)
@@ -3570,12 +3570,12 @@ $$
 
 So we have a probability vector over $\mathcal{V}$ and with training we can therefore minimize the cross-entropy $-\sum_t \log p_\theta(w_t \mid w_{<t})$, i.e. doing next token prediction.
 
-<b>Large language models </b> (GPT [Brown et al., 2020]) are such Transformers with $10^9$ to $10^{12}$ parameters; encoder models (BERT [Devlin et al., 2019]) use no causal mask, so every position attends to the whole text, past and future.
+<b>Large language models </b> (GPT [<a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Brown et al., 2020</a>]) are such Transformers with $10^9$ to $10^{12}$ parameters; encoder models (BERT [<a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener noreferrer">Devlin et al., 2019</a>]) use no causal mask, so every position attends to the whole text, past and future.
 
 We list now some applications of transformers in finance:
-- <b>time-series forecasting</b>: with input $X \in \mathbb{R}^{T\times d}$ with past returns, volatilities, volumes, macro and calendar features; causal self-attention; output: next-period return, volatility or quantiles. The Temporal Fusion Transformer [Lim et al., 2021] combines LSTMs, gating and interpretable attention for multi-horizon forecasts.
+- <b>time-series forecasting</b>: with input $X \in \mathbb{R}^{T\times d}$ with past returns, volatilities, volumes, macro and calendar features; causal self-attention; output: next-period return, volatility or quantiles. The Temporal Fusion Transformer [<a href="https://arxiv.org/abs/1912.09363" target="_blank" rel="noopener noreferrer">Lim et al., 2021</a>] combines LSTMs, gating and interpretable attention for multi-horizon forecasts.
 - <b>cross-sectional attention</b>: treat the $N$ assets at date $t$ as the “sequence” (no positional encoding, no mask): the prediction for one stock can use information from related stocks, and permutation equivariance is now a desirable property.
-- <b>financial text</b>: sentiment of news, earnings calls and filings, e.g. FinBERT [Araci, 2019] or BloombergGPT [Wu et al., 2023] $\implies$ text-based features and trading signals.
+- <b>financial text</b>: sentiment of news, earnings calls and filings, e.g. FinBERT [<a href="https://arxiv.org/abs/1908.10063" target="_blank" rel="noopener noreferrer">Araci, 2019</a>] or BloombergGPT [<a href="https://arxiv.org/abs/2303.17564" target="_blank" rel="noopener noreferrer">Wu et al., 2023</a>] $\implies$ text-based features and trading signals.
 
 Below is an example of <b>forecasting intraday trading volume</b> with PyTorch. In particular, we consider simulated log-volume of 5-minute intervals with $V_{d,i} = 8 + s(i) + a_d + \mu_{d,i}$ with an intraday U-shape $s$ and a persistent daily level $a_d$ and AR(1) fluctuations.
 
@@ -3749,7 +3749,7 @@ V(\theta,\phi) =
 + \underbrace{\mathbb{E}_{z\sim\mathcal{N}(0,I_k)}[\log(1-D_\phi(G_\theta(z)))]}_{\text{score generated data as fake}}.
 $$
 
-_Note that_ this is the same idea as in the <b>binary classification log-likelihood</b> in logistic regression.
+_Note that_ this is the same idea as in the <b>binary classification log-likelihood</b> in <a href="#4">logistic regression</a>.
 
 _Given this,_ $D_\phi$ maximizes its objective, while the generator tries to minimize it by changing its outputs so that the discriminator scores them as real, so we have:
 
@@ -3838,6 +3838,7 @@ _In this way,_ we do <b>not need to invert</b> the networks $a, b$. _Furthermore
 
 ---
 <br/>
+<a id="diffusion-models"></a>
 <b>Diffusion Models</b>
 
 The starting idea behind diffusion models is <b>"destroy the data, then learn to repair it"</b>. To do that, we start from data and we add a little noise many times _(forward process)_.
@@ -3847,12 +3848,12 @@ Similarly, undoing all the noise at once is hard, but undoing <b>one small step<
 _In particular,_ a <b>Markov Chain</b> adds noise to $x_0 \sim p_{\mathrm{data}}$ for $t = 1,\ldots,T$ such that we have
 
 $$
-x_t = \sqrt{1 - \beta}x_{t-1} + \sqrt{\beta}\,\epsilon_t
+x_t = \sqrt{1 - \beta_t}x_{t-1} + \sqrt{\beta_t}\,\epsilon_t
 $$
 
-with $\epsilon_t \sim \mathcal{N}(0,1)$ and $\beta$ noise schedule from $10e{-4}$ to $0.02$ with $T = 1000$. _Note that_ for standardized data the factor $\sqrt{1-\beta}$ keeps the variance at 1.
+with $\epsilon_t \sim \mathcal{N}(0,1)$ and $\beta_t$ noise schedule from $10^{-4}$ to $0.02$ with $T = 1000$. _Note that_ for standardized data the factor $\sqrt{1-\beta_t}$ keeps the variance at 1.
 
-_Note also_ that with $\bar\alpha_t = \sum_{s=1}^t (1 -\eta_s)$ the sums of independent Gaussians give $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$.
+_Note also_ that with $\bar\alpha_t = \prod_{s=1}^t (1 -\beta_s)$ the sums of independent Gaussians give $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\epsilon$.
 
 The weight of the data shrinks and the weight of the noise grows (right), so $x_T \approx \mathcal{N}(0,I)$, whatever $x_0$ was. In each coordinate $i$, since $x_0$ and $\epsilon$ are independent, $\operatorname{Var}(x_{t,i}) = \bar\alpha_t \operatorname{Var}(x_{0,i}) + (1 - \bar\alpha_t) \cdot 1$, which tends to 1 as $\bar\alpha_t \to 0$, and equals 1 for all $t$ if $\operatorname{Var}(x_{0,i}) = 1$.
 
@@ -3866,7 +3867,7 @@ _On the other hand,_ to predict the noise, we can consider the following algorit
 - take a gradient step on $\|\epsilon-\epsilon_\theta(t,x_t)\|_2$ _(using mini batches and Adam in practice)_
 - repeat until converged
 
-_Therefore,_ knowing the noise means knowing the clean data: `ˆx0=(xt− 1−α ̄tεθ(t,xt))/ α ̄t`.
+_Therefore,_ knowing the noise means knowing the clean data: $\hat{x}_0 = \frac{x_t - \sqrt{1-\bar\alpha_t}\,\epsilon_\theta(t,x_t)}{\sqrt{\bar\alpha_t}}$.
 
 <div align = "center">
 ![Bias variance tradeoff](/images/notes/third-semester/noise-ho.png)
@@ -3878,13 +3879,14 @@ _On the other hand,_ to denoise step by step we can consider the following algor
     - draw $\epsilon \sim \mathcal{N}(0,1)$ if $t > 1$, else $\epsilon = 0$
     - assign $x_{t-1} \leftarrow \frac{1}{\sqrt{1-\beta_t}}
 \left(x_t - \frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}
-\varepsilon_\theta(t,x_t)\right) + \sqrt{\beta_t}\,\xi$
+\varepsilon_\theta(t,x_t)\right) + \sqrt{\beta_t}\,\epsilon$
 - return $x_0$
 
 In this case, the update  reverses one forward step: it removes the part of the predicted noise that this step added, and undoes the shrinking of the data. The fresh noise accounts for what the network cannot know: which of the many possible earlier points led to the current one.
 
 
 <br/>
+<a id="score-based-models"></a>
 <b>Score-Based Models: the Score</b>
 
 The score of a density $p$ on $\mathbb{R}^d$ is the vector field that points towards higher density _(a compass towards the data!)_:
@@ -3921,13 +3923,13 @@ $$
 s_\theta(\bar x) \approx \mathbb{E}\left[-\frac{\epsilon}{\sigma}\,\middle|\,\bar x\right] = \nabla_{\bar x}\log q_\sigma(\bar x)
 $$
 
-Using <a href="" target="_blank">Tweedie's formula</a> the best estimate of the clean data is:
+Using <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3325056/" target="_blank">Tweedie's formula</a> the best estimate of the clean data is:
 
 $$
 \mathbb{E}[x\mid\bar x] = \bar x + \sigma^2\nabla_{\bar x}\log q_\sigma(\bar x)
 $$
 
-_Note that_ we previously had, from the <a href="">DDPM notes</a>, to train a network to predict $\epsilon$ rather than the score directly:
+_Note that_ we previously had, from the <a href="#diffusion-models">DDPM notes</a>, to train a network to predict $\epsilon$ rather than the score directly:
 
 $$
 \nabla_{x_t}\log p_t(x_t) \approx -\frac{\epsilon_\theta(t,x_t)}{\sqrt{1-\bar\alpha_t}}
@@ -3961,7 +3963,7 @@ $$
 
 If we combine the two facts, we conclude why denoising score matching learns this score.
 
-We now go back to the <a href="" target="_blank">forward process</a>, we can connect the denoising score matching to the DDPM training.
+We now go back to the <a href="#diffusion-models">forward process</a>, we can connect the denoising score matching to the DDPM training.
 
 Indeed, the forward process produces:
 
@@ -4102,7 +4104,7 @@ _Indeed,_ instead of manually specifying the prior $R(x)$, we train a generative
 
 Indeed, given our observations/measurements $y$, the goal is to sample $x^{(1)},x^{(2)},\ldots\sim p(x\mid y)$.
 
-To do that, we can connect it to the <a href="" > score-based model selection</a> where the score $\nabla_x \log(p_x)$ is a compass toward higher density regions. _Again,_ Bayes' rule gives the posterior compass:
+To do that, we can connect it to the <a href="#score-based-models" > score-based model selection</a> where the score $\nabla_x \log(p_x)$ is a compass toward higher density regions. _Again,_ Bayes' rule gives the posterior compass:
 
 $$
 \underbrace{\nabla_x\log p(x\mid y)}_{\text{posterior score}} =
@@ -4168,6 +4170,7 @@ that can then become even more complex by iterating _more and more_:
 </div>
 
 ---
+<br/>
 <b>Binary Trees</b>
 
 _Before starting..._ a bit of notation.
@@ -4230,16 +4233,820 @@ _Intuition:_ $T$ describes the tree's structure, $P_t$ contains the inputs that 
 
 _For example,_ suppose $\mathcal{X} \subseteq \mathbb{R}^d$ and $T = \{(),0,1\}$. For a threshold $a$, let $P_0 = \{x \in \mathcal{X}: x_1 \leq a\}$ and $P_1 = \{x \in \mathcal{X}: x_1 > a\}$. The leaves are $0$ and $1$: the tree predicts $\hat y_0$ for inputs in $P_0$ and $\hat y_1$ for inputs in $P_1$.
 
-SLIDE 18 WIP
+---
+<br/>
+<b>Standard Binary Trees</b>
+
+Assume now $x = (x^{(1)}, \ldots, x^{(d)}) \in \mathcal{X} \subseteq \mathcal{X}_1 \times \cdots \times \mathcal{X}_d$.
+
+_Also, note that_ in a standard binary tree, each decision is based on a single feature $j \in \{1,\ldots,d\}$, which leads to the rectangular structure seen in the example.
+
+_In particular,_ we define a <b>standard binary tree</b> over $\mathcal{X} \subseteq \mathcal{X}_1 \times \cdots \times \mathcal{X}_d$ as a <b>binary tree</b> $(T, P, V)$ such that for every $t \in T \setminus \{()\}$ there is a $j \in \{1,\ldots,d\}$ and a non-empty subset $C_j^t \subseteq \mathcal{X}_j$ such that:
+
+$$
+P_t = P_{t^{\mathrm{cut}}} \cap \{x \in \mathcal{X} : x^{(j)} \in C_j^t\}
+$$
+
+_Intuition:_ in a standard binary tree, each split depends only on individual features.
+
+_Furthermore,_ if we assume $\mathcal{X} \subseteq \mathbb{R}^d$ compact and $\mathcal{Y} = \mathbb{R}$, then the standard binary trees over $\mathcal{X}$ can approximate any continuous function $f: \mathcal{X} \to \mathbb{R}$ arbitrarily well w.r.t. the <b>supremum norm</b>.
+
+---
+<br/>
+<b>The CART Algorithm: fitting a binary tree to the data</b>
+
+Assume we have training data $(x_i, y_i) \in \mathcal{X} \times \mathcal{Y}$. We can consider the following algorithm:
+- initialize the tree's nodes $T = \{()\}$ and all the possible inputs $P_{()} = \mathcal{X}$
+- until the stopping criterion is satisfied, iterate:
+    - choose a leaf $t \in \mathcal{L}$, a coordinate $j$ and a non-empty subset $C_j^t \subseteq \mathcal{X}_j$ according to a criterion _(to be specified in advance)_
+    - set $T = T \cup \{t0, t1\}$ where $t0 = (t_1,\ldots,t_l,0)$ and $t1 = (t_1,t_2,\ldots,t_l,1)$
+    - set $P_{t0} = P_t \cap \{x \in \mathcal{X} : x^{(j)} \in C_j^t\}$ and $P_{t1} = P_t \cap \{x \in \mathcal{X} : x^{(j)} \notin C_j^t\}$ _(i.e. we divide the parent region such that $P_{t0}$ contains observations matching the chosen feature condition, $P_{t1}$ contains the remaining observations)_
+- compute the values $V = \{\hat y_t : t \in \mathcal{L}\}$
+- return $(T,P,V)$
+
+_But now,_ consider how to assign values to leaves.
+
+Assume the partition $\mathcal{X} = \bigcup_{t \in \mathcal{L}} P_t$ is given and we have to choose a value $\hat y_t$ for each leaf $t$. We could opt for:
+- <b>majority vote</b>, for classification $\mathcal{Y} = \{1,\ldots,K\}$, so we have:
+
+$$
+\hat y_t \in \operatorname*{argmax}_{y \in \mathcal{Y}} |\{i \in \{1,\ldots,m\}: x_i \in P_t, y_i = y\}|
+$$
+
+- <b>empirical mean</b> for regression $\mathcal{Y} = \mathbb{R}$, so we have:
+
+$$
+\hat y_t = \frac{1}{|\{i \in \{1,\ldots,m\} : x_i \in P_t\}|} \sum_{i:x_i \in P_t} y_i
+$$
+
+_In general,_ we choose $\hat y_t$ to minimize the loss function, _i.e._ $\hat y_t = \operatorname*{argmin}_{y \in \mathcal{Y}} \sum_{i:x_i \in P_t} L(y_i, y)$. In the case of the majority vote, we have $L(y, y_i) = \mathbf{1}_{\{y \neq y_i\}}$ and for the empirical mean $L(y,y_i)= (y - y_i)^2$.
+
+<b>Class probabilities and probabilistic predictions</b>
+
+Use now a <b>frequentist point of view</b> and denote by $p(t)$ the empirical probability that input $x$ belongs to $P_t$:
+
+$$
+p(t) = \frac{|\{i \in \{1,\ldots,m\}: x_i \in P_t\}|}{m}
+$$
+
+Denote then by $p(y \mid t)$ the empirical probability that the output is $y$ given the input belongs to $P_t$:
+
+$$
+p(y \mid t) = \frac{|\{i: x_i \in P_t, y_i = y\}|}{|\{i: x_i \in P_t\}|}
+$$
+
+In <b>multiclass classification</b> the tree can then provide a probabilistic prediction using $p(y \mid t)$.
+
+Indeed, the tree formally encodes a function $f : \mathcal{X} \to \Delta_K$ for:
+
+$$
+\Delta_K = \left\{p \in [0,1]^K : \sum_{k=1}^{K} p_k = 1\right\}
+$$
+
+$\Delta_K$ is the set of all valid probability vectors over $K$ classes, so $f$ maps each input to a probability distribution _(observed from proportions in the training data $\approx$ frequentist approach)_ over the classes.
+
+---
+<br/>
+<b>Impurity</b>
+
+Next, we look at how to optimally grow a tree, _i.e._ what criterion we should use to split the nodes. In this case, the goal is, given $(T, P)$, to find a suitable leaf $t$, a coordinate $j$ and a non-empty subset $C \subseteq \mathcal{X}_k$ such that the new tree $(T^{(t,j,C)}, P^{(t,j,C)})$ resulting from splitting $P_t$ into
+
+$$
+P_t \cap \{x:x^{(j)} \in C\} \quad \text{and} \quad P_t \cap \{x:x^{(j)} \notin C\}
+$$
+
+is in some sense <b>optimal</b>.
+
+
+
+To do that, consider a function $I : T \to [0, \infty]$ called <b>impurity</b> that measures how mixed the labels are among the observations in a node.
+
+The average impurity across the leaves is indeed:
+
+$$
+\bar I (T) = \sum_{t \in \mathcal{L}} p(t)I(t)
+$$
+
+where $p(t)$ is the fraction of training observations that reach leaf $t$, so it weights each leaf by its size.
+
+The optimal split then finds $(t, j, C)$ that minimizes $\bar I(T^{(t,j,C)})$.
+
+_However,_ we usually do not optimize over $t$; instead, we simply split each $t$ until a suitable <b>stopping criterion</b> is reached.
+
+For classification $\mathcal{Y} = \{1,\ldots,K\}$ we usually define:
+
+$$
+I(t) = \phi(p(1\mid t), p(2\mid t),\ldots, p(K\mid t))
+$$
+
+such that we have an impurity function $\phi : \Delta_K = \{p \in [0,1]^K : \sum_{k=1}^K p_k = 1\} \to [0, \infty]$
+
+Some common choices for $\phi$ are:
+- <b>Gini impurity</b>: $\phi(p_1,\ldots,p_K) = \sum_{k=1}^K p_k (1 - p_k)$
+- <b>entropic impurity</b>: $\phi(p_1,\ldots,p_K)= - \sum_{k=1}^K p_k \log(p_k)$
+
+For regression trees, we usually use the <b>local variance</b>:
+
+$$
+I(t) = \operatorname{Var}(\{y_i : i \in \{1,\ldots,m\}, x_i \in P_t\}) = \frac{\sum_{i:x_i \in P_t} \left(y_i - \frac{\sum_{l:x_l \in P_t} y_l}{m_t}\right)^2}{m_t}
+$$
+
+_Then, notice that_ the impurity determines the loss function. Indeed, impurity can be seen as a <b>local version of the loss</b>, _i.e._ impurity quantifies the contribution of each node to the overall loss:
+
+$$
+\bar I(T) = \sum_{t \in \mathcal{L}} p(t)I(t)
+$$
+
+---
+<br/>
+<b>Stopping criterion, regularization and pruning</b>
+
+If we keep splitting the tree to reduce the impurity until no further improvement is possible... _well,_ we would typically reach zero training loss and therefore a huge risk of <b>overfitting!</b>.
+
+CART avoids overfitting in a simple and elegant way: it indeed chooses a <b>regularization parameter</b> $\alpha > 0$ and introduces:
+
+$$
+I_\alpha(t) = I(t) + \frac{\alpha}{p(t)}
+$$
+
+$$
+\bar I_\alpha(T) = \sum_{t \in \mathcal{L}} p(t)I_\alpha(t) = \bar I(T) + \alpha |\mathcal{L}|
+$$
+
+therefore larger numbers of leaves are penalized _(note that this penalization is locally defined for each node $t$)_.
+
+According to this simple and elegant rule, CART splits a leaf $t$ in $\mathcal{L}$ if and only if $\bar I_\alpha$ decreases, _i.e._ if:
+
+$$
+\min \bar I_\alpha(T^{(t,j,C)}) < \bar I_\alpha(T) \iff \min \bar I(T^{(t,j,C)}) < \bar I(T) - \alpha
+$$
+
+If we use our usual notation, this can be expressed _locally_ as:
+
+$$
+\min\bigl(p(t0)I(t0) + p(t1)I(t1)\bigr) < p(t)I(t) - \alpha.
+$$
+
+_But now..._ we have another choice to make: how should we set the regularization parameter $\alpha$? Of course, there's no single best answer, but we can still use <b>efficient cross-validation</b> _(straightforward cross-validation is not the most efficient way)_.
+
+Indeed:
+- fix a grid $\alpha_1 \geq \cdots \geq \alpha_M \geq 0$.
+- fit a large tree with regularization parameter $\alpha_M$
+- prune it, _i.e._:
+    - remove the leaves $\{t0, t1\} \subseteq \mathcal{L}$ for which
+$(p(t0)I(t0) + p(t1)I(t1)) \geq p(t)I(t) - \alpha$.
+    - repeat the process for $\alpha_{M-1},\ldots,\alpha_1$
+- check then which $\alpha_i$ provides the <b>lowest unpenalized loss</b> on validation.
+
+<br/>
+---
+<br/>
+<b>Optimal splits for numerical data</b>
+
+_Again,_ recall that we have to solve the following minimization problem:
+
+$$
+\min\bigl(p(t0)I(t0) + p(t1)I(t1)\bigr)
+$$
+
+Consider only subsets $C \subseteq \mathcal{X}_j$ of the form $C = \{x^{(j)} \in \mathcal{X}_j : x^{(j)} < c\}$ for some threshold value $c \in \mathbb{R}$, _i.e._ we consider <b>numerical features</b>.
+
+Then look at the training data that reach leaf $t$: take their values for feature $j$, remove duplicates and sort them:
+
+$$
+x_{(1)}^{(j)} < x_{(2)}^{(j)} < \cdots < x_{(m_{t,j})}^{(j)}
+$$
+
+For each adjacent pair, try their midpoint:
+
+$$
+c_i = \frac{x_{(i)}^{(j)} + x_{(i+1)}^{(j)}}{2}
+$$
+
+Then define the “left” group as the examples whose feature value is at most that midpoint:
+
+$$
+C_i = \{x^{(j)} : x^{(j)} \leq c_i\}
+$$
+
+For each candidate threshold, the algorithm measures how good the resulting two groups are using weighted impurity and picks the threshold giving the best score.
+
+---
+<br/>
+<b>Computing optimal splits for categorical data</b>
+
+Categorical data is more challenging.
+
+Without a natural ordering, there are $2^{N_j-1} - 1$ ways to split the $N_j$ categories of $\mathcal{X}_j = \{1,\ldots,N_j\}$
+into two non-empty groups. This is feasible for small $N_j$.
+
+For large $N_j$, $\mathcal{X}_j$ can be embedded:
+- <b>one-hot encoding</b>: maps $1,\ldots,N_j$ to the standard basis vectors $e_1,\ldots,e_{N_j}$
+- <b>dummy encoding</b>: maps $1,\ldots,N_j$ to $0, e_1,\ldots,e_{N_j-1}$
+- <b>target encoding</b>: assigns to each category $n = 1,\ldots,N_j$ a number that summarizes its influence on a target.
+
+_Then,_ the embedded features can be treated as numerical inputs.
+
+
+## <a id="10"><b>Bagging and Random Forest</b></a>
+
+<b>Ensemble methods</b>
+
+An ensemble combines several prediction functions into one prediction. _Like diversification,_ averaging can reduce variability across training datasets; also, combining models can bring together <b>complementary strengths</b> since different models may perform well on different inputs or capture different patterns.
+
+<b>Bias-Variance Decomposition</b>
+
+Let $D$ be the training data, $\bar f(x) = \mathbb{E}[Y \mid X = x]$ and $\hat f_m^{\mathrm{avg}}(x) = \mathbb{E}_D[\hat f_m(x)]$.
+
+In this case, the model prediction has three components, as shown in the following:
+
+$$
+\mathbb{E}\!\left[(\hat f(X)-Y)^2\right]
+=
+\underbrace{\mathbb{E}\!\left[
+  (\hat f^{\mathrm{avg}}(X)-\bar f(X))^2
+\right]}_{\text{squared bias}}
++
+\underbrace{\mathbb{E}\!\left[
+  (\hat f(X)-\hat f^{\mathrm{avg}}(X))^2
+\right]}_{\text{variance}}
++
+\underbrace{\mathbb{E}\!\left[
+  (\bar f(X)-Y)^2
+\right]}_{\text{irreducible error}},
+$$
+$$
+\bar f(x)=\mathbb{E}[Y\mid X=x],
+\qquad
+\hat f^{\mathrm{avg}}(x)=\mathbb{E}_D[\hat f(x)].
+$$
+
+For independent model predictions with variance $\sigma^2$,
+$$
+\operatorname{Var}\!\left(
+  \frac{1}{K}\sum_{k=1}^{K}\hat f_k(x)
+\right)
+=
+\frac{\sigma^2}{K}.
+$$
+
+
+<div align = "center">
+
+_Therefore,_ averaging models makes predictions more stable because their individual deviations can cancel out.
+
+
+![Bias variance tradeoff](/images/notes/third-semester/ens-methods%C3%B9.png)
+</div>
+
+Suppose indeed that $\hat f_m^{(1)}(x), \ldots, \hat f_m^{(K)}(x)$ are i.i.d. predictions from models trained on independent datasets of size $m$, using the same procedure, with some finite variance.
+
+$$
+\hat f_m^{\mathrm{avg}}(x)
+:= \mathbb{E}_D[\hat f_m(x)],
+\qquad
+\hat f_K^{\mathrm{agg}}(x)
+:= \frac{1}{K}\sum_{k=1}^{K}\hat f_m^{(k)}(x).
+$$
+
+
+For the <b>law of large numbers</b>, we have that:
+$$
+\hat f_K^{\mathrm{agg}}(x)
+\xrightarrow[K\to\infty]{\mathbb{P}}
+\hat f_m^{\mathrm{avg}}(x).
+$$
+
+and, using independence, we can say:
+$$
+\begin{aligned}
+\operatorname{Var}\!\left(\hat f_K^{\mathrm{agg}}(x)\right)
+&= \frac{1}{K^2}
+   \sum_{k=1}^{K}
+   \operatorname{Var}\!\left(\hat f_m^{(k)}(x)\right) \\
+&= \frac{\operatorname{Var}(\hat f_m(x))}{K}
+\longrightarrow 0.
+\end{aligned}
+$$
+
+_However,_ there's still a <b>practical problem</b>: we only have one training dataset!
+
+---
+<br/>
+<b>Bootstrapping</b>
+
+Let $Z_1, Z_2,\ldots,Z_m \sim \rho \in \mathcal{P}(\mathcal{X})$ be i.i.d. and $\hat\theta$ an estimator of some unknown parameter $\theta$, such that $\hat\theta = g(Z_1,\ldots,Z_m)$.
+
+To compute $\hat\theta = g(D)$, no bootstrap is needed, but now we want to estimate how it can vary across datasets.
+
+The target is its sampling distribution:
+
+$\kappa(A) = \mathbb{P}(\hat\theta \in A)$
+
+So, if $\rho$ were known, we could generate new datasets and compute new $\hat\theta$ with different datasets. However, $\rho$ is unknown, so we can replace $\rho$ by the <b>empirical distribution</b> of the training data and then resample:
+
+$\tilde\rho = \frac{1}{m}\sum_{i=1}^m \delta_{Z_i}, \quad \tilde D^{(k)} \sim \tilde\rho, \quad \hat\theta^{(k)} = g(\tilde D^{(k)})$
+
+So we are drawing $m$ observed entries <b>with replacement</b> and the bootstrap estimate is then $\hat\kappa^{(m,K)} = \frac{1}{K}\sum_{k=1}^K \delta_{\hat\theta^{(k)}}$ that is used to approximate the sampling distribution.
+
+---
+<br/>
+<b>Bootstrapping: non-parametric algorithm</b>
+
+Consider now $\hat\theta = g(Z_1,\ldots,Z_m)$ with $Z_i \sim \rho$ i.i.d.
+
+-  choose $K \in \mathbb{N}$
+- for $k = 1,\ldots,K$ repeat:
+    - draw $\tilde Z_1^{(k)},\ldots,\tilde Z_m^{(k)}$ uniformly at random with replacement from $(Z_1,\ldots,Z_m)$
+    - set $\hat\theta^{(k)} = g(\tilde Z_1^{(k)},\ldots,\tilde Z_m^{(k)})$
+- return $(\hat\theta^{(1)},\ldots,\hat\theta^{(K)})$
+
+<br/>
+---
+<br/>
+<b>Bootstrapping: parametric algorithm</b>
+
+_Again,_ consider $\hat\theta = g(Z_1,\ldots,Z_m)$ with $Z_i \sim \rho$ i.i.d.
+
+Assume also $\rho = \lambda(\xi)$ belongs to a known family with unknown parameter $\xi$. Estimate then $\hat\xi = h(Z_1,\ldots,Z_m)$ and use $\lambda(\hat\xi)$ as a fitted distribution, then:
+
+- choose $K$
+- for each $k = 1,\ldots,K$ repeat:
+    - draw $\tilde Z_1^{(k)},\ldots,\tilde Z_m^{(k)}$ i.i.d. from $\lambda(\hat\xi)$
+     compute $\hat\theta^{(k)} = g(\tilde Z_1^{(k)},\ldots,\tilde Z_m^{(k)})$
+- return $(\hat\theta^{(1)},\ldots,\hat\theta^{(K)})$
+
+
+<br/>
+<b>Bagging (Bootstrap aggregation)</b>
+
+Consider now $D= (Z_1,\ldots,Z_m)$ with $Z_i = (X_i, Y_i) \sim \rho$, the <b>learning objective is</b>
+
+$f^* = \operatorname*{argmin}_{f\in\mathcal H} \int \ell(f(x),y)\rho(dx,dy)$
+
+Consider then the <b>non-parametric</b> bagging algorithm:
+- choose the number of models $K$
+- for $k = 1,\ldots,K$ repeat:
+    - bootstrap and draw $m$ observations uniformly with replacement from $D$
+    - train a model on this bootstrap sample
+
+    $$
+    \hat f_m^{(k)} \in \operatorname*{argmin}_{f\in\mathcal H} \left\{ \frac{1}{m} \sum_{i=1}^m \ell(f(X_i^{(k)}), \hat Y_i^{(k)}) + \lambda R(f) \right\}
+    $$
+- combine $\hat f^{(1)},\ldots,\hat f^{(K)}$ by averaging (<b>regression</b>) or majority vote (<b>classification</b>)
+- return the aggregated predictor $\hat f^{\mathrm{agg}}$
+
+_However,_ note that highly correlated predictions can limit the variance reduction from averaging.
+
+_Note that_ in bagging each model is trained on $m$ observations sampled with replacement so some observations may appear multiple times.
+
+<b>Subagging</b> follows the same intuition but trains each model on $\tilde m < m$ observations drawn <b>without replacement</b>, so an observation appears at most once in the subsample. _In some settings,_ $\tilde m = m/2$ can match bagging accuracy at a lower computational cost.
+
+---
+<br/>
+<b>Bagged trees</b>
+
+Deep <a href="#9">CART trees</a> are very flexible, but often unstable since they can capture nonlinear relationships but small changes in the training data can change an early split, affecting the subsequent results.
+
+_Therefore,_ predictions can be strongly dependent and vary across training sets, bringing <b>more variance</b>.
+
+With bagging, we can fit a tree to each bootstrap sample and combine their predictions.
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/bagged-trees.png)
+</div>
+
+_However,_ different bootstrap samples can still produce similar trees since all bootstrap samples come from the original dataset and if one feature is especially predictive, CART may choose it for an early split for different bootstrapped trees.
+
+_Therefore,_ the trees can still make <b>similar correlated predictions</b> $\implies$ averaging strongly correlated predictions provides <b>less variance reduction</b> than averaging independent predictions.
+
+<b>Random forests</b> help with this: at every node, they randomly select a subset of candidate features, then they choose the best split within that subset in order to reduce correlation between trees.
+
+_But now,_ let's quantify this reduction. At each fixed input $x$, suppose each tree has variance $\sigma_f^2(x)$ and each pair has correlation $c(x)$, then we have:
+
+$$
+\operatorname{Var}(\hat f_K^{\mathrm{agg}}(x))
+=\sigma_f^2(x)\left[c(x)+\frac{1-c(x)}{K}\right]
+$$
+so the variance comes from $K$ individual tree variance terms and $K(K-1)$ pairwise covariance terms. _In particular:_
+- If $c(x)=0$, variance falls to $\sigma_f^2(x)/K$, as in the earlier independent-model example.
+If $c(x)>0$, variance approaches $c(x)\sigma_f^2(x)$ as $K$ grows: adding trees alone cannot eliminate it.
+If $c(x)=1$, averaging gives no variance reduction.
+
+---
+<br/>
+<b>Random Forest</b>
+
+At each node, we draw $U \subseteq \{1,\ldots,d\}$ with $|U| = \bar d$ uniformly without replacement. Then we choose the best split among the features in $U$ using the usual CART criterion _(intuition: sample a fresh feature set at every node, not just once per tree, so the candidate set is random at each node)_.
+
+_In detail,_ we can consider the following <b>random forest algorithm</b> for the training data $D = \{(X_i,Y_i)\}$, $K$ trees and a candidate feature count $\bar d$ that outputs an <b>ensemble predictor</b> $\hat f_K^{\mathrm{agg}}$.
+
+- for $k = 1,\ldots,K$ repeat:
+    - bootstrap the observations: draw $m$ indices with replacement and form the bootstrap dataset $\tilde D^{(k)}$
+    - <b>grow a tree</b>: start with all entries of $\tilde D^{(k)}$ at the root:
+    - while there is a leaf eligible for splitting repeat:
+        - select that leaf
+        - draw a subset $U_t$ of $\bar d$ features at that node uniformly <b>without replacement</b>
+        - find the feature and the threshold giving the <b>largest impurity reduction</b> across all possible splits using only $U_t$
+        - split $t$ if the rule permits it, otherwise mark it as terminal
+    - set the <b>leaf prediction</b> using the mean response (regression) or majority class (classification) and denote the fitted tree by $\hat f_m^{(k)}$.
+- return the average of the predictions (regression) or their majority vote (classification).
+
+_Note that_ increasing $K$ usually <b>stabilizes the ensemble</b> with diminishing returns. _On the other hand,_ a smaller subset (smaller $\bar d$) can reduce correlation but may also produce weaker trees, so a common starting heuristic for classification is $\bar d = \sqrt{d}$.
+
+_Finally,_ consider that if the stopping rule uses a complexity penalty $\alpha$, a small $\alpha$ allows larger trees. This differs from the feature-subset parameter $\bar d$.
+
+---
+<br/>
+<b>Out-of-Bag evaluation</b>
+
+Each tree is then trained on $m$ draws with replacement, so some observations are therefore left out of its bootstrap sample.
+
+_In particular,_ for any observation $i$, we have that the probability of being out of the bagging evaluation is:
+
+$\mathbb{P}(i\text{ is OOB}) = (1 - 1/m)^m \to e^{-1} \approx 0.368$
+
+We can then predict using only trees that omitted the observations. Let $S_i$ be the trees whose bootstrap samples omit $i$. For regression, we have that:
+
+$\hat f^{\mathrm{OOB}}(X_i) = \frac{1}{|S_i|} \sum_{k\in S_i} \hat f_m^{(k)}(X_i)$
+
+For classification instead, we can aggregate votes or class probabilities over $S_i$, so for both cases we have:
+
+$\hat\epsilon_{\mathrm{OOB}} = \frac{1}{m} \sum_{i=1}^m \ell(\hat f^{\mathrm{OOB}}(X_i), Y_i)$
+
+and so we benefit from the fact that we estimate <b>generalization error</b> without a separate fixed validation split.
+
+---
+<br/>
+<b>Feature importance</b>
+
+For a split at node $t$, $I(t)$ is the impurity and $m_t$ is the sample count. Its <b>weighted impurity reduction</b> is:
+
+$$
+\Delta_t
+=
+\frac{m_t}{m}
+\left[
+I(t)
+-\frac{m_{t0}}{m_t}I(t0)
+-\frac{m_{t1}}{m_t}I(t1)
+\right].
+$$
+
+$$
+\operatorname{Importance}(j)
+=
+\frac{1}{K}
+\sum_{k=1}^{K}
+\sum_{\substack{t\text{ in tree }k\\
+\text{split uses feature }j}}
+\Delta_t.
+$$
+
+We can then sum $\Delta_t$ over splits using feature $j$ and average across trees to get an importance score. In this way we can rank features to understand which ones contribute more to prediction and selected features can be used to refit and evaluate a <b>smaller model</b>.
+
+_Note that_ impurity importance can favor features with many possible splits; correlated features can share importance.
+
+_Finally,_ note that for a given input $x$, the trees in the forest may disagree:
+- in the case of regression:  the spread of their predictions measures how sensitive predictions are to resampling and randomization.
+- for classification: vote proportions may show agreement/disagreement.
+
+_However,_ the disagreement is not automatically a calibrated prediction interval or probability, so trees can also agree and still be wrong.
+
+In particular, $s_{\mathrm{trees}}^2(x)$ is the sample variance of the trees’ predictions at input $x$.
+
+$$
+s_{\mathrm{trees}}^2(x)
+=
+\frac{1}{K-1}
+\sum_{k=1}^{K}
+\left(
+\hat f_m^{(k)}(x)-\hat f_K^{\mathrm{agg}}(x)
+\right)^2,
+\qquad K>1.
+$$
+
+_On the other hand,_ $v_y(x)$ is the fraction of trees voting for class $y$ at input $x$:
+
+$$
+v_y(x)
+=
+\frac{1}{K}
+\sum_{k=1}^{K}
+\mathbf{1}_{\{\hat f_m^{(k)}(x)=y\}}.
+$$
+
+_In general,_ disagreement measures sensitivity to resampling and randomization.
+
+---
+<br/>
+_To sum up...._
+
+| Method | Operation | Purpose |
+|---|---|---|
+| Bootstrap | Resample the observed data | Approximate sampling variability |
+| Aggregation | Combine predictions or estimators | Produce one combined estimate |
+| Bagging | Bootstrap + fit + aggregate | Stabilize sensitive learners |
+| Random forest | Bagged trees + random candidate features at every split | Reduce dependence between trees |
+
+<br/>
+---
+## <a id="11"><b>11 Gradient Boosted Trees</b></a>
+
+Suppose we want to solve a binary classification problem with $D = \{(x_i, y_i)\}$ but we only know how to train <b>weak classifiers</b>, _i.e._ classifiers that are only slightly better than random guessing.
+
+The idea of <b>AdaBoost</b> is to train the weak classifiers sequentially on reweighted data where larger weights are given to the previously <b>misclassified data points</b>. Then, we aggregate all the weak classifiers into a <b>strong classifier</b> _("committee" of models)_ by weighting each classifier's output according to its error.
+
+_Consider now_ the <b>Adaptive Boosting (AdaBoost) algorithm</b>.
+
+_Again,_ we have a training set $(x_i, y_i)$ with labels $y_i \in \{-1,+1\}$ and we want to output a final classifier $C$.
+
+We firstly initialize <b>data weights</b> $w_i^{(1)} = 1$ for $i = 1,\ldots,m$. Then we do the following.
+
+- for $k = 1,\ldots,K$ repeat:
+    - fit a classifier $C_k \in \operatorname*{argmin}_C \sum_{i=1}^m w_i^{(k)}\mathbf{1}_{\{C(x_i) \neq y_i\}}$
+    - compute a <b>weighted error rate</b> as the fraction of the total weight that the classifier got wrong _(so it does not depend necessarily on the fraction of observations)_:
+
+    $$
+    \operatorname{err}_k = \frac{\sum_{i=1}^m w_i^{(k)}\mathbf{1}_{\{C_k(x_i) \neq y_i\}}}{\sum_{i=1}^m w_i^{(k)}}
+    $$
+
+    - if $\operatorname{err}_k = 0$, return $C_k$
+    - otherwise, compute the classifier's weight _(note that a small error gives a positive and large $\alpha_k$ so the classifier gets a strong vote)_
+
+    $$
+    \alpha_k = \frac{1}{2}\log\left(\frac{1-\operatorname{err}_k}{\operatorname{err}_k}\right).
+    $$
+
+    - update the observation weights so that the next classifier is encouraged to focus on the "difficult examples":
+
+    $$
+    w_i^{(k+1)} = w_i^{(k)}\exp(-\alpha_k y_i C_k(x_i))
+    $$
+- return $C(x) = \operatorname{sign}(\sum_{k=1}^{K} \alpha_k C_k(x))$
+
+
+<br/>
+---
+<br/>
+
+
+<b>Example | AdaBoost</b>
+
+Consider the following classification problem where we have $(X_1,\ldots,X_d) \sim \mathcal{N}(0, I_d)$ with $d = 10$ and:
+
+$$
+Y = \begin{cases}
+1 & \text{if } \sum_{j=1}^{10} X_j^2 > \mathcal{X}, \\
+-1 & \text{otherwise},
+\end{cases}
+$$
+
+where $\mathcal{X}$ is the median of a chi-square random variable with 10 degrees of freedom.
+
+We train AdaBoost with <b>tree stumps</b> _(i.e. trees with two leaves)_ as weak classifiers and we notice that AdaBoost outperforms a fully trained large classification tree with 244 leaves.
+
+---
+<br/>
+<b>Forward Stage-wise Additive Modelling</b>
+
+Boosting fits an <b>additive expansion</b> in a set of elementary basis functions, _i.e._ of the form:
+
+$$
+f(x) = \sum_{k=1}^{K} \beta_k g_{\theta_k}(x)
+$$
+
+where $g_{\theta_k}(x)$ is the $k$-th simple function controlled by parameters $\theta_k$ and $\beta_k$ controls how much that function contributes.
+
+For the particular case of AdaBoost, we have $g_{\theta_k} = C_k$, $\beta_k = \alpha_k$. _Note also_ that in the notes we have already seen different examples of additive expansions, think for example of <a href="#1">polynomials</a>, <a href="#5">kernel expansions</a> or <a href="#6">shallow neural networks without output bias</a>.
+
+Then, we can simply fit an additive expansion by solving:
+
+$$
+\min_{\beta_k,\theta_k} \sum_{i=1}^{m} \ell\left(\sum_{k=1}^{K} \beta_k g_{\theta_k}(x_i), y_i\right)
+$$
+
+that is typically done with polynomial regression, kernel methods and neural networks. For some models _(such as classification and regression trees)_ however there is no obvious way to do this or it is computationally expensive. _Instead,_ we can fit the basis functions <b>"greedily"</b> one at a time with a <b>forward stage-wise procedure</b>.
+
+<b>Forward Stage-wise Additive Modeling Algorithm</b>
+
+Consider the training set $\{(x_i, y_i)\}$ and a number of boosting steps $K$ and recall that we want a final model $f_K$.
+
+Initialize firstly the model $f_0(x) = 0$, _i.e._, we predict 0 for every input; then:
+- for $k = 1,\ldots,K$ the current prediction is $f_{k-1}$, so the algorithm considers adding a new piece $\beta g_\theta(x_i)$:
+    - compute:
+
+    $$
+    (\beta_k, \theta_k) \in \operatorname*{argmin}_{\beta,\theta} \sum_{i=1}^{m} \ell(f_{k-1}(x_i) + \beta g_\theta(x_i), y_i)
+    $$
+
+    - set $f_k(x) = f_{k-1}(x) + \beta_k g_{\theta_k}(x)$
+- return $f_K$
+
+_Again,_ the idea is that $\theta$ determines which simple function to add, $\beta$ determines how strongly to add it.
+
+_In particular_ for the squared loss $\ell(\hat y, y) = (\hat y - y)^2 / 2$ we have that for observation $i$ the prediction is $f_{k-1}(x_i)$ and the residual is:
+
+$$
+r_{k,i} = y_i - f_{k-1}(x_i)
+$$
+
+the next model then adds a simple function:
+
+$$
+f_k(x_i) = f_{k-1}(x_i) + \beta g_\theta(x_i)
+$$
+
+so the prediction error becomes:
+
+$$
+y_i - f_k(x_i) = \underbrace{y_i - f_{k-1}(x_i)}_{r_{k,i}} - \beta g_\theta(x_i)
+$$
+
+so the squared loss becomes:
+
+$$
+\ell(f_{k-1}(x_i) + \beta g_\theta(x_i), y_i) = \frac{1}{2}(r_{k,i} - \beta g_\theta(x_i))^2.
+$$
+Therefore, minimizing loss over the training data is equivalent to minimizing
+
+$$
+\sum_{i=1}^{m} \frac{1}{2}(r_{k,i} - \beta g_\theta(x_i))^2.
+$$
+
+If we then differentiate the loss with respect to the prediction $\hat y$ at the current prediction $\hat y = f_{k-1}(x_i)$, the negative gradient is:
+
+$$
+-\frac{\partial \ell}{\partial \hat y} = y_i - f_{k-1}(x_i) = r_{k,i}.
+$$
+Consider now <b>boosting <a href="#3">gradient descent</a></b> from a geometric point of view.
+
+After a round $k$ we have the prediction for each training observation:
+
+$$
+\hat y^{(k)} = (f_k(x_1),\ldots,f_k(x_m))
+$$
+
+and the corresponding true labels $y = (y_1,\ldots,y_m)$.
+
+The total loss is then $L(\hat y) = \sum_i \ell(\hat y_i, y_i)$ and the <b>negative gradient</b> at round $k$ is:
+
+$$
+r_k = -\nabla L(\hat y^{(k-1)})
+$$
+
+that, for a half-squared loss, becomes the <b>residual vector</b> $r_k = y - \hat y^{(k-1)}$, so the _idea is that_ for each observation the residual says how much the prediction needs to change.
+
+We can then train a simple function $g_k$ on the pairs $(x_i, r_{k,i})$ using least squares, so the predictions form the vector:
+
+$$
+g_k = (g_k(x_1),\ldots,g_k(x_m))
+$$
+
+Then, we can update the predictions using the learning rate $\eta$ _(smaller $\eta$ $\implies$ smaller step)_:
+
+$$
+\hat y^{(k)} = \hat y^{(k-1)} + \eta g_k
+$$
+---
+<br/>
+<b>Gradient Boosted Trees</b>
+
+We now focus on forward stage-wise additive modelling with <b>trees as weak learners</b>; we indeed want to extend the method to any <b>differentiable loss function</b> _(and not only AdaBoost's exponential loss)_ including regression problems.
+
+_Therefore,_ we look for models of the form:
+
+$$
+f_K(x) = f_0(x) + \sum_{k=1}^{K} g_k(x)
+$$
+
+where $g_k = (T_k, P_k, V_k)$ is a small tree with structure $T_k$, leaf regions $P_k$ and leaf values $V_k$. Consider also $\mathcal{L}_k$ for the sets of leaves.
+
+At each step of the forward stage-wise procedure, we must solve:
+
+$$
+g_k \in \operatorname*{argmin}_g \sum_{i=1}^{m} \ell(f_{k-1}(x_i) + g(x_i), y_i)
+$$
+
+The algorithm can be summarized as follows.
+
+Initialize first $f_0(x) = c_0$ where $c_0 \in \operatorname*{argmin}_{c} \sum_{i=1}^{m} \ell(c, y_i)$, then:
+- for $k = 1,\ldots,K$ repeat:
+    - compute the <b>pseudo-residuals</b> with $\hat y = f_{k-1}(x_i)$:
+
+    $$
+    r_{k,i} = -\left.\frac{\partial \ell(\hat y, y_i)}{\partial \hat y}\right|_{\hat y = f_{k-1}(x_i)}
+    $$
+
+    - fit a regression tree $g_k$ by least squares to $(x_i, r_{k,i})$
+    - optionally refine its leaf values using the original loss
+    - update the ensemble $f_k(x) = f_{k-1}(x) + g_k(x)$ with learning rate $\eta = 1$
+- return $f_K$
+
+_Notice that_ in the algorithm we said <b>"optionally"</b> refine the leaves.
+
+Indeed, least squares fit to the pseudo-residuals gives its leaf regions and, once they are fixed, we can choose an additional correction $c_{k,t}$:
+
+$$
+c_{k,t} \in \operatorname*{argmin}_{c\in\mathbb{R}} \sum_{i:x_i\in P_{k,t}} \ell(f_{k-1}(x_i)+g_k(x_i)+c,y_i)
+$$
+
+_The idea is that_ we take only observations in the leaf and we start from their existing ensemble predictions, then we add the current output $g_k$ and we find the extra constant $c_{k,t}$ that gives the lowest original loss to those observations.
+
+_In particular,_ for the squared loss, $c_{k,t} = 0$.
+
+_Note also_ that instead of starting at $f_0(x)=0$, the tree-boosting algorithm in your notes starts with the best constant prediction $c_0$. This gives the model a useful baseline before adding trees.
+
+---
+<br/>
+<b>Regularization Techniques</b>
+
+Large trees can _of course_ overfit, so at each boosting step, we can limit the number of leaves during fitting, such that we have $J_k = |\mathcal{L}_k| \leq J$ where $J_k$ is the number of leaves in a tree and $J$ the maximum allowed.
+
+A binary tree with $J$ leaves has $J-1$ splits. Each split can introduce at most one feature. Therefore, an axis-aligned tree with $J$ leaves can involve at most $J-1$ distinct features in an interaction.
+
+Therefore, we can formally write:
+
+$$
+f(x) = \sum_j h_j(x_j) + \sum_{a<b} h_{a,b}(x_a,x_b) + \sum_{a<b<c} h_{a,b,c}(x_a,x_b,x_c) + \cdots
+$$
+
+In the formula, each $h_j$ depends on one feature and the second-order interactions $h_{a,b}$ depend on two features together, _similarly...._ third-order interactions depend on three features together and so on.
+
+_Note that_ small $J$ makes individual trees simpler and can reduce overfitting, but if $J$ is too small, the model may miss important interactions. As a starting heuristic, $4 \leq J \leq 8$ can be used.
+
+The <b>number of boosting steps $K$</b> is also an important parameter, but gradient boosted trees are normally implemented with early stopping on the parameter $k$.
+
+_However,_ note that controlling $J$ and $K$ is not the only way to regularize boosted trees, another common method is indeed called <b>shrinkage</b>.
+
+With shrinkage, the contribution of each tree is scaled by a factor $\eta \in (0,1)$, so we have:
+
+$$
+f_k(x) = f_{k-1}(x) + \eta g_k(x)
+$$
+
+so shrinkage controls the <b>learning rate</b> of the gradient boosting procedure and can be used to set slow learning and reduce the risk of overfitting _(intuition: taking smaller steps makes it easier to stop near a good solution rather than fitting the training data too aggressively)_.
+
+Another regularization technique is <b>subsampling</b>, similarly to what we saw in <a href="#10">bagging</a>. Note that gradient boosting with subsampling is also known as <b>stochastic gradient boosting</b>.
+
+At each step, we train the tree only on a fraction $q$ of the training observations, _typically_ using $q = 1/2$ _(but for larger sample sizes it is common to use lower $q$)_.
 
 ---
 
+In practice, there are different methods to implement gradient boosted trees:
+- <a href="https://arxiv.org/abs/1603.02754" target="_blank" rel="noopener noreferrer">XGBoost</a> from Chen and Guestrin, uses the gradient and the curvature of the loss to score splits and choose leaf values and a penalty controls the complexity.
+- <a href="https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html" target="_blank" rel="noopener noreferrer">LightGBM</a> from Ke et al. groups feature values into histograms to search for splits efficiently.
+- <a href="https://arxiv.org/abs/1706.09516" target="_blank" rel="noopener noreferrer">CatBoost</a> encodes a categorical value using labels from earlier observations in a random ordering.
 
-## <a id="10"><b>10 Dimensionality Reduction and Autoencoders</b></a>
+<br/>
+---
 
-## <a id="11"><b>11 Generative Models</b></a>
+_So... to sum up:_
+
+| Method | Training signal for each tree | How predictions combine |
+| --- | --- | --- |
+| Bagging / random forests | Original responses on bootstrap samples. Forests sample features at each split. | Parallel fits. Average predictions or vote. |
+| AdaBoost | Class labels weighted by current margins. | Sequential fits. Weighted majority vote. |
+| Gradient tree boosting | Pseudo-residuals. Optional leaf refinement under the original loss. | Sequential fits. Add tree predictions. |
+
+Bagging can reduce variance by averaging. Boosting can reduce approximation bias.
 
 ---
+
+Lastly, I do not know how this course is supposed to end but... a few considerations on the topics:
+- as of November 2026, AI seems to be almost everything, so sometimes it's good to remember that behind all the LLMs, agents and whatever there's always a lot of (complex) math and... at the end of the day, it's all about functions, optimization, some derivatives and matrix multiplications
+- quite impressive to see that, regardless of the sector you work in, you can always apply a bit of machine learning and get something out of the box... but the question is always whether a complex model _(and the related cost to train it)_ is worth the try!
+- I hope all of this will be somewhat useful in the future, at least it gave me a nice overview of the topic and gave me all the foundations and resources needed to either dive even deeper into the topic or apply the concepts to some topics of my interest.
+- _lastly,_ remember that <b>"all models are wrong, but some are useful"</b>.
+<br/>
+
+Cheers!
+
+
+<div align = "center">
+![Bias variance tradeoff](/images/notes/third-semester/ml-end.png)
+</div>
+<br/>
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -4286,7 +5093,7 @@ SLIDE 18 WIP
 <br/>
 <b>Additional Related Resources</b>
 
-- <a href="https://karpathy.github.io/2026/02/12/microgpt/" TARGET="_blank">Microgpt, Andrej Karpathy</a>
+- <a href="https://karpathy.github.io/2026/02/12/microgpt/" target="_blank">Microgpt, Andrej Karpathy</a>
 - <a href="https://karpathy.ai/zero-to-hero.html" target="_blank">Neural Networks: Zero to Hero, Andrej Karpathy</a>
 
 
@@ -4861,7 +5668,7 @@ _Furthermore,_ we notice that selective strategies issue fewer loans and use the
 
 ## <a id="p3"><b>P3. Deep Hedging </b></a>
 
-In the following project, we show a nice application of neural networks in <b>hedging a European call</b>, comparing this approach with the classical <a href="https://quantindex.org/learn/guides/how-to-price-options-with-black-scholes-in-python" target="_Blank" rel="noopener noreferrer">Black–Scholes delta-hedging</a>.
+In the following project, we show a nice application of neural networks in <b>hedging a European call</b>, comparing this approach with the classical <a href="https://quantindex.org/learn/guides/how-to-price-options-with-black-scholes-in-python" target="_blank" rel="noopener noreferrer">Black–Scholes delta-hedging</a>.
 
 We firstly define a <b>European Call Option</b> as the right of the holder to buy a stock for a fixed strike price $K$ at a future expiration time $T$. Its payoff at maturity is then
 
@@ -4890,7 +5697,7 @@ Even if the term "P&L" may sound misleading, the goal of the hedging strategy is
 
 _Note that,_ as in major finance literature, we assume no transaction costs, zero interest rates and, _furthermore,_ we consider trading at $N = 30$ discrete dates and, _at least for the first part,_ a Black–Scholes stock price model.
 
-For most of the project, we will work with <a href="https://pytorch.org/" target="_Blank" rel="noopener noreferrer">PyTorch</a>, a very common Python library that provides tensors _(array-like objects, I wrote something about them <a href="https://giacomomaggiore.com/notes/21-seminar-computational-finance" >here</a>)_, neural-network layers, automatic differentiation and different optimization algorithms.
+For most of the project, we will work with <a href="https://pytorch.org/" target="_blank" rel="noopener noreferrer">PyTorch</a>, a very common Python library that provides tensors _(array-like objects, I wrote something about them <a href="https://giacomomaggiore.com/notes/21-seminar-computational-finance" >here</a>)_, neural-network layers, automatic differentiation and different optimization algorithms.
 
 In particular, `torch.nn` contains the neural network building blocks, including the `Linear`, `Tanh`, `Sequential` and `ModuleList` objects used below.
 

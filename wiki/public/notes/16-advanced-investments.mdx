@@ -38,7 +38,7 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
    1. [Equity Return Predictability](#equity-return-predictability)
    2. [Price/Dividend Ratio Predictor](#price-dividend-ratio)
    3. [Other Profitability Ratios](#profitability-ratios)
-   4. [D/P and the term premium](#dividend-yield-and-term-premium)
+   4. [D/P and the term spread](#dividend-yield-and-term-premium)
 7. [Volatility, News Sentiment and Seasonality: Further Predictors of Equity Returns](#7)
    1. [Volatility](#equity-volatility)
    2. [News Sentiment](#news-sentiment)
@@ -68,39 +68,43 @@ Feel free to reach out to <a href="https://www.linkedin.com/in/giacomo-maggiore-
     3. [Model-free Implied Volatility](#model-free-implied-volatility)
     4. [Variance Swaps](#variance-swaps)
 
+<br/>
+---
 
 ## <a id="1"><b>Introduction to Asset Management: Asset Allocation, Hedging and Performance Measures</b></a>
 
-Asset management is about investing in assets to achieve certain goals subject to restrictions.
+Asset management is about <b>investing in assets to achieve certain goals</b> subject to restrictions.
 
 Wealth management determines the goals and restrictions.
 
 Risk management makes sure the restrictions are satisfied.
 
-- SAA (Strategic Asset Allocation): allocation to asset classes that should be followed in the long term. Possible approaches include:
-    - Mean-variance analysis
-    - Mean-downside-risk analysis (Ortec), which focuses on an investment's expected return (the mean) relative to its potential losses, ignoring positive gains entirely.
-- TAA (Tactical Asset Allocation): tactical deviations from the SAA on a short-term (monthly) basis. Possible approaches include:
-    - Passive rebalancing on an event-driven or time-frequency basis
-    - Quantitative analysis (fundamental monetary macroeconomic (FMM) view)
-    - Quantitative analysis based on regression
-    - Rank-based
-- IAA (Investment Asset Allocation): implementation of the TAA through investments
-- Hedging: an overlay on the SAA to satisfy restrictions and risk constraints.
-    - FX hedging: the standard rule is to:
+- <b>SAA (Strategic Asset Allocation)</b>: allocation to asset classes that should be followed in the long term. Possible approaches include:
+    - <b>mean-variance analysis</b>
+    - <b>mean-downside-risk analysis</b> _(Ortec)_, which focuses on an investment's expected return (the mean) relative to its potential losses, ignoring positive gains entirely.
+- <b>TAA (Tactical Asset Allocation):</b> tactical deviations from the SAA on a short-term (monthly) basis. Possible approaches include:
+    - passive rebalancing on an event-driven or time-frequency basis
+    - quantitative analysis (fundamental monetary macroeconomic (FMM) view)
+    - quantitative analysis based on regression
+    - rank-based
+- <b>IAA (Investment Asset Allocation):</b> implementation of the TAA through investments
+- <b>Hedging:</b> an overlay on the SAA to satisfy restrictions and risk constraints.
+    - <b>FX hedging:</b> the standard rule is to:
         - hedge nominal assets
         - partially hedge real assets.
         - Example: typically, FX hedging for a CHF investor reduces volatility while preserving the mean return.
-    - Tail-risk hedging: used when the payoff function is asymmetric.
+    - <b>Tail-risk hedging:</b> used when the payoff function is asymmetric.
 
-Different types of asset allocation have different explanatory power for observed returns:
+Different types of asset allocation have <b>different explanatory power</b> for observed returns:
 - SAA explains 75% of observed returns
 - TAA explains 20%
 - IAA explains 5%
 
-Furthermore, they differ in their quantitative/qualitative approaches: from SAA (the most qualitative), we move through TAA and IAA to pure trading (the most quantitative).
+_Furthermore,_ they differ in their quantitative/qualitative approaches: from SAA (the most qualitative), we move through TAA and IAA to pure trading (the most quantitative).
 
-### Performance Measures
+---
+<br/>
+## <b>Performance Measures</b>
 
 We define the arithmetic average of returns as:
 
@@ -108,7 +112,7 @@ $$
 \bar{R}_{\mathrm{arith}} = \frac{1}{T}\sum_{t=1}^{T} R_t
 $$
 
-In contrast, the geometric average return is:
+In contrast, the geometric average return per period is:
 
 $$
 \bar{R}_{\mathrm{geo}} = \left(\prod_{t=1}^{T}(1 + R_t)\right)^{1/T} - 1
@@ -116,18 +120,19 @@ $$
 
 ---
 
-The time-weighted return (TWR) measures the average return for a fixed amount $X$ over $t = 1, 2, \ldots, T$:
+The time-weighted return (TWR) measures investment performance independently of the size and timing of external cash flows. If $R_t$ is the return for subperiod $t$, its cumulative value over $T$ subperiods is:
 
 $$
-\mathrm{TWR} = \left(\prod_{t=1}^{T}(1 + R_t)\right)^{1/T} - 1
+\mathrm{TWR}_{\mathrm{cum}} = \prod_{t=1}^{T}(1 + R_t) - 1
 $$
 
-In contrast, the money-weighted return (MWR), also known as the internal rate of return (IRR), measures the average return when variable amounts $X_t$ are invested over $t = 1, 2, \ldots, T$. It is computed by solving for the rate that satisfies:
+In contrast, the money-weighted return (MWR), also known as the internal rate of return (IRR), accounts for the amount and timing of cash flows. It is the per-period rate that makes the present value of the investor's cash flows equal to zero:
 
 $$
-\sum_{t=1}^{T} \frac{CF_{\mathrm{in},t}}{(1 + \mathrm{MWR})^t}
-= \sum_{t=1}^{T} \frac{CF_{\mathrm{out},t}}{(1 + \mathrm{MWR})^t}
+\sum_{t=0}^{T} \frac{CF_t}{(1 + \mathrm{MWR})^t} = 0
 $$
+
+Here, $CF_t$ is the net cash flow from the investor's perspective: contributions are negative, while withdrawals and the ending portfolio value are positive. The periods are assumed to be equally spaced.
 
 ---
 
@@ -173,7 +178,7 @@ $$
 We can also write <b>cumulative returns</b> $R_{0,T}$ and $r_{0,T}$:
 
 $$
-R_{0,T} = \frac{V_T}{V_0} - 1 = \prod_{t=1}^{T}(1 + R_t) - 1 \neq \sum_{t=1}^{T} R_t
+R_{0,T} = \frac{V_T}{V_0} - 1 = \prod_{t=1}^{T}(1 + R_t) - 1 \not\equiv \sum_{t=1}^{T} R_t
 $$
 
 $$
@@ -240,8 +245,10 @@ $$
 _(Note that ordinary returns aggregate in the cross section, but log returns do not; therefore):_
 - if you want to compute the one-period return of a portfolio of assets, $\implies$ it is easier to work with ordinary returns;
 - if you want to compute total returns or average returns over multiple periods, $\implies$ use log returns.
+<br/>
+---
 
-Furthermore, many strategies involve <b>long-short portfolios</b>; e.g., a momentum strategy will buy assets that performed well in the past and short assets that performed poorly.
+_Furthermore,_ many strategies involve <b>long-short portfolios</b>, _e.g._ a momentum strategy will buy assets that performed well in the past and short assets that performed poorly.
 
 Recall that, when we short a security:
 - you borrow the security;
@@ -297,6 +304,8 @@ $$
 R_{p,t+1} = R_{p,t+1}^{L} - R_{p,t+1}^{S} = w_{L,t}^{\mathsf{T}} R_{t+1} - w_{S,t}^{\mathsf{T}} (R_{t+1} + L_{t+1})
 $$
 
+---
+<br/>
 <b>Accounting for Dividends</b>
 
 Recall that the [return](#returns) of asset $n$ with price $P_{n,t}$ at time $t$ that pays dividend $D_{n,t}$ is:
@@ -357,11 +366,14 @@ Note that domestic income taxes = $t \times (y + z)$.
 
 Formally, let $V_t$ be the value of the portfolio before any taxes, $D_t$ the aggregate dividends, $\tau_d$ the domestic tax rate, and $\tau_f$ the non-refundable part of the foreign withholding tax. We have the following:
 
-| Withholding tax on long dividends | $\tau_f D_t$ |
-| --- | --- |
-| Domestic dividend income tax | $\tau_d D_t$ |
-| Tax credit | $-\min(\tau_f, \tau_d) D_t$ |
-| Total tax cost | $\max(\tau_f, \tau_d) D_t$ |
+<table>
+  <tbody>
+    <tr><td>Withholding tax on long dividends</td><td>$\tau_f D_t$</td></tr>
+    <tr><td>Domestic dividend income tax</td><td>$\tau_d D_t$</td></tr>
+    <tr><td>Tax credit</td><td>$-\min(\tau_f, \tau_d) D_t$</td></tr>
+    <tr><td>Total tax cost</td><td>$\max(\tau_f, \tau_d) D_t$</td></tr>
+  </tbody>
+</table>
 
 _Intuition: you pay the higher of the two taxes, because the lower one can usually be credited against the higher one._
 
@@ -387,7 +399,9 @@ $$
 Therefore, the drag on returns from taxation is the sum of:
 - the product of the pre-tax return and the domestic tax rate $\tau_d$;
 - the product of the dividend yield on long positions and the part of the tax that is not refundable.
-
+<br/>
+---
+<br/>
 <a id="futures-contracts"><b>Portfolios with Futures Contracts</b></a>
 
 We now consider the presence of <b>futures contracts</b>. Since they are <b>unfunded positions</b> (i.e., they do not require paying the full asset value upfront), the change in the futures price is settled in cash at the end of each trading day, so the value of the asset is zero and we _cannot really compute a return_.
@@ -590,6 +604,8 @@ $$
 ![Bias variance tradeoff](/images/notes/third-semester/timing-3.png)
 </div>
 
+---
+
 ## <a id="3"><b>Principles of Strategy Development: Statistical Significance, Overfitting, Biases and Transaction Costs</b></a>
 
 When developing a strategy, it is essential to keep the following in mind:
@@ -598,6 +614,9 @@ When developing a strategy, it is essential to keep the following in mind:
 - be aware of <b>biases!</b> _(backfilling bias, selection bias, look-ahead bias, etc., etc.)_
 - account for <b>transaction costs!</b>
 
+<br/>
+---
+<br/>
 <a id="statistical-significance"><b>Statistical significance</b></a>
 
 _Generally speaking, unless a relation/effect is statistically significant, it should not be used as a starting point for an investment strategy._
@@ -611,7 +630,9 @@ Therefore, when running a regression, we have that:
 - When the residuals are not IID _(i.e. if they are <b>correlated</b> or there is heteroskedasticity, so error variance changes with $x$):_
     - the OLS is still unbiased but it is <b>inefficient</b>, and GLS _(Generalized Least Squares)_ is BLUE.
     - the OLS standard errors are incorrect, and we should instead use <b>robust standard errors</b>.
-
+<br/>
+---
+<br/>
 <a id="overfitting-and-biases"><b>Overfitting and Biases</b></a>
 
 We start by supposing we are looking for a strategy with a high [Sharpe ratio](#performance-measurement). We can then say that the larger the number of trials made when developing the strategy, the longer the length of the backtest required for the <b>expected out-of-sample</b> Sharpe ratio to be positive.
@@ -642,6 +663,8 @@ _In general,_ survivorship bias can be avoided by using the population of all as
 
 <b>Backfilling / instant history bias</b> arises instead when historical data are backfilled into a database when an asset is added to it. _For example,_ this happens when a hedge fund database adds a fund and includes returns before the inclusion date _(it can be fixed by dropping data for assets before their inclusion date)_.
 
+---
+<br/>
 <a id="transaction-costs"><b>Transaction costs</b></a>
 
 Assessing the impact of transaction costs requires a priori estimates of costs and, more difficult, estimates of the strategy's turnover. The case of <b>proportional transaction costs</b> is easiest to deal with. <br/>If we denote by $c$ the trading cost per currency unit _(including commissions, bid-ask spreads, and any other transaction taxes or costs)_, a quick estimate of the effect of transaction costs on the return per period is _just_ the product of $c$ and the strategy's average turnover _(assuming all assets have the same cost, but this can be viewed differently simply by taking individual costs and turnovers)_.
@@ -706,11 +729,11 @@ $$
 Furthermore, to test the <b>significance of risk premia and asset-specific residuals</b>, we can compute the covariance matrices as:
 
 $$
-\operatorname{Cov}(\hat{\lambda}) = \frac{1}{T^2}\sum_{t=1}^{T} (\hat{\lambda}_t - \hat{\lambda})(\hat{\lambda}_t - \hat{\lambda})^{\mathsf{T}}
+\widehat{\operatorname{Cov}}(\hat{\lambda}) = \frac{1}{T(T-1)}\sum_{t=1}^{T} (\hat{\lambda}_t - \hat{\lambda})(\hat{\lambda}_t - \hat{\lambda})^{\mathsf{T}}, \qquad \text{if } \hat{\lambda}_t \text{ is serially uncorrelated}
 $$
 
 $$
-\operatorname{Cov}(\hat{\alpha}) = \frac{1}{T^2}\sum_{t=1}^{T} (\hat{\alpha}_t - \hat{\alpha})(\hat{\alpha}_t - \hat{\alpha})^{\mathsf{T}}
+\widehat{\operatorname{Cov}}(\hat{\alpha}) = \frac{1}{T(T-1)}\sum_{t=1}^{T} (\hat{\alpha}_t - \hat{\alpha})(\hat{\alpha}_t - \hat{\alpha})^{\mathsf{T}}, \qquad \text{if } \hat{\alpha}_t \text{ is serially uncorrelated}
 $$
 
 Note that the <b>resulting standard errors</b> are not perfect, since they do _not_ account for the fact that the $\beta$s are estimates, not real data. We could account for this by running a single cross-sectional regression for the sample average excess return and using formulas for the standard errors, in this case by running:
@@ -733,7 +756,7 @@ R_{t+h} = \alpha_h + \beta_h x_t + \epsilon_{t+h}
 $$
 
 $$
-R_{t+h}^2 = \alpha_h + \beta_h x_t + \epsilon_{t+h}
+\epsilon_{t+h}^2 = \alpha_h^{(v)} + \beta_h^{(v)} x_t + u_{t+h}
 $$
 
 where the first tells us about returns, the second about variance. <br/>_Furthermore_, we <b>regress using dummy variables</b> $D_{\{x_t > \tilde{x}\}}$ instead of $x_t$:
@@ -743,7 +766,7 @@ R_{t+h} = \alpha_h + \beta_h D_{\{x_t > \tilde{x}\}} + \epsilon_{t+h}
 $$
 
 $$
-R_{t+h}^2 = \alpha_h + \beta_h D_{\{x_t > \tilde{x}\}} + \epsilon_{t+h}
+\epsilon_{t+h}^2 = \alpha_h^{(v)} + \beta_h^{(v)} D_{\{x_t > \tilde{x}\}} + u_{t+h}
 $$
 
 _Note that_ if the critical values and the regression coefficients are estimated with rolling or expanding windows, then you are working out-of-sample. Of course, the forecast should be based on information available within the window used for the estimation to avoid [look-ahead bias](#overfitting-and-biases).
@@ -804,8 +827,11 @@ Once we have selected a selection method, the resulting portfolio can be impleme
 - <b>long portfolio with a hedge for market risk</b>, where the hedge is implemented using futures, so the return of each period is given by:
     + the return of the long portfolio
     - the hedge ratio times the percentage price change of futures
----
 
+
+<br/>
+---
+<br/>
 ## <a id="5"><b>Combining Strategies and Implementation: Portfolio Weights, Leverage, Short Selling and Levered ETFs</b></a>
 
 <a id="combining-strategies"><b>Combining strategies</b></a>
@@ -827,7 +853,7 @@ In this case, the Sharpe ratio will be:
 
 $$
 \mathrm{SR} = \frac{\mu_p - R_f}{\sigma_p}
-  = \sqrt{(\mu - R_f \mathbf{1})^{\mathsf{T}}\Sigma^{-1}(\mu - R_f \mathbf{1})}
+  = \operatorname{sign}(B - A R_f)\sqrt{(\mu - R_f \mathbf{1})^{\mathsf{T}}\Sigma^{-1}(\mu - R_f \mathbf{1})}
 $$
 
 _However,_ suppose now that we do NOT trust the estimates of expected returns. Then the candidate portfolio would be the <b>risky-asset-only global minimum variance</b>, defined by:
@@ -885,7 +911,7 @@ $$
 
 $$
 \sigma_p^2 = \frac{\bar{\sigma}^2}{N}
-  + \frac{N-1}{N}\bar{\rho}\,\bar{\sigma}^2
+  + \frac{1}{N^2}\sum_{n=1}^{N}\sum_{m\ne n}\rho_{mn}\sigma_m\sigma_n
 $$
 
 where $\bar{\sigma}^2 = \frac{1}{N}\sum_{n=1}^{N}\sigma_n^2$.
@@ -918,6 +944,8 @@ Some common aspects to consider for implementation:
 
 _In general,_ with strategies with lower turnover, the exact time of the transaction should not be critical. _On the other hand,_ for high-turnover strategies, it is important to know when you trade, _especially_ because many exchanges have special rules for trading at the open/close time, and prices at these times are usually more volatile.
 
+---
+<br/>
 <a id="leverage-and-short-positions"><b>Leverage Constraints and Problems with Short Positions</b></a>
 
 If the strategy uses <b>leverage</b>, it is important to make sure that the strategy can obtain it and <b>account for its cost</b> _(there's no free lunch!)_
@@ -956,7 +984,9 @@ _In particular,_ a well-functioning approach works as follows:
         - by using options (long put, short call), but be aware of liquidity and [transaction costs](#transaction-costs);
         - by selling futures and buying all the index members that we do not want to short;
         - by shorting ETFs or buying short ETFs in which the stocks we want to short have a large weight.
-
+<br/>
+---
+<br/>
 <a id="levered-and-inverse-etfs"><b>Use of Levered and Inverse ETFs</b></a>
 
 If you want to know a bit more about leveraged ETFs and focus on some technicalities... well, I have written something <a href="https://giacomomaggiore.com/blog/10-leveraged-etf" target="_blank">here on my blog</a>.
@@ -973,6 +1003,20 @@ We now go back to the graph showing the returns on three ETFs around the 2007-20
 We _immediately notice_ that over the 2-year period considered, IYF resulted in a 50% loss, and SKF didn't reach 100% again, so it was still showing a loss. _As we can see then,_ both the leveraged long and the levered short ETFs were worth <b>less than the underlying</b> at the end of the period. The root cause is that the ETFs are <b>rebalanced dynamically on a daily basis</b>, so, _at the end of the day, when the underlying index price went up,_
 - the levered ETF has to increase its position to keep the leverage ratio constant;
 - the short ETF reduces its short position.
+
+
+_In particular,_ consider:
+- net assets: $A(1 + r)$
+- exposure at the end of the trading session: $LA(1 + r)$
+- exposure required for the next session: $LA(1 + Lr)$
+
+The ETF has to trade the difference, therefore at the end of the day it trades $\Delta E$, such that:
+
+$$
+\Delta E = LA(1 + Lr) - LA(1 + r) = A(L^2 - L)r
+$$
+
+In the case of $\frac{\partial \Delta E}{\partial r} > 0$, the ETF must then increase its position (buy more for a leveraged long ETF, reduce the shorts for a short one).
 
 _So,_ levered and inverse ETFs tend to do well in <b>trending markets</b> and do <b>poorly</b> in markets with reversals.
 
@@ -1001,13 +1045,13 @@ _More generally,_ the table summarizes the <b>expected gross return</b> from a 1
 In general, leveraged ETFs perform poorly when volatility is high because of <b>volatility drag.</b> We can approximate the annualized continuously compounded return of a leveraged ETF with leverage $L$:
 
 $$
-g_L \approx L\mu - \frac{1}{2}L^2\sigma^2,
+g_L \approx L\mu - \frac{1}{2}L^2(\mu^2 + \sigma^2),
 $$
 
 where $\mu$ is the underlying asset's average return and $\sigma^2$ is the variance of its returns. _Therefore,_ the approximate annualized simple return is:
 
 $$
-R_L \approx \exp\left(L\mu - \frac{1}{2}L^2\sigma^2\right) - 1.
+R_L \approx \exp\left(L\mu - \frac{1}{2}L^2(\mu^2 + \sigma^2)\right) - 1.
 $$
 
 For small returns:
@@ -1020,15 +1064,16 @@ Taking averages gives:
 
 $$
 \mathbb{E}\left[\log(1 + L R_t)\right]
-\approx L\mu - \frac{1}{2}L^2\sigma^2.
+\approx L\mu - \frac{1}{2}L^2(\mu^2 + \sigma^2).
 $$
 
 The second term is the volatility drag. It is negative and increases with the square of the leverage.
 
 _Hence,_ a levered or short ETF requires adjusting the size of the ETF positions used to undo the effect of the dynamic rebalancing inside the ETF _(but of course you don't need to rebalance if you backtest the strategy already while using a levered/short ETF.)_
 
-<br/>
 
+---
+<br/>
 ## <a id="6"><b>Equity Risk Premium and Return Predictability: Valuation Ratios, Dividend Yield and the Term Premium</b></a>
 
 The <b>equity risk premium (ERP)</b> is the excess return of the equity market over that of a low-risk asset.
@@ -1040,8 +1085,8 @@ We can then distinguish between:
 equities rather than in T-Bills over the next h months, quarters, or years:
 
 $$
-E_t[\mathrm{ERP}_{t\to t+h}]
-= E_t[R_{M,t,t+h}] - R_{f,t}.
+\mathbb{E}_t[\mathrm{ERP}_{t\to t+h}]
+= \mathbb{E}_t[R_{M,t,t+h}] - R_{f,t}.
 $$
 
 _Note_ that if you borrow capital and invest it in the equity market, you earn ERP.
@@ -1105,7 +1150,7 @@ R_{t+h} = \alpha_h + \beta_h x_t + \epsilon_{t+h}
 $$
 
 $$
-R_{t+h}^2 = \alpha_h + \beta_h x_t + \epsilon_{t+h}
+\epsilon_{t+h}^2 = \alpha_h^{(v)} + \beta_h^{(v)} x_t + u_{t+h}
 $$
 
 We then assess the significance of the betas _(the first tells us about expected returns; the second, about variance)_.
@@ -1116,7 +1161,7 @@ R_{t+h} = \alpha_h + \beta_h D_{\{x_t > \tilde{x}\}} + \epsilon_{t+h}
 $$
 
 $$
-R_{t+h}^2 = \alpha_h + \beta_h D_{\{x_t > \tilde{x}\}} + \epsilon_{t+h}
+\epsilon_{t+h}^2 = \alpha_h^{(v)} + \beta_h^{(v)} D_{\{x_t > \tilde{x}\}} + u_{t+h}
 $$
 
 ---
@@ -1260,7 +1305,7 @@ where $x = p_{t+1} - d_{t+1}$ and $\bar{x} = p - d$.
 We get:
 
 $$
-p_t - d_t = -r_{t+1} + \Delta d_{t+1}
+p_t - d_t \approx -r_{t+1} + \Delta d_{t+1}
 + c + \rho(p_{t+1} - d_{t+1})
 $$
 
@@ -1269,7 +1314,7 @@ where $c = \ln(1 + P/D) - \rho(p - d)$ and $\rho = P/(P + D)$ is always less tha
 If we iterate forward and impose the limiting condition, we take expectations:
 
 $$
-p_t - d_t = \text{const}
+p_t - d_t \approx \text{const}
 + E_t\left[\sum_{i=1}^{\infty}\rho^{i-1}
 (\Delta d_{t+i} - r_{t+i})\right]
 $$
@@ -1280,7 +1325,7 @@ So from the multi-period price-dividend equation, we can compute the variance of
 
 $$
 \operatorname{Var}(p_t - d_t)
-= \operatorname{Cov}\left(p_t - d_t,
+\approx \operatorname{Cov}\left(p_t - d_t,
 \sum_{i=1}^{\infty}\rho^{i-1}\Delta d_{t+i}\right)
 - \operatorname{Cov}\left(p_t - d_t,
 \sum_{i=1}^{\infty}\rho^{i-1}r_{t+i}\right)
@@ -1318,16 +1363,18 @@ _However,_ note that there's a lot of criticism around it: firstly, the CAPE rat
 ---
 
 <br/>
-<a id="dividend-yield-and-term-premium"><b>D/P and the term premium</b></a>
+<a id="dividend-yield-and-term-premium"><b>D/P and the term spread</b></a>
 
-Fama and French, in their 1988 paper <a href="https://doi.org/10.1016/0304-405X(88)90020-7" target="_blank">"Dividend Yields and Expected Stock Returns,"</a> predict returns on stocks and long-term corporate bonds using the D/P and the <b>term premium</b> (TP), defined as:
+Fama and French, in their 1989 paper <a href="https://doi.org/10.1016/0304-405X(89)90095-0" target="_blank">"Business Conditions and Expected Returns on Stocks and Bonds,"</a> predict returns on stocks and long-term corporate bonds using, among other predictors, D/P and the <b>term spread</b> (TS), defined as:
 $$
-TP = AAA Bond Yield - 1-month T-bill yield
+TS_t = y_t^{\text{long-term AAA bonds}} - y_t^{\text{1-month Treasury bills}}.
 $$
 
-_Firstly,_ they discovered that D/P and TP predict returns in both markets, so this suggests there is a <b>common variation</b> in expected returns across markets.
+The term spread is an observable yield difference, not a pure term premium: it also reflects expectations of future short-term interest rates. The term premium is compensation for bearing maturity risk.
 
-Furthermore, one year later, in their 1989 paper <a href="https://doi.org/10.1016/0304-405X(89)90095-0" target="_blank">Business Conditions and Expected Returns on Stocks and Bonds</a>, they found that expected returns on stocks and bonds are linked and share a common <b>counter-cyclical component</b>.
+_Firstly,_ they discovered that D/P and TS predict returns in both markets, so this suggests there is a <b>common variation</b> in expected returns across markets.
+
+Furthermore, in the same paper, they found that expected returns on stocks and bonds are linked and share a common <b>counter-cyclical component</b>.
 
 _In particular,_ they ask whether the same variables that track the business cycles also predict returns on stocks and bonds by regressing returns on three predictors, at horizons from one month to four years:
 - dividend yield on the market portfolio _(high in bad times since prices are low)_
@@ -1336,7 +1383,7 @@ _In particular,_ they ask whether the same variables that track the business cyc
 
 The main finding is that all the regressors have predictive power for both asset classes, with $R^2$ growing with the horizon. _In particular,_ the pattern is <b>counter-cyclical</b>: expected returns are highest at business cycle lows and lowest at the peaks.
 
-_Furthermore,_ different variables capture different parts of the cycle: D/P and the default spread focus on the long-term persistent component, while the TP focuses on the short-term cycle and relates more to bond returns. _Lastly,_ the variation over time in the risk premium related to D/P is stronger for low-grade bonds than for high-grade bonds and stronger for stocks than for bonds.
+_Furthermore,_ different variables capture different parts of the cycle: D/P and the default spread focus on the long-term persistent component, while the TS focuses on the short-term cycle and relates more to bond returns. _Lastly,_ the variation over time in the risk premium related to D/P is stronger for low-grade bonds than for high-grade bonds and stronger for stocks than for bonds.
 
 ---
 
@@ -1461,6 +1508,8 @@ Once an effect has been documented and we have tested the CAPM, we can ask ourse
 
 _However,_ before we dive in, note that in the financial literature there is a large number of documented factors, but the majority of them come from [data mining](#overfitting-and-biases) (p-hacking) and are not explained by any economic rationale. For the systematic investor, it is then important to differentiate authentic and robust factors based on economic rationale, logic, and causation from redundant factors driven only by correlation. More on this topic can be found in the bestseller <a href="https://www.amazon.de/-/en/Navigating-Factor-Zoo-Quantitative-Investing/dp/103276841X" target="_blank">Navigating the Factor Zoo: The Science of Quantitative Investing by Michael Zhang, Tao Lu, and Chuan Shi</a>.
 
+---
+<br/>
 <a id="size-and-value-factors"><b>Size and Value Factors</b></a>
 
 Banz, in his 1981 paper titled <a href="https://doi.org/10.1016/0304-405X(81)90018-0" target="_blank">"The Relationship Between Return and Market Value of Common Stocks"</a> _(Journal of Financial Economics)_, found differences in average returns between stocks with large and small market capitalization.
@@ -3180,19 +3229,19 @@ $$
 Once the models are estimated, ARCH and GARCH can be used to forecast volatility. _In particular,_ for an ARCH model, the forecast can be obtained by iterating on:
 
 $$
-(E_t[V_{t+j}] - V) = \alpha_1(E_t[V_{t+j-1}] - V) + \alpha_2(E_t[V_{t+j-2}] - V) + \cdots + \alpha_q(E_t[V_{t+j-q}] - V)
+(E_t[V_{t+j}] - \bar V) = \sum_{i=1}^{q} \alpha_i(E_t[V_{t+j-i}] - \bar V), \qquad j \ge q+1
 $$
 
 For a GARCH(1, 1) model, the forecast can be obtained by iterating on
 
 $$
-(E_t[V_{t+j}] - V) = (\alpha_1 + \beta_1)(E_t[V_{t+j-1}] - V)
+(E_t[V_{t+j}] - \bar V) = (\alpha_1 + \beta_1)(E_t[V_{t+j-1}] - \bar V), \qquad j \ge 2
 $$
 
 such that we have:
 
 $$
-E_t[V_{t+j}] = V + (\alpha_1 + \beta_1)^j(V_t - V).
+E_t[V_{t+j}] = \bar V + (\alpha_1 + \beta_1)^{j-1}(V_{t+1} - \bar V), \qquad j \ge 1.
 $$
 
 ---
@@ -3276,7 +3325,7 @@ We now denote by $K_0$ the first available strike at or below $F$.
 _Then_ for each maturity, Cboe selects puts with $K_i < K_0$ and calls with $K_i > K_0$, using the average of the call and put midpoint prices at $K_0$, and for each of the two expirations _(many options from two expiration dates with many option prices at different strikes)_, Cboe calculates the following:
 
 $$
-\sigma^2(T) = \frac{2}{T}\sum_i \frac{\Delta K_i}{K_i^2}e^{RT}Q(K_i) - \frac{1}{T}\left(\frac{F}{K_0} - 1\right)^2
+\sigma^2(T) = \frac{2}{T}\sum_i \frac{\Delta K_i}{K_i^2}e^{rT}Q(K_i) - \frac{1}{T}\left(\frac{F}{K_0} - 1\right)^2
 $$
 
 The two calculations give annualized variances $\sigma_1^2$ and $\sigma_2^2$. Cboe first converts them into total variances as $v_1 = T_1 \sigma_1^2$, $v_2 = T_2 \sigma_2^2$, _then_ interpolates to $T_{30} = 30 / 365$ so we have:

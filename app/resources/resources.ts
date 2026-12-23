@@ -36,7 +36,10 @@ English
 - <a href="https://www.theallocatorslens.com/" target="_blank">The Allocator's Lens</a> by <a href="https://www.linkedin.com/in/juhuilee/" target="_blank">Juhui Lee</a>. I randomly ended up in this <a href="https://www.theallocatorslens.com/2026/10/portfolio-construction-is-exercise-in.html" target="_blank">nice piece about tradeoffs</a>, but the whole blog looks interesting: asset allocation and <b>portfolio construction </b>beyond the mean-variance framework.
 - <a href="https://www.linkedin.com/company/the-kobeissi-letter/posts/" target="_blank">The Kobeissi Letter</a>. Everything relevant happening in the financial world with multiple-one-paragraph posts per day. 
 
-Ok... I'm studying economics and working in finance, but my engineering roots _(thanks, <a href="https://www.polimi.it/" target="_blank">Politecnico di Milano</a>!)_ are still alive:
+
+<b>Tech, Engineering and related</b>
+
+_Ok..._ I'm studying economics and working in finance, but my engineering roots _(thanks, <a href="https://www.polimi.it/" target="_blank">Politecnico di Milano</a>!)_ are still alive:
 
 - <a href="https://www.youtube.com/@antirez" target="_blank">Salvatore Sanfilippo</a>, aka <a href="https://www.antirez.com/" target="_blank">Antirez</a>, long-term software engineer, founder of <a href="https://redis.io/" target="_blank">Redis</a> and recent YouTuber/influencer/sex symbol. He has recently posted too many YouTube videos (Italian only). Some are funny, some are valuable, and some are a good way to view ads. _Otherwise,_ his not-so-active blog contains useful reflections _(English only)._
 - <a href="https://www.youtube.com/@Technicismi" target="_blank">Technicismi</a> by <a href="https://www.linkedin.com/in/riccardobassetto/" target="_blank">Riccardo Bassetto</a> and <a href="https://www.willmedia.it/actually" target="_blank">Actually</a> by <a href="https://willmedia.it/" target="_blank">Will Media</a>. Everything that happens weekly around the world with a tech, entrepreneurship and politics focus.
