@@ -1279,7 +1279,7 @@ If we iterate forward by imposing a limiting condition that P/D does not explode
 
 $$
 \frac{P_t}{D_t}
-= E_t\left[\sum_{i=1}^{\infty}
+= \mathbb{E}_t\left[\sum_{i=1}^{\infty}
 \left(\prod_{j=1}^{i}R_{t+j}^{-1}\right)\frac{D_{t+i}}{D_t}\right]
 $$
 
@@ -1315,7 +1315,7 @@ If we iterate forward and impose the limiting condition, we take expectations:
 
 $$
 p_t - d_t \approx \text{const}
-+ E_t\left[\sum_{i=1}^{\infty}\rho^{i-1}
++ \mathbb{E}_t\left[\sum_{i=1}^{\infty}\rho^{i-1}
 (\Delta d_{t+i} - r_{t+i})\right]
 $$
 
@@ -1845,8 +1845,8 @@ i_t = r^* + \pi_t + a(\pi_t - \pi^*) + b\,(\text{output gap}_t)
 $$
 
 where:
-- $i_t$ is the **nominal policy rate**, _i.e.,_ the rate the central bank sets at time $t$.
-- $r^*$ is the **neutral real rate**, _i.e.,_ the real interest rate that neither stimulates nor cools the economy _(usually estimated at about 2%)_.
+- $i_t$ is the <b>nominal policy rate</b>, _i.e.,_ the rate the central bank sets at time $t$.
+- $r^*$ is the <b>neutral real rate</b>, _i.e.,_ the real interest rate that neither stimulates nor cools the economy _(usually estimated at about 2%)_.
 - $\pi_t$ is the <b>current inflation rate</b>, which is added to $r^*$.
 - $\pi^*$ is the <b>inflation target</b> _(more or less 2% for the Fed and the ECB)_.
 - $a > 0$ is how strongly the bank reacts to the inflation gap.
@@ -1880,34 +1880,40 @@ Note also that yield curve inversions typically occur <b>right before a recessio
 
 The expectations hypothesis (EH) is the classic theory behind understanding the shape of the yield curve, and it can be stated mathematically in three equivalent ways:
 
-1. the n-period yield is the <b>average of the expected future one-period yields</b>:
+1. the $n$-period yield is the <b>average of the expected future one-period yields</b>:
 
 $$
-y_t^{(n)} = \frac{1}{n}E_t\left[\sum_{i=0}^{n-1} y_{t+i}^{(1)}\right] + rp_y^{(n)}
+y_t^{(n)} = \frac{1}{n}\mathbb{E}\left[\sum_{i=0}^{n-1} y_{t+i}^{(1)}\right] + rp_y^{(n)}
 $$
 
 2. the <b>forward rate</b> equals the <b>expected future spot rate</b>:
 
 $$
-f_t^{(n)} = E_t\left[y_{t+n-1}^{(1)}\right] + rp_f^{(n)}
+f_t^{(n)} = \mathbb{E}\left[y_{t+n-1}^{(1)}\right] + rp_f^{(n)}
 $$
 
 3. the <b>expected returns</b> from holding bonds of <b>all maturities are identical</b>:
 
 $$
-E_t\left[r_{t+1}^{(n)}\right] = y_t^{(1)} + rp_h^{(n)}
+\mathbb{E}\left[r_{t+1}^{(n)}\right] = y_t^{(1)} + rp_h^{(n)}
 $$
 
 _Note that_ even if we include the risk premia $rp_y$, $rp_f$, and $rp_h$ in the above equations, they are zero in the purest form of the expectations hypothesis.
 
 The idea behind these expressions is that alternative ways of getting money from one period to another must have the <b>same expected value</b> plus a risk premium.
 
-The inclusion of the risk premium can be justified because one way can be riskier than the other. For 1), the intuition is that $rp_y$ is the expected return from holding an $n$-period bond to maturity financed by rolling over short-term bonds.<br/>From 2), the _intuition_ is that the forward premium $rp_f$ is the expected return from planning to borrow for a given future year in the spot market and agreeing today to lend in the forward market. <br/>From 3), _the intuition_ is that $rp_h$ is the one-period excess return from holding a long-term bond for one period financed by issuing a one-period bond _(note that this is typically a dependent variable in return regressions)_.
+The inclusion of the risk premium can be justified because one way can be riskier than the other. 
+
+For 1), the intuition is that $rp_y$ is the expected return from holding an $n$-period bond to maturity financed by rolling over short-term bonds.
+
+From 2), the _intuition_ is that the forward premium $rp_f$ is the expected return from planning to borrow for a given future year in the spot market and agreeing today to lend in the forward market. 
+
+From 3), _the intuition_ is that $rp_h$ is the one-period excess return from holding a long-term bond for one period financed by issuing a one-period bond _(note that this is typically a dependent variable in return regressions)_.
 
 _However,_ note that to test this we have to make some assumptions about risk premia. In particular, suppose the risk premia can be anything and can change over time. _In this case,_ we could always define:
 
 $$
-rp_{f,t}^{(n)} = f_t^{(n)} - E_t\left[y_{t+n-1}^{(1)}\right]
+rp_{f,t}^{(n)} = f_t^{(n)} - \mathbb{E}_t\left[y_{t+n-1}^{(1)}\right]
 $$
 
 so, independently of the data, the premium just absorbs the difference and then the equation holds by construction. Therefore, if we want to test the EH, we need to impose that the risk premia are zero, constant, or not dependent on the slope of the curve.
@@ -1919,7 +1925,7 @@ We can then proceed with an illustrative example. Suppose you have $1$ to invest
 In the first case, the return of the long bond is known at $t = 0$, but the return from the rolling alternative is not since the next one-year rate is not known. _However,_ the EH says that the two alternatives must have the same expected value, so the long yield is the average of the current yield and the expected future one.
 
 $$
-y_t^{(2)} = \frac{1}{2}\left(y_t^{(1)} + E_t\left[y_{t+1}^{(1)}\right]\right)
+y_t^{(2)} = \frac{1}{2}\left(y_t^{(1)} + \mathbb{E}_t\left[y_{t+1}^{(1)}\right]\right)
 $$
 
 ---
@@ -1964,7 +1970,7 @@ So if we want to analyze predictability, we have to test the various forms of th
 We can start by testing form 2 of the [expectations hypothesis](#expectations-hypothesis), which _recall_ states that forward rates should forecast future short rates, _i.e._
 
 $$
-f_t^{(n)} = E_t\left[y_{t+n-1}^{(1)}\right] + rp_f^{(n)}
+f_t^{(n)} = \mathbb{E}\left[y_{t+n-1}^{(1)}\right] + rp_f^{(n)}
 $$
 
 This implies that we can set up the following regression:
@@ -1988,11 +1994,13 @@ _Intuition:_ if the forward rate is above today's rate, the market is saying tha
 In the case $n = 2$, the forward-spot spread $f_t^{(2)} - y_t^{(1)}$ can be rewritten as:
 
 $$
+{\color{black}
 \begin{aligned}
 f_t^{(2)} - y_t^{(1)} &= p_t^{(1)} - p_t^{(2)} - y_t^{(1)} \\
-&= \left({\color{green} p_{t+1}^{(1)}} - p_t^{(2)} + p_t^{(1)}\right) + \left({\color{green} -p_{t+1}^{(1)}} - y_t^{(1)}\right) \\
-&= {\color{blue}\left(r_{t+1}^{(2)} - y_t^{(1)}\right)} + {\color{red}\left(y_{t+1}^{(1)} - y_t^{(1)}\right)} \, .
+&= \left(p_{t+1}^{(1)} - p_t^{(2)} - y_t^{(1)}\right) + \left(p_t^{(1)} - p_{t+1}^{(1)}\right) \\
+&= \left(r_{t+1}^{(2)} - y_t^{(1)}\right) + \left(y_{t+1}^{(1)} - y_t^{(1)}\right) \, .
 \end{aligned}
+}
 $$
 
 _Note that_ this must hold both ex post _(using realized values, i.e. the current $r_{t+1}^{(2)}$ and $y_{t+1}^{(1)}$)_ and ex ante _(using expectations conditional on today's information)_.
@@ -2089,7 +2097,7 @@ We can now try to exploit return predictability by considering the following sim
 _We recall_ that the [EH](#expectations-hypothesis) using yield spreads states that:
 
 $$
-y_t^{(n)} = \frac{1}{n}E_t\left[\sum_{i=0}^{n-1}y_{t+i}^{(1)}\right] + rp_y^{(n)}
+y_t^{(n)} = \frac{1}{n}\mathbb{E}_t\left[\sum_{i=0}^{n-1}y_{t+i}^{(1)}\right] + rp_y^{(n)}
 $$
 
 that can be rewritten in the following form:
@@ -2102,8 +2110,8 @@ $$
 _Similarly,_ form 3) of the EH in excess log-return form states that:
 
 $$
-E_t\left[r_{t+1}^{(n)} - y_t^{(1)}\right]
-= E_t\left[rx_{t+1}^{(n)}\right] = rp_h^{(n)}.
+\mathbb{E}_t\left[r_{t+1}^{(n)} - y_t^{(1)}\right]
+= \mathbb{E}_t\left[rx_{t+1}^{(n)}\right] = rp_h^{(n)}.
 $$
 
 So if we substitute, we get:
@@ -2846,7 +2854,7 @@ _In particular,_ the dollar carry trade performs _(slightly)_ better than the tr
 
 _The idea_ behind it is that its profitability arises from the fact that aggregate returns on the currency market are predictable and <b>expected currency returns against USD are countercyclical</b> _(up in US recessions and down in US expansions $\implies$ when the US economy is going down the USD tends to depreciate)_.
 
-_However,_ note that if the traditional carry trade has a <b>global risk</b> _(that averages out specific country risk going both long and short on currencies)_, the dollar carry trade also has <b>country-specific risk</b>.
+_However,_ note that if the traditional carry trade has a <b>global risk</b> _(that averages out specific country risk going both long and short on currencies)_, the dollar carry trade also has <b>country-specific risk</b> related to the USA.
 
 Indeed, regressions show that the average forward discount versus the USD and the change in the <a href="https://fred.stlouisfed.org/series/INDPRO" target="_blank">US industrial production index</a> explain up to 25% of the variation in the average returns by shorting USD and going long in other currencies.
 
@@ -2873,10 +2881,10 @@ $$
 They assume that the pricing kernel takes the following form:
 
 $$
-M_{t+1} = \exp\left(-r_t - \frac{1}{2}\lambda_t^2 - \lambda_t\epsilon_{t+1}\right), \tag{25}
+M_{t+1} = \exp\left(-r_t - \frac{1}{2}\lambda_t^2 - \lambda_t\epsilon_{t+1}\right),
 $$
 
-where $r_t$ is the one-period riskless rate and $\lambda_t$ is a time-varying market price of risk that prices shocks to the short rate, $\epsilon_{t+1}$ (assumed to be a scalar and uncorrelated with other shocks).
+where $r_t$ is the one-period riskless rate and $\lambda_t$ is a time-varying market price of risk that prices shocks to the short rate, $\epsilon_{t+1}$ (assumed to be a scalar and uncorrelated with other shocks) is the unexpected shock.
 
 _Intuition:_ the pricing kernel (<b>stochastic discount factor</b>) is a random factor that converts an asset's future payoff into its price today.
 
@@ -3229,19 +3237,19 @@ $$
 Once the models are estimated, ARCH and GARCH can be used to forecast volatility. _In particular,_ for an ARCH model, the forecast can be obtained by iterating on:
 
 $$
-(E_t[V_{t+j}] - \bar V) = \sum_{i=1}^{q} \alpha_i(E_t[V_{t+j-i}] - \bar V), \qquad j \ge q+1
+(\mathbb{E}_t[V_{t+j}] - \bar V) = \sum_{i=1}^{q} \alpha_i(\mathbb{E}_t[V_{t+j-i}] - \bar V), \qquad j \ge q+1
 $$
 
 For a GARCH(1, 1) model, the forecast can be obtained by iterating on
 
 $$
-(E_t[V_{t+j}] - \bar V) = (\alpha_1 + \beta_1)(E_t[V_{t+j-1}] - \bar V), \qquad j \ge 2
+(\mathbb{E}_t[V_{t+j}] - \bar V) = (\alpha_1 + \beta_1)(\mathbb{E}_t[V_{t+j-1}] - \bar V), \qquad j \ge 2
 $$
 
 such that we have:
 
 $$
-E_t[V_{t+j}] = \bar V + (\alpha_1 + \beta_1)^{j-1}(V_{t+1} - \bar V), \qquad j \ge 1.
+\mathbb{E}_t[V_{t+j}] = \bar V + (\alpha_1 + \beta_1)^{j-1}(V_{t+1} - \bar V), \qquad j \ge 1.
 $$
 
 ---
