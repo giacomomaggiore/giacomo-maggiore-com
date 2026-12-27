@@ -3269,7 +3269,7 @@ _Often_ we use the special case where $t_1 = t$, so that we have $C_F(t_1, K) = 
 
 $$
 \mathbb{E}_t^{\mathbb{Q}}\left[\int_t^T\left(\frac{dF_u}{F_u}\right)^2\right]
-= 2\int_0^\infty \frac{C_F(T,K)-\max(F_t-K,0)}{K^2}\,dK. \tag{28}
+= 2\int_0^\infty \frac{C_F(T,K)-\max(F_t-K,0)}{K^2}\,dK.
 $$
 
 If we consider now $B_t(T)$, a zero-coupon bond priced at $t$ and maturing at $T$, and an underlying with no dividends, we have:
@@ -3282,11 +3282,11 @@ $$
 C(T,K) = C_F(T,K)B_t(T)
 $$
 
-Hence, (28) can be rewritten as
+Hence, the previous equation can be rewritten as
 
 $$
 \mathbb{E}_t^{\mathbb{Q}}\left[\int_t^T\left(\frac{dF_u}{F_u}\right)^2\right]
-= 2\int_0^\infty \frac{C(T,K)-\max(S_t-B_t(T)K,0)}{B_t(T)K^2}\,dK. \tag{31}
+= 2\int_0^\infty \frac{C(T,K)-\max(S_t-B_t(T)K,0)}{B_t(T)K^2}\,dK. 
 $$
 
 We now use put-call parity $C(T,K) - P(T,K) = S_t - B_t(T)K$ and we only consider $K$ such that $S_t - B_t(T)K > 0$.
@@ -3318,7 +3318,7 @@ _Note that_ the <a href="https://www.cboe.com/tradable-products/vix/" target="_b
 
 _In particular,_ the VIX (methodology from <a href="https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf" target="_blank">Cboe</a>) summarizes the volatility implied by S&P 500 index options over the next 30 calendar days, expressed as an annualized percentage.
 
-_Starting from the previous notes_ on the [risk-neutral expected quadratic variation](#model-free-implied-volatility) of the forward price, Cboe selects eligible S&P 500 options with expiry around the 30-day target: one with near-term expiration and one with next-term expiration.
+_Starting from the previous notes_ on the [risk-neutral expected quadratic variation](#model-free-implied-volatility) of the forward price, Cboe selects eligible S&P 500 options with expiry around the 30-day target: one with near-term _(before 30-days target)_ expiration and one with next-term _(after 30-days target)_ expiration.
 
 _For each expiration,_ Cboe finds the strike $K^*$ such that the absolute difference between the call and put midpoint prices is smallest.
 
@@ -3358,7 +3358,7 @@ _Empirically,_ Jiang and Tian in their 2005 paper <a href="https://doi.org/10.10
 ---
 <br/>
 <b>Empirical facts on volatility</b>
-
+<br/>
 <b>Volatility is stochastic</b>
 
 _Note that_ this is true for both implied and realized volatility

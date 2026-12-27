@@ -1,21 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import rehypeRaw from 'rehype-raw'
-
-const PREVIEW_LENGTH = 420
+import { getContentPreview } from 'lib/content-preview'
 
 type Item = {
   slug: string
-  content: string
   formattedDate: string
   metadata: {
     title: string
     publishedAt: string
-  }
-}
+    }
+  } & ({ content: string } | { preview: string })
 
 type ContentListProps = {
   items: Item[]
@@ -25,25 +23,46 @@ type ContentListProps = {
   searchId: string
   searchLabel: string
   placeholder: string
-}
-
-function getPreview(content: string) {
-  const preview = content.slice(0, PREVIEW_LENGTH).trimEnd()
-  return preview.length < content.length ? `${preview} ...` : preview
+  searchUrl?: string
 }
 
 // Searchable list of posts or notes, shared by /blog and /notes
-export function ContentList({ items, heading, basePath, searchId, searchLabel, placeholder }: ContentListProps) {
+export function ContentList({ items, heading, basePath, searchId, searchLabel, placeholder, searchUrl }: ContentListProps) {
   const [query, setQuery] = useState('')
+  const [searchData, setSearchData] = useState<{ url: string; contents: Record<string, string> }>()
+  const [failedUrl, setFailedUrl] = useState<string>()
+  const [attempt, setAttempt] = useState(0)
+  const normalizedQuery = query.trim().toLocaleLowerCase()
+  const fullText = searchData?.url === searchUrl ? searchData?.contents : undefined
+  const pendingUrl = normalizedQuery && !fullText ? searchUrl : undefined
+
+  useEffect(() => {
+    if (!pendingUrl) return
+
+    const controller = new AbortController()
+    setFailedUrl(undefined)
+    async function load(url: string) {
+      try {
+        const response = await fetch(url, { signal: controller.signal })
+        if (!response.ok) throw new Error(`Blog search returned ${response.status}`)
+        const contents: Record<string, string> = await response.json()
+        if (!controller.signal.aborted) setSearchData({ url, contents })
+      } catch {
+        if (!controller.signal.aborted) setFailedUrl(url)
+      }
+    }
+    void load(pendingUrl)
+    return () => controller.abort()
+  }, [pendingUrl, attempt])
+
   const filteredItems = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase()
+    if (!normalizedQuery || pendingUrl) return items
 
-    if (!normalizedQuery) return items
-
-    return items.filter(({ content, metadata }) =>
-      `${metadata.title} ${content}`.toLocaleLowerCase().includes(normalizedQuery)
-    )
-  }, [items, query])
+    return items.filter((item) => {
+      const content = 'content' in item ? item.content : fullText?.[item.slug]
+      return `${item.metadata.title} ${content}`.toLocaleLowerCase().includes(normalizedQuery)
+    })
+  }, [items, normalizedQuery, pendingUrl, fullText])
 
   return (
     <div>
@@ -59,6 +78,12 @@ export function ContentList({ items, heading, basePath, searchId, searchLabel, p
         placeholder={placeholder}
         className="mb-12 w-full rounded border border-neutral-200 bg-transparent p-2 text-sm text-black placeholder:text-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-neutral-700 dark:text-white"
       />
+      {pendingUrl && (failedUrl === pendingUrl ? (
+        <p role="alert">
+          Search is temporarily unavailable.{' '}
+          <button type="button" className="underline" onClick={() => setAttempt(value => value + 1)}>Retry</button>
+        </p>
+      ) : <p className="sr-only" role="status">Loading search...</p>)}
 
       <div>
         {filteredItems.map((item) => (
@@ -87,7 +112,7 @@ export function ContentList({ items, heading, basePath, searchId, searchLabel, p
                 rehypePlugins={[rehypeRaw]}
                 components={{ p: ({ children }) => <>{children} </> }}
               >
-                {getPreview(item.content)}
+                {'preview' in item ? item.preview : getContentPreview(item.content)}
               </ReactMarkdown>
             </div>
           </article>

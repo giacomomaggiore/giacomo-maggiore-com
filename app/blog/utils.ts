@@ -7,10 +7,11 @@ import { WIKI_PUBLIC_BLOG_DIR } from 'lib/wiki/paths'
 
 /**
  * Blog posts live in wiki/public/blog as "<slug>.en.mdx" and "<slug>.it.mdx".
- * The reader picks the language from the `lang` cookie (see middleware.ts).
+ * Middleware selects a pre-rendered language variant using the `lang` cookie.
  */
 
-export type Lang = 'it' | 'en'
+export const BLOG_LANGUAGES = ['en', 'it'] as const
+export type Lang = typeof BLOG_LANGUAGES[number]
 
 const LANG_SUFFIX = /\.(en|it)$/
 
